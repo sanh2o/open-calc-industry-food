@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Smartphone Repair vs. Replace CO₂</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Lifecycle Carbon Lab</div><h1>Adjust hold years &amp; repair part CO₂</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Hold years <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="1" max="8" step="1" value="5"></div>
+<div class="ctl"><label>Repair part CO₂ (kg) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0" max="25" step="1" value="7"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Annualized CO₂ vs. 2-year upgrade habit</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Repair vs Replace CO₂', brandSub: 'Embodied vs Annual Use Carbon', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { annualCo2 } from './js/model.js';
+const data = await (await fetch('./data/phoneco2.json')).json();
+const ry=document.getElementById('r-y'),rr=document.getElementById('r-r');
+function render(){const y=+ry.value,rp=+rr.value,r=annualCo2({...data,battery_kg:rp},y,{includeBattery:rp>0}),b=annualCo2(data,2);document.getElementById('l-y').textContent=`${y} yrs`;document.getElementById('l-r').textContent=`${rp} kg`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.kgPerYr<b.kgPerYr?'good':'bad'}"><b>${r.kgPerYr.toFixed(1)} kg/yr</b><span>Your phone</span></div><div class="kpi"><b>${b.kgPerYr.toFixed(1)} kg/yr</b><span>2-yr baseline</span></div><div class="kpi good"><b>${((r.kgPerYr/b.kgPerYr-1)*100).toFixed(0)}%</b><span>vs 2-yr cycle</span></div><div class="kpi"><b>${r.mfgSharePct.toFixed(0)}%</b><span>Mfg + repair %</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(40,r.kgPerYr)*1.15,135,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Your cycle',r.kgPerYr,r.kgPerYr<=b.kgPerYr?COL.teal:COL.terra],['2-yr upgrade',b.kgPerYr,COL.ochre]].forEach(([l,v,c],i)=>{const yy=20+i*44;text(g,127,yy+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:yy+4,width:Math.max(3,sx(v)-135),height:22,rx:3,fill:c},g);text(g,sx(v)+6,yy+19,`${v.toFixed(1)} kg/yr`,{class:'lbl'});});}
+[ry,rr].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

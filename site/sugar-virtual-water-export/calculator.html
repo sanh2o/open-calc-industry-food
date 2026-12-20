@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Water Lab · Sugar Virtual Water</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Trade Simulator</div><h1>Test sugar export tonnage and groundwater/blue fraction</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Sugar export (Mt/yr) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="1" max="14" step="0.5" value="6.5"></div>
+<div class="ctl"><label>Blue-water share <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="0.2" max="0.9" step="0.05" value="0.6"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Blue vs. green virtual water exported (bcm)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { virtualWater } from './js/model.js';
+renderChrome({ brandMain: 'Sugar Virtual Water', brandSub: 'India · 2,000 L/kg cane', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Water Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const re = document.getElementById('r-e'), rb = document.getElementById('r-b');
+function render() {
+  const exp = +re.value, blue = +rb.value;
+  document.getElementById('l-e').textContent = `${exp.toFixed(1)} Mt`; document.getElementById('l-b').textContent = `${Math.round(blue*100)}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ exp: String(exp), blue: String(blue) })}`);
+  const w = virtualWater(exp, { blueShare: blue });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi"><b>${w.totalBcm.toFixed(2)} bcm</b><span>Total virtual water</span></div><div class="kpi bad"><b>${w.blueBcm.toFixed(2)} bcm</b><span>Blue irrigation water</span></div><div class="kpi warn"><b>${w.peopleYrM.toFixed(0)}M</b><span>People-yrs @ 135 LPCD</span></div><div class="kpi"><b>${(w.totalBcm-w.blueBcm).toFixed(2)} bcm</b><span>Green rainwater</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, Math.max(10, w.totalBcm)*1.2, 145, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Blue irrigation', w.blueBcm, COL.terra], ['Green rain', w.totalBcm-w.blueBcm, COL.sage]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(s, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:Math.max(2,sx(v)-145),height:22,rx:3,fill:col},s); text(s, sx(v)+6, y+19, `${v.toFixed(2)} bcm`, {class:'lbl'}); });
+}
+[re, rb].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

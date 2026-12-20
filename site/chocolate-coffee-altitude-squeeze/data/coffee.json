@@ -1,0 +1,1 @@
+{"schema":"coffee-altitude-v1","sources":{"basis":"Moist adiabatic lapse rate (6.5 C/km -> ~154 m upshift per +1 C) on tapered cone/mountain hypsometry (area ~ (H_max - z)^1.4)"},"lapse_m_per_c":154,"z_min_m":1200,"z_max_m":2000,"peak_m":2600,"taper_exp":1.4,"warmings_c":[0.0,1.0,1.5,2.0,3.0]}

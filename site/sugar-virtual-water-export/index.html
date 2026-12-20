@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sugar Virtual Water Export</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #146 · Virtual Water Trade</div><h1>How much water does India export inside its sugar?</h1><p class="thesis">Every kg of Indian sugar embeds roughly <strong>2,000 litres of water</strong> (~60% blue canal/groundwater). In the <strong>11.1 Mt SY 2021–22 export peak</strong>, India shipped <strong>13.3 billion m³ of blue irrigation water</strong> — equivalent to <strong>270M people’s domestic supply for a year</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total &amp; blue virtual water exported per sugar season (billion m³)</h3><div id="chart-sw"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Export seasons (SY 2019–20 to 2023–24)</h3><a class="small" href="calculator.html">Simulate export volume &amp; blue share →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeSeasons } from './js/model.js';
+renderChrome({ brandMain: 'Sugar Virtual Water', brandSub: 'India · 2,000 L/kg cane', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Water Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>WFN cane benchmarks</span><span>MIT License</span>' });
+const data = await (await fetch('./data/sugar.json')).json();
+const rows = summarizeSeasons(data.years);
+const pk = rows[2];
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${pk.totalBcm.toFixed(1)} bcm</b><span>Peak total water (SY21–22)</span></div><div class="kpi warn"><b>${pk.blueBcm.toFixed(1)} bcm</b><span>Peak blue irrigation water</span></div><div class="kpi bad"><b>${pk.peopleYrM.toFixed(0)}M</b><span>People-yrs @ 135 LPCD</span></div><div class="kpi good"><b>${rows[4].totalBcm.toFixed(1)} bcm</b><span>SY23–24 after caps</span></div>`;
+const W = 680, H = 205, sx = scale(0, 26, 175, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-sw'));
+rows.forEach((r, i) => { const y = 18 + i*36; text(s, 168, y+17, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:175,y:y+3,width:sx(r.totalBcm)-175,height:20,rx:3,fill:COL.indigo,opacity:0.35},s); const b2 = svg('rect',{x:175,y:y+3,width:sx(r.blueBcm)-175,height:20,rx:3,fill:COL.terra},s); text(s, sx(r.totalBcm)+6, y+17, `${r.totalBcm.toFixed(1)} bcm (${r.blueBcm.toFixed(1)} blue)`, {class:'lbl'}); hover(b2, `<b>${r.name}</b><br>${r.peopleYrM.toFixed(0)}M people-yrs`); hover(b, `<b>${r.name}</b><br>Export: ${r.export_mt} Mt`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Season</th><th class="num">Exports (Mt)</th><th class="num">Total bcm</th><th class="num">Blue bcm</th><th class="num">People-yrs</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.export_mt.toFixed(2)}</td><td class="num">${r.totalBcm.toFixed(2)}</td><td class="num">${r.blueBcm.toFixed(2)}</td><td class="num">${r.peopleYrM.toFixed(0)}M</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

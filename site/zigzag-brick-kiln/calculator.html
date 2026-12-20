@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payback Lab · Zigzag Brick Kilns</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Retrofit Calculator</div><h1>Test coal price and national kiln count</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Coal price (₹/tonne) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="5000" max="15000" step="500" value="9500"></div>
+<div class="ctl"><label>Kilns converted (k) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="10" max="140" step="10" value="100"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Annual coal saved &amp; CO₂ avoided (Mt/yr)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { kilnConversion } from './js/model.js';
+renderChrome({ brandMain: 'Zigzag Brick Kilns', brandSub: 'Coal & PM retrofit audit', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Payback Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/kilns.json')).json();
+const rc = document.getElementById('r-c'), rk = document.getElementById('r-k');
+function render() {
+  const coal = +rc.value, kilns = +rk.value * 1000;
+  document.getElementById('l-c').textContent = `₹${coal.toLocaleString()}/t`; document.getElementById('l-k').textContent = `${rk.value}k`;
+  history.replaceState(null, '', `?${new URLSearchParams({ coal: String(coal), kilns: rk.value })}`);
+  const r = kilnConversion(data, { coalRsT: coal, kilns });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi good"><b>${r.paybackYrs.toFixed(2)} yrs</b><span>Retrofit payback</span></div><div class="kpi"><b>₹${r.annualFuelSavingLakh.toFixed(1)} L</b><span>Fuel saved / kiln</span></div><div class="kpi warn"><b>${r.nationalCoalMt.toFixed(1)} Mt</b><span>Coal saved/yr</span></div><div class="kpi good"><b>${Math.round(r.nationalPmKt)} kt</b><span>PM avoided/yr</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, Math.max(40, r.nationalCo2Mt)*1.15, 145, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Coal saved', r.nationalCoalMt, COL.indigo], ['CO₂ avoided', r.nationalCo2Mt, COL.sage]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(s, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:sx(v)-145,height:22,rx:3,fill:col},s); text(s, sx(v)+6, y+19, `${v.toFixed(1)} Mt`, {class:'lbl'}); });
+}
+[rc, rk].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

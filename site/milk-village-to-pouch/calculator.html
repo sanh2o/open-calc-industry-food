@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain Lab · Milk Energy</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Cold-Chain Lab</div><h1>Vary BMC efficiency and electricity tariff</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>BMC chilling multiplier <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="0.6" max="1.8" step="0.1" value="1.0"></div>
+<div class="ctl"><label>Tariff (₹/kWh) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="4" max="14" step="0.5" value="8"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Energy share by stage (%)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { chainEnergy } from './js/model.js';
+renderChrome({ brandMain: 'Milk: Village to Pouch', brandSub: 'Dairy cold-chain energy', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Chain Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/stages.json')).json();
+const rb = document.getElementById('r-b'), rt = document.getElementById('r-t');
+function render() {
+  const bmcMult = +rb.value, tariff = +rt.value;
+  document.getElementById('l-b').textContent = `${bmcMult.toFixed(1)}×`; document.getElementById('l-t').textContent = `₹${tariff.toFixed(1)}`;
+  history.replaceState(null, '', `?${new URLSearchParams({ bmc: String(bmcMult), t: String(tariff) })}`);
+  const c = chainEnergy(data.stages, { bmcMult, gridRsKwh: tariff });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi"><b>${c.totalKwh.toFixed(3)}</b><span>Total kWh/L</span></div><div class="kpi warn"><b>${c.bmcSharePct.toFixed(1)}%</b><span>BMC share</span></div><div class="kpi good"><b>₹${c.totalCostRs.toFixed(2)}</b><span>Energy ₹/L</span></div><div class="kpi"><b>₹${(c.totalCostRs*1000).toFixed(0)}</b><span>Per 1,000 L</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 200, sx = scale(0, 65, 205, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  c.rows.forEach((r, i) => { const y = 12 + i*36; text(s, 198, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11}); svg('rect',{x:205,y:y+4,width:Math.max(3,sx(r.sharePct)-205),height:20,rx:3,fill:i===0?COL.terra:COL.indigo},s); text(s, sx(r.sharePct)+6, y+18, `${r.sharePct.toFixed(1)}%`, {class:'lbl'}); });
+}
+[rb, rt].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

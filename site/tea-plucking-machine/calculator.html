@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wage Lab · Tea-Plucking Machine</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Automation Threshold</div><h1>Raise daily wages to see when shears flip each region</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Daily plucking wage (₹) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="180" max="900" step="20" value="250"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Net gain of machine shear (₹/kg)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeRegions } from './js/model.js';
+renderChrome({ brandMain: 'Tea-Plucking Machine', brandSub: 'Wage vs. quality discount', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Wage Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/tea.json')).json();
+const rw = document.getElementById('r-w');
+function render() {
+  const wage = +rw.value;
+  document.getElementById('l-w').textContent = `₹${wage}/day`;
+  history.replaceState(null, '', `?${new URLSearchParams({ wage: String(wage) })}`);
+  const rows = summarizeRegions(data.regions, { wageRs: wage });
+  const winners = rows.filter((r) => r.machineWins).length;
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi"><b>${winners}/4</b><span>Regions favoring shear</span></div><div class="kpi good"><b>+₹${rows[0].harvestSavingKg.toFixed(2)}</b><span>Direct labour saving/kg</span></div><div class="kpi ${rows[0].machineWins?'good':'bad'}"><b>₹${rows[0].netGainKg.toFixed(2)}</b><span>Darjeeling net</span></div><div class="kpi ${rows[1].machineWins?'good':'bad'}"><b>₹${rows[1].netGainKg.toFixed(2)}</b><span>Assam orthodox net</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(-20, 22, 165, W-50);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: sx(0), x2: sx(0), y1: 8, y2: H-10, stroke: '#555', 'stroke-width': 1 }, s);
+  rows.forEach((r, i) => { const y = 16 + i*38, x0 = sx(0), xv = sx(r.netGainKg); text(s, 158, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:Math.min(x0,xv),y:y+4,width:Math.max(3,Math.abs(xv-x0)),height:22,rx:3,fill:r.machineWins?COL.sage:COL.terra},s); });
+}
+rw.addEventListener('input', render);
+render();
+</script></body></html>

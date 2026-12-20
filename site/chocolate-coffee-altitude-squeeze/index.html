@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffee &amp; Cocoa Altitude Squeeze</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #232 · Crop Climate · Derivative (BR/PE/KE/GLOBAL)</div><h1>How much coffee/cocoa land vanishes per +1 °C of warming?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Suitable mountain-belt area remaining (%) as warming shifts crop upslope</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Warming band table</h3><a class="small" href="calculator.html">Slide warming &amp; peak taper →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Coffee Altitude Squeeze', brandSub: 'Lapse Rate &amp; Mountain Taper', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { beltArea } from './js/model.js';
+const data = await (await fetch('./data/coffee.json')).json();
+const rows=data.warmings_c.map(w=>beltArea(data,w));
+document.getElementById('thesis').innerHTML = `Mountains narrow upward: pushing coffee <strong>154 m upslope per +1 °C</strong> leaves <strong>${rows[1].pctRemaining.toFixed(0)}% at +1 °C</strong>, <strong>${rows[3].pctRemaining.toFixed(0)}% at +2 °C</strong>, and <strong>${rows[4].pctRemaining.toFixed(0)}% at +3 °C</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>100%</b><span>Baseline (0 °C)</span></div><div class="kpi warn"><b>−${rows[1].pctLost.toFixed(1)}%</b><span>Lost @ +1 °C</span></div><div class="kpi bad"><b>−${rows[3].pctLost.toFixed(1)}%</b><span>Lost @ +2 °C</span></div><div class="kpi bad"><b>−${rows[4].pctLost.toFixed(1)}%</b><span>Lost @ +3 °C</span></div>`;
+const W=680,H=205,sx=scale(0,108,110,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36;text(g,102,y+17,`+${r.deltaC.toFixed(1)} °C`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:110,y:y+3,width:Math.max(3,sx(r.pctRemaining)-110),height:20,rx:3,fill:r.pctLost>40?COL.terra:r.pctLost>15?COL.ochre:COL.teal},g);text(g,sx(r.pctRemaining)+6,y+18,`${r.pctRemaining.toFixed(1)}% left (${Math.round(r.lo)}–${Math.round(r.hi)} m)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Warming</th><th class="num">Band (m)</th><th class="num">Remaining</th><th class="num">Lost</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>+${r.deltaC.toFixed(1)} °C</td><td class="num">${Math.round(r.lo)}–${Math.round(r.hi)} m</td><td class="num">${r.pctRemaining.toFixed(1)}%</td><td class="num">−${r.pctLost.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

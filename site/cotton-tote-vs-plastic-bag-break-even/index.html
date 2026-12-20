@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cotton Tote vs. Plastic Bag Break-Even</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #237 · LCA Reality Check · Original (EU/US/IN/GLOBAL)</div><h1>How many times must you reuse a cotton tote to beat a thin plastic bag?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Reuses required to tie 1 thin HDPE bag on CO₂ emissions alone</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Climate vs. all-indicator LCA</h3><a class="small" href="calculator.html">Slide weekly shopping trips →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Tote Bag Break-Even', brandSub: 'Reuses vs Single-Use HDPE', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { bagBreakeven } from './js/model.js';
+const data = await (await fetch('./data/bags.json')).json();
+const rows=data.bags.map(b=>bagBreakeven(b,{hdpeCo2:data.hdpe_co2_g}));
+document.getElementById('thesis').innerHTML = `A <strong>cotton tote</strong> needs <strong>${Math.round(rows[3].co2Uses)} uses on CO₂ alone</strong> — and <strong>${rows[3].uses_all_lca.toLocaleString()} uses (${rows[3].yrsAllLca.toFixed(0)} yrs!)</strong> across all Danish EPA indicators — vs <strong>${Math.round(rows[1].co2Uses)} uses</strong> for woven PP.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(rows[2].co2Uses)} uses</b><span>Paper (CO₂ only)</span></div><div class="kpi good"><b>${Math.round(rows[0].co2Uses)} uses</b><span>Thick LDPE (CO₂)</span></div><div class="kpi warn"><b>${Math.round(rows[1].co2Uses)} uses</b><span>Woven PP (CO₂)</span></div><div class="kpi bad"><b>${Math.round(rows[3].co2Uses)} uses</b><span>Cotton (CO₂ only)</span></div>`;
+const W=680,H=190,sx=scale(0,155,215,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,206,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:215,y:y+3,width:Math.max(3,sx(r.co2Uses)-215),height:20,rx:3,fill:r.id==='cotton'?COL.terra:COL.teal},g);text(g,sx(r.co2Uses)+6,y+18,`${Math.round(r.co2Uses)} uses (${r.yrsClimate.toFixed(2)} yrs)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Bag Type</th><th class="num">CO₂ (g)</th><th class="num">CO₂ Uses</th><th class="num">All-LCA Uses</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.co2_g}</td><td class="num">${Math.round(r.co2Uses)}</td><td class="num">${r.uses_all_lca.toLocaleString()}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

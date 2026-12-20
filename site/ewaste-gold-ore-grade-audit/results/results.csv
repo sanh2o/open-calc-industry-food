@@ -1,0 +1,5 @@
+source,au_g_t,rec_g_t,usd_per_t
+low_ore,1,0.85,70
+rich_ore,5,4.50,369
+mixed_pcb,180,165.60,13579
+phone_pcb,320,300.80,24666

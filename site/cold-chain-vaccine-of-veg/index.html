@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vaccine vs. Tomato Cold Chain</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #154 · Value-Density Logistics</div><h1>Why does a vaccine get a cold chain, but a tomato doesn’t?</h1><p class="thesis">Keeping 1 kg cold for a week costs roughly the same <strong>₹9.80</strong> regardless of what’s inside the box. That’s <strong>0.002% of a vaccine’s value</strong> — and <strong>39.2% of a ₹25/kg tomato</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>7-day cooling cost as % of product value (₹1.40/kg-day)</h3><div id="chart-vc"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Value-density ladder</h3><a class="small" href="calculator.html">Simulate cooling cost &amp; duration →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeItems } from './js/model.js';
+renderChrome({ brandMain: 'Vaccine vs. Tomato', brandSub: 'Cold-chain value density', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Cost Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative ₹1.40/kg-day benchmark</span><span>MIT License</span>' });
+const data = await (await fetch('./data/goods.json')).json();
+const rows = summarizeItems(data.items);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>0.002%</b><span>Vaccine 7-day cooling cost</span></div><div class="kpi good"><b>2.3%</b><span>Berry 7-day cooling cost</span></div><div class="kpi bad"><b>${rows[4].pctOfValue7d.toFixed(1)}%</b><span>Tomato 7-day cooling cost</span></div><div class="kpi bad"><b>${rows[5].pctOfValue7d.toFixed(1)}%</b><span>Potato 7-day cooling cost</span></div>`;
+const W = 680, H = 225, sx = scale(0, 62, 190, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-vc'));
+rows.forEach((r, i) => { const y = 16 + i*34; text(s, 182, y+17, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:190,y:y+3,width:Math.max(2,sx(r.pctOfValue7d)-190),height:20,rx:3,fill:r.worthCooling7d?COL.sage:COL.terra},s); text(s, sx(r.pctOfValue7d)+6, y+17, r.pctOfValue7d < 0.1 ? `${r.pctOfValue7d.toFixed(4)}%` : `${r.pctOfValue7d.toFixed(1)}%`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>Value: ₹${r.value_rs_kg.toLocaleString('en-IN')}/kg`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Item</th><th class="num">Value ₹/kg</th><th class="num">7d Cooling %</th><th>Worth 7d?</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">₹${r.value_rs_kg.toLocaleString('en-IN')}</td><td class="num">${r.pctOfValue7d < 0.1 ? r.pctOfValue7d.toFixed(4) : r.pctOfValue7d.toFixed(1)}%</td><td>${r.worthCooling7d?'Yes':'No'}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

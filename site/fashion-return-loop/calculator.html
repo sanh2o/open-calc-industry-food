@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Return Lab · Fashion Return Loop</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Return-Rate Multiplier</div><h1>Dial return rate and see the non-linear 1/(1−r) spike</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Return rate (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0" max="0.55" step="0.05" value="0.30"></div>
+<div class="ctl"><label>Damaged / unsellable loss <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="0.20" step="0.02" value="0.08"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>CO₂ multiplier per kept garment</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { returnImpact } from './js/model.js';
+renderChrome({ brandMain: 'Fashion Return Loop', brandSub: 'Reverse logistics & CO₂', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Return Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/returns.json')).json();
+const rr = document.getElementById('r-r'), rs = document.getElementById('r-s');
+function render() {
+  const r = +rr.value, sl = +rs.value;
+  document.getElementById('l-r').textContent = `${Math.round(r*100)}%`; document.getElementById('l-s').textContent = `${Math.round(sl*100)}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ r: String(r), sl: String(sl) })}`);
+  const x = returnImpact(data.categories[2], { returnRateOverride: r, salvageLossPct: sl });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi warn"><b>+${x.extraReturnsPerKept.toFixed(2)}</b><span>Extra round-trips</span></div><div class="kpi bad"><b>₹${Math.round(x.totalTaxPerKeptRs)}</b><span>Hidden ₹/kept</span></div><div class="kpi"><b>${x.taxPctOfAov.toFixed(1)}%</b><span>Tax as % of AOV</span></div><div class="kpi bad"><b>${x.co2Mult.toFixed(2)}×</b><span>Parcel CO₂ mult.</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, 4.0, 145, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Keep 1st try', 1.0, COL.sage], ['With returns', x.co2Mult, COL.terra]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(s, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:sx(v)-145,height:22,rx:3,fill:col},s); text(s, sx(v)+6, y+19, `${v.toFixed(2)}× CO₂`, {class:'lbl'}); });
+}
+[rr, rs].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

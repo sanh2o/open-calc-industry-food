@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fashion Return Loop Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #151 · Reverse Logistics Physics</div><h1>What does “free return shipping” cost in carbon and money?</h1><p class="thesis">At a <strong>38% return rate</strong>, shoppers trigger <strong>+0.61 extra full round-trip deliveries for every single item kept</strong> — silently adding <strong>₹259/garment (10.8% of AOV)</strong> and <strong>multiplying delivery CO₂ by 2.2×</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Hidden reverse-logistics + salvage cost per kept order (₹)</h3><div id="chart-fr"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Category return multiplier</h3><a class="small" href="calculator.html">Simulate return rate (0–55%) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeCategories } from './js/model.js';
+renderChrome({ brandMain: 'Fashion Return Loop', brandSub: 'Reverse logistics & CO₂', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Return Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative e-commerce return tiers</span><span>MIT License</span>' });
+const data = await (await fetch('./data/returns.json')).json();
+const rows = summarizeCategories(data.categories);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>${rows[0].co2Mult.toFixed(2)}×</b><span>Electronics CO₂ mult.</span></div><div class="kpi warn"><b>+${rows[2].extraReturnsPerKept.toFixed(2)}</b><span>Footwear extra round-trips</span></div><div class="kpi bad"><b>₹${Math.round(rows[3].totalTaxPerKeptRs)}</b><span>Ethnic wear hidden tax/kept</span></div><div class="kpi bad"><b>${rows[3].co2Mult.toFixed(2)}×</b><span>Ethnic wear parcel CO₂</span></div>`;
+const W = 680, H = 195, sx = scale(0, 320, 190, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-fr'));
+rows.forEach((r, i) => { const y = 20 + i*40; text(s, 182, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:190,y:y+4,width:sx(r.totalTaxPerKeptRs)-190,height:22,rx:3,fill:r.rPct>=30?COL.terra:(r.rPct>10?COL.indigo:COL.sage)},s); text(s, sx(r.totalTaxPerKeptRs)+6, y+19, `₹${Math.round(r.totalTaxPerKeptRs)} (${r.co2Mult.toFixed(2)}× CO₂)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>Return rate: ${r.rPct.toFixed(0)}%`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Category</th><th class="num">Return %</th><th class="num">Hidden ₹</th><th class="num">% AOV</th><th class="num">CO₂ Mult.</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.rPct.toFixed(0)}%</td><td class="num">₹${Math.round(r.totalTaxPerKeptRs)}</td><td class="num">${r.taxPctOfAov.toFixed(1)}%</td><td class="num">${r.co2Mult.toFixed(2)}×</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

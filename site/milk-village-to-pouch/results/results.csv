@@ -1,0 +1,6 @@
+stage,kwh_per_l,share_pct,cost_rs_per_l
+"Village BMC Chilling (35→4 °C)",0.085,40.5,0.68
+"Insulated Tanker Haul (200 km)",0.032,15.2,0.26
+"Pasteurization & Homogenization",0.048,22.9,0.38
+"LDPE Pouch Packaging & Cold Room",0.028,13.3,0.22
+"Retail Crate Delivery (50 km)",0.017,8.1,0.14

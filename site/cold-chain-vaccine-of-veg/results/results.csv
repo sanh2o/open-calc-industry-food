@@ -1,0 +1,7 @@
+item,value_rs_kg,pct_per_day,pct_7_days,worth_7d
+"Biologic / mRNA Vaccine",450000,0.0003,0.00,true
+"Insulin / Cold Pharma",85000,0.0016,0.01,true
+"Strawberries / Cherries",420,0.3333,2.33,true
+"Export Table Grapes",160,0.8750,6.12,true
+"Fresh Tomato (Mandis)",25,5.6000,39.20,false
+"Table Potato",18,7.7778,54.44,false

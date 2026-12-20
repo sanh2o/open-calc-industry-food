@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10-Minute Dark Store Math</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #150 · Quick-Commerce Unit Economics</div><h1>Can a 10-minute delivery dark store make money?</h1><p class="thesis">On a <strong>₹480 basket</strong>, product margin + ads barely clear rider delivery, picking, and shrink — leaving just <strong>₹29.20 contribution margin/order</strong>. A ₹9.5 L/month dark store must hit <strong>~1,084 orders/day (~68/hr)</strong> before earning a single rupee of profit.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Dark-store monthly P&amp;L by daily order density (₹ lakh/month)</h3><div id="chart-ds"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Volume break-even ladder</h3><a class="small" href="calculator.html">Simulate AOV, margin &amp; rider cost →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeTiers } from './js/model.js';
+renderChrome({ brandMain: '10-Min Dark Store Math', brandSub: 'Unit economics & break-even', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','P&L Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative dark-store P&amp;L</span><span>MIT License</span>' });
+const data = await (await fetch('./data/store.json')).json();
+const rows = summarizeTiers(data), be = rows[0].breakevenOrdersDay;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi warn"><b>₹${rows[0].cmPerOrder.toFixed(1)}</b><span>Contribution / order</span></div><div class="kpi bad"><b>${Math.round(be).toLocaleString()}</b><span>Break-even orders / day</span></div><div class="kpi"><b>${Math.round(be/16)} / hr</b><span>Peak hourly cadence</span></div><div class="kpi good"><b>+₹${rows[5].monthlyProfitLakh.toFixed(1)} L</b><span>Profit @ 2,000/day</span></div>`;
+const W = 680, H = 220, sx = scale(-8, 10, 125, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ds'));
+svg('line', { x1: sx(0), x2: sx(0), y1: 10, y2: H-14, stroke: '#555', 'stroke-width': 1.2 }, s);
+rows.forEach((r, i) => { const y = 20 + i*32, x0 = sx(0), xv = sx(r.monthlyProfitLakh); text(s, 118, y+16, `${r.ordersPerDay}/day`, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:Math.min(x0,xv),y:y+3,width:Math.max(3,Math.abs(xv-x0)),height:20,rx:3,fill:r.profitable?COL.sage:COL.terra},s); text(s, r.profitable?xv+6:xv-6, y+17, `${r.monthlyProfitLakh>0?'+':''}₹${r.monthlyProfitLakh.toFixed(1)} L`, {'text-anchor':r.profitable?'start':'end','class':'lbl'}); hover(b, `<b>${r.ordersPerDay} orders/day</b><br>${r.ordersPerHr.toFixed(0)} orders/hr`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Orders/day</th><th class="num">Orders/hr</th><th class="num">Monthly P&amp;L</th><th>Status</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.ordersPerDay.toLocaleString()}</td><td class="num">${r.ordersPerHr.toFixed(0)}</td><td class="num">${r.monthlyProfitLakh>0?'+':''}₹${r.monthlyProfitLakh.toFixed(1)} L</td><td>${r.profitable?'Profit':'Loss'}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

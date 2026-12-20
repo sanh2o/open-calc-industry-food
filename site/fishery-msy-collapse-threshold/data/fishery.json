@@ -1,0 +1,1 @@
+{"schema":"fishery-msy-v1","sources":{"basis":"Exact Gordon-Schaefer logistic growth model B(t+1) = B(t) + r*B*(1-B/K) - H; MSY = r*K/4"},"r":0.4,"K":1000,"B0":600,"years":30,"quotas_pct":[80,95,100,110,120]}

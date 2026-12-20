@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Semiconductor Fab Water Recycling</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">UPW Recycle Lab</div><h1>Adjust wafer starts &amp; recycle rate %</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Recycle rate (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="30" max="95" step="2" value="75"></div>
+<div class="ctl"><label>Wafer starts / mo (k) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="25" max="200" step="25" value="100"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Recycled vs. net municipal draw (MLD)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Fab Water Recycling', brandSub: 'Ultrapure Gross vs Net Draw', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { fabWater } from './js/model.js';
+const data = await (await fetch('./data/fabwater.json')).json();
+const rr=document.getElementById('r-r'),rw=document.getElementById('r-w');
+function render(){const rp=+rr.value,wm=+rw.value*1000,r=fabWater(data,rp,{wafersMo:wm});document.getElementById('l-r').textContent=`${rp}%`;document.getElementById('l-w').textContent=`${rw.value}k/mo`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${r.netMld.toFixed(1)} MLD</b><span>Net draw</span></div><div class="kpi"><b>${r.grossMld.toFixed(1)} MLD</b><span>Gross flow</span></div><div class="kpi"><b>${Math.round(r.netLWafer).toLocaleString()} L</b><span>Net / wafer</span></div><div class="kpi warn"><b>${Math.round(r.peopleEq).toLocaleString()}</b><span>Residents eq.</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=95,sx=scale(0,Math.max(10,r.grossMld)*1.1,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+const rec=r.grossMld-r.netMld;text(g,122,48,'Water loop',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(2,sx(rec)-130),height:24,rx:2,fill:COL.teal},g);svg('rect',{x:sx(rec),y:32,width:Math.max(2,sx(r.grossMld)-sx(rec)),height:24,rx:2,fill:COL.terra},g);text(g,sx(r.grossMld/2),75,`Reused ${rec.toFixed(1)} MLD · Fresh ${r.netMld.toFixed(1)} MLD`,{'text-anchor':'middle','font-size':11.5});}
+[rr,rw].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · E-Waste vs. Gold Ore Grade</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Urban Mining Lab</div><h1>Adjust PCB gold grade &amp; recovery %</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>PCB recovery (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="40" max="98" step="2" value="94"></div>
+<div class="ctl"><label>Gold price ($/g) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="50" max="130" step="2" value="82"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Smartphone PCB value vs. open-pit ore ($/t)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'E-Waste Ore Grade', brandSub: 'Urban Mining vs Open-Pit Rock', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { recoverableGold } from './js/model.js';
+const data = await (await fetch('./data/ewaste.json')).json();
+const rr=document.getElementById('r-r'),rp=document.getElementById('r-p');
+function render(){const rec=+rr.value/100,pg=+rp.value;document.getElementById('l-r').textContent=`${Math.round(rec*100)}%`;document.getElementById('l-p').textContent=`$${pg}/g`;
+const ph=recoverableGold(data.sources_list[3],{recOverride:rec,auUsdG:pg}),lo=recoverableGold(data.sources_list[0],{auUsdG:pg});
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>$${Math.round(ph.usdPerT).toLocaleString()}</b><span>Phone PCB / t</span></div><div class="kpi bad"><b>$${Math.round(lo.usdPerT)}</b><span>Open-pit ore / t</span></div><div class="kpi"><b>${Math.round(ph.gPerT/lo.gPerT)}×</b><span>Grade multiple</span></div><div class="kpi"><b>${Math.round(ph.gPerT)} g</b><span>Gold / t PCB</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(10000,ph.usdPerT)*1.15,140,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Phone PCB',ph.usdPerT,COL.teal],['Open-pit ore',lo.usdPerT,COL.terra]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,132,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:140,y:y+4,width:Math.max(3,sx(v)-140),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`$${Math.round(v).toLocaleString()}/t`,{class:'lbl'});});}
+[rr,rp].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

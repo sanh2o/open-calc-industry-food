@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Milk: Village to Pouch</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #143 · Cooperative Cold Chain</div><h1>How does milk get from village to pouch, and at what energy?</h1><p class="thesis">Moving milk 250 km from udder to retail pouch takes just <strong>0.21 kWh/L (₹1.68/L)</strong> — and <strong>40.5% of the entire energy budget</strong> happens in the <strong>very first hour of village chilling (35 °C → 4 °C)</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Energy per litre across the cooperative dairy chain (kWh/L)</h3><div id="chart-m"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Stage-by-stage breakdown</h3><a class="small" href="calculator.html">Simulate power tariff &amp; BMC efficiency →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { chainEnergy } from './js/model.js';
+renderChrome({ brandMain: 'Milk: Village to Pouch', brandSub: 'Dairy cold-chain energy', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Chain Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative cooperative benchmarks</span><span>MIT License</span>' });
+const data = await (await fetch('./data/stages.json')).json();
+const c = chainEnergy(data.stages, { gridRsKwh: data.grid_rs_kwh });
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi"><b>${c.totalKwh.toFixed(2)} kWh/L</b><span>Total chain energy</span></div><div class="kpi warn"><b>${c.bmcSharePct.toFixed(1)}%</b><span>Spent in first-hour chilling</span></div><div class="kpi good"><b>₹${c.totalCostRs.toFixed(2)}/L</b><span>Energy cost @ ₹8/kWh</span></div><div class="kpi"><b>35 → 4 °C</b><span>Rapid thermal drop</span></div>`;
+const W = 680, H = 220, sx = scale(0, 0.11, 225, W-60), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-m'));
+c.rows.forEach((r, i) => { const y = 18 + i*38; text(s, 217, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:225,y:y+4,width:sx(r.kwh)-225,height:21,rx:3,fill:i===0?COL.terra:COL.indigo},s); text(s, sx(r.kwh)+6, y+19, `${r.kwh.toFixed(3)} kWh (${r.sharePct.toFixed(0)}%)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>₹${r.costRs.toFixed(2)}/L`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Stage</th><th class="num">kWh/L</th><th class="num">Share</th><th class="num">₹/L</th></tr></thead><tbody>` + c.rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.kwh.toFixed(3)}</td><td class="num">${r.sharePct.toFixed(1)}%</td><td class="num">₹${r.costRs.toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

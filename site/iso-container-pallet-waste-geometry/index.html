@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ISO Container Pallet Waste Geometry</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #231 · Standards Geometry · Derivative (EU/US/GLOBAL)</div><h1>How much empty air ships inside a 40-ft container because pallets don’t match?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Floor-area waste (%) inside a 40-ft ISO container (28.30 m²)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Pallet packing comparison</h3><a class="small" href="calculator.html">Slide container freight rate →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Pallet Waste Geometry', brandSub: 'EUR vs GMA in 40-ft ISO', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { palletFill } from './js/model.js';
+const data = await (await fetch('./data/pallets.json')).json();
+const rows=data.pallets.map(p=>palletFill(data,p));
+document.getElementById('thesis').innerHTML = `Legacy pallet sizes ship empty floor air: <strong>EUR-1 wastes ${rows[0].wastePct.toFixed(1)}%</strong>, <strong>US GMA wastes ${rows[1].wastePct.toFixed(1)}%</strong>, and <strong>ISO-2 wastes ${rows[2].wastePct.toFixed(1)}%</strong> of every 40-ft ISO container.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].wastePct.toFixed(1)}%</b><span>EUR-1 waste</span></div><div class="kpi warn"><b>${rows[1].wastePct.toFixed(1)}%</b><span>US GMA waste</span></div><div class="kpi"><b>${rows[2].wastePct.toFixed(1)}%</b><span>ISO-2 waste</span></div><div class="kpi good"><b>$${Math.round(rows[0].wastedUsd)}</b><span>EUR wasted / $3.5k</span></div>`;
+const W=680,H=190,sx=scale(0,22,215,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,206,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:215,y:y+3,width:Math.max(3,sx(r.wastePct)-215),height:20,rx:3,fill:r.wastePct>12?COL.terra:r.wastePct>8?COL.ochre:COL.teal},g);text(g,sx(r.wastePct)+6,y+18,`${r.wastePct.toFixed(1)}% ($${Math.round(r.wastedUsd)})`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Standard</th><th class="num">Used m²</th><th class="num">Fill %</th><th class="num">Waste %</th><th class="num">Wasted $</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.usedArea.toFixed(2)}</td><td class="num">${r.fillPct.toFixed(1)}%</td><td class="num">${r.wastePct.toFixed(1)}%</td><td class="num">$${Math.round(r.wastedUsd)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

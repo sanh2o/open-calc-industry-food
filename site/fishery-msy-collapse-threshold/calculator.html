@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Fishery MSY Collapse Threshold</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Logistic Collapse Simulator</div><h1>Simulate quota % of MSY over 30 years</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Quota (% of MSY) <span class="v" id="l-q"></span></label><input id="r-q" type="range" min="60" max="135" step="5" value="110"></div>
+<div class="ctl"><label>Horizon (years) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="15" max="40" step="5" value="30"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Biomass curve (out of K=1,000)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Fishery Collapse Lab', brandSub: 'Gordon-Schaefer Quota Cliff', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { simFishery } from './js/model.js';
+const data = await (await fetch('./data/fishery.json')).json();
+const rq=document.getElementById('r-q'),ry=document.getElementById('r-y');
+function render(){const q=+rq.value,y=+ry.value,r=simFishery(data,q,{years:y});document.getElementById('l-q').textContent=`${q}% MSY`;document.getElementById('l-y').textContent=`${y} yrs`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.collapseYr?'bad':'good'}"><b>${r.finalPctK.toFixed(1)}%</b><span>Final % K</span></div><div class="kpi"><b>${r.harvest.toFixed(0)}</b><span>Annual catch</span></div><div class="kpi ${r.collapseYr?'bad':'good'}"><b>${r.collapseYr?'Yr '+r.collapseYr:'None'}</b><span>Collapse year</span></div><div class="kpi"><b>100</b><span>MSY level</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=130,sx=scale(0,y,40,W-25),sy=scale(0,800,H-24,14),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('path',{d:r.series.map((b,i)=>`${i===0?'M':'L'}${sx(i).toFixed(1)},${sy(b).toFixed(1)}`).join(' '),fill:'none',stroke:r.collapseYr?COL.terra:COL.teal,'stroke-width':2.5},g);text(g,44,sy(500),'K/2 = MSY point',{'font-size':10,fill:COL.indigo});}
+[rq,ry].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Natural Gas Inside a Loaf of Bread</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Gas-to-Loaf Lab</div><h1>Adjust gas price &amp; wheat nitrogen intensity</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Natural gas ($/m³) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="0.15" max="2.50" step="0.05" value="0.45"></div>
+<div class="ctl"><label>kg N / kg wheat <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="0.015" max="0.055" step="0.002" value="0.032"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Gas embedded in 100 family loaves (m³)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Gas-to-Bread Chain', brandSub: 'Haber-Bosch Energy per Loaf', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { loafGas } from './js/model.js';
+const rp=document.getElementById('r-p'),rn=document.getElementById('r-n');
+function render(){const pg=+rp.value,nr=+rn.value,r=loafGas({kg_n_per_kg_wheat:nr},{gasUsdM3:pg});document.getElementById('l-p').textContent=`$${pg.toFixed(2)}/m³`;document.getElementById('l-n').textContent=nr.toFixed(3);
+document.getElementById('ck').innerHTML=`<div class="kpi warn"><b>${r.litresGas.toFixed(1)} L</b><span>Gas / loaf</span></div><div class="kpi"><b>${r.gasCostCents.toFixed(2)}¢</b><span>Gas cost / loaf</span></div><div class="kpi"><b>${(r.gasM3*100).toFixed(2)} m³</b><span>Per 100 loaves</span></div><div class="kpi"><b>${(r.nKg*1000).toFixed(1)} g</b><span>Nitrogen / loaf</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,5.5,135,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,127,48,'100 loaves',{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:32,width:Math.max(3,sx(r.gasM3*100)-135),height:24,rx:3,fill:COL.indigo},g);text(g,sx(r.gasM3*100)+6,49,`${(r.gasM3*100).toFixed(2)} m³ gas`,{class:'lbl'});}
+[rp,rn].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

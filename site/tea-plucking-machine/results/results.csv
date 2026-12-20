@@ -1,0 +1,5 @@
+region,leaf_price_rs,disc_pct,harvest_save_kg,quality_pen_kg,net_gain_kg,winner
+"Darjeeling (Orthodox)",75,28,5.42,21.00,-15.58,Hand
+"Assam Orthodox",38,18,5.42,6.84,-1.42,Hand
+"Assam CTC",28,8,5.42,2.24,3.18,Machine
+"South India / Nilgiris",22,6,5.42,1.32,4.10,Machine

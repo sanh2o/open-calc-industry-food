@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solar PV Supply-Chain Chokepoint</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #234 · Clean-Tech Supply · Derivative (CN/IN/US/EU)</div><h1>Which slice of a solar panel is hardest for non-China factories to replace?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Upstream concentration (% global share) &amp; capex per GW</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">5-stage chain breakdown</h3><a class="small" href="calculator.html">Simulate localization premium →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Solar Supply Chokepoint', brandSub: 'Share &amp; Energy by Step', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { chainMetrics } from './js/model.js';
+const data = await (await fetch('./data/solarchoke.json')).json(), m = chainMetrics(data.steps);
+document.getElementById('thesis').innerHTML = `Module assembly needs just <strong>$${data.steps[4].capex_m_gw}M/GW (${m.rows[4].capexSharePct.toFixed(1)}% of chain capex)</strong>. The true choke sits upstream in <strong>${m.maxStep.name} (${m.maxStep.cn_share}%)</strong> and <strong>Polysilicon (89%)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${m.maxStep.cn_share}%</b><span>Wafer concentration</span></div><div class="kpi warn"><b>$${m.totalCapexGw}M</b><span>Full-chain capex/GW</span></div><div class="kpi good"><b>$${data.steps[4].capex_m_gw}M</b><span>Module-only capex</span></div><div class="kpi"><b>${(m.rows[0].capexSharePct+m.rows[1].capexSharePct).toFixed(0)}%</b><span>Poly+wafer capex %</span></div>`;
+const W=680,H=205,sx=scale(0,108,165,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+m.rows.forEach((r,i)=>{const y=14+i*36;text(g,157,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:165,y:y+3,width:Math.max(3,sx(r.cn_share)-165),height:20,rx:3,fill:r.cn_share>=90?COL.terra:r.cn_share>=85?COL.ochre:COL.indigo},g);text(g,sx(r.cn_share)+6,y+18,`${r.cn_share}% ($${r.capex_m_gw}M/GW)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Stage</th><th class="num">Top Share</th><th class="num">Capex/GW</th><th class="num">Capex %</th></tr></thead><tbody>`+m.rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.cn_share}%</td><td class="num">$${r.capex_m_gw}M</td><td class="num">${r.capexSharePct.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

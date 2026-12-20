@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Coffee &amp; Cocoa Altitude Squeeze</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Hypsometric Squeeze Lab</div><h1>Adjust warming (°C) &amp; mountain taper</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Warming (°C) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="0" max="4.0" step="0.25" value="1.5"></div>
+<div class="ctl"><label>Peak taper exp. <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="0.5" max="2.5" step="0.1" value="1.4"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Remaining vs. lost growing belt (%)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Coffee Altitude Squeeze', brandSub: 'Lapse Rate &amp; Mountain Taper', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { beltArea } from './js/model.js';
+const data = await (await fetch('./data/coffee.json')).json();
+const rw=document.getElementById('r-w'),rt=document.getElementById('r-t');
+function render(){const w=+rw.value,t=+rt.value,r=beltArea(data,w,{taper:t});document.getElementById('l-w').textContent=`+${w.toFixed(2)} °C`;document.getElementById('l-t').textContent=t.toFixed(1);
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.pctLost>35?'bad':'warn'}"><b>${r.pctRemaining.toFixed(1)}%</b><span>Belt remaining</span></div><div class="kpi bad"><b>−${r.pctLost.toFixed(1)}%</b><span>Belt lost</span></div><div class="kpi"><b>${Math.round(r.lo)} m</b><span>New floor</span></div><div class="kpi"><b>${Math.round(r.hi)} m</b><span>New ceiling</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=95,sx=scale(0,100,120,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,112,48,'Usable land',{'text-anchor':'end','font-size':12});svg('rect',{x:120,y:32,width:Math.max(2,sx(r.pctRemaining)-120),height:24,rx:3,fill:COL.teal},g);svg('rect',{x:sx(r.pctRemaining),y:32,width:Math.max(0,sx(100)-sx(r.pctRemaining)),height:24,rx:3,fill:COL.terra},g);text(g,sx(50),75,`Remaining ${r.pctRemaining.toFixed(0)}% · Lost ${r.pctLost.toFixed(0)}%`,{'text-anchor':'middle','font-size':11.5});}
+[rw,rt].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tea-Plucking Machine Economics</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #145 · Agri-Robotics Trade-Off</div><h1>When does a tea-plucking shear beat hand plucking?</h1><p class="thesis">A mechanical shear slashes harvest labour from <strong>₹10.42 → ₹5.00/kg (+₹5.42 saved)</strong>. Yet it <strong>loses by ₹15.58/kg in Darjeeling</strong> and <strong>wins by +₹4.10/kg in Nilgiris</strong>: coarse-leaf quality discounts — not cheap wages — keep hands on fine tea bushes.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Net gain of switching from hand to machine shear (₹/kg green leaf)</h3><div id="chart-t"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Regional harvest vs. quality trade-off</h3><a class="small" href="calculator.html">Test wage rise &amp; quality discount →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeRegions } from './js/model.js';
+renderChrome({ brandMain: 'Tea-Plucking Machine', brandSub: 'Wage vs. quality discount', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Wage Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative estate economics</span><span>MIT License</span>' });
+const data = await (await fetch('./data/tea.json')).json();
+const rows = summarizeRegions(data.regions);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>+₹5.42/kg</b><span>Direct harvest saving</span></div><div class="kpi bad"><b>−₹${Math.abs(rows[0].netGainKg).toFixed(2)}</b><span>Darjeeling net (hand wins)</span></div><div class="kpi good"><b>+₹${rows[3].netGainKg.toFixed(2)}</b><span>Nilgiris net (shear wins)</span></div><div class="kpi warn"><b>${rows[0].breakevenDiscPct.toFixed(1)}%</b><span>Darjeeling max safe disc.</span></div>`;
+const W = 680, H = 195, sx = scale(-18, 6, 175, W-55), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-t'));
+svg('line', { x1: sx(0), x2: sx(0), y1: 10, y2: H-14, stroke: '#555', 'stroke-width': 1.2 }, s);
+rows.forEach((r, i) => { const y = 20 + i*40, x0 = sx(0), xv = sx(r.netGainKg); text(s, 168, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:Math.min(x0,xv),y:y+4,width:Math.max(3,Math.abs(xv-x0)),height:22,rx:3,fill:r.machineWins?COL.sage:COL.terra},s); text(s, r.machineWins?xv+6:xv-6, y+19, `${r.netGainKg>0?'+':''}₹${r.netGainKg.toFixed(2)}/kg`, {'text-anchor':r.machineWins?'start':'end','class':'lbl'}); hover(b, `<b>${r.name}</b><br>Penalty: −₹${r.qualityPenaltyKg.toFixed(2)}/kg`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Region</th><th class="num">Leaf ₹/kg</th><th class="num">Penalty</th><th class="num">Net/kg</th><th>Winner</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">₹${r.leaf_price}</td><td class="num">−₹${r.qualityPenaltyKg.toFixed(2)}</td><td class="num">${r.netGainKg>0?'+':''}₹${r.netGainKg.toFixed(2)}</td><td>${r.machineWins?'Machine':'Hand'}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

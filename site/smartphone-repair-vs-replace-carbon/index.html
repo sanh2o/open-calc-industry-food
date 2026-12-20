@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smartphone Repair vs. Replace CO₂</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #239 · Device Lifecycle · Original (GLOBAL)</div><h1>When does fixing a cracked/slow phone beat buying a new one?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Annualized smartphone carbon (kg CO₂e / yr; battery swap included ≥4 yrs)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Upgrade cycle comparison</h3><a class="small" href="calculator.html">Slide upgrade years →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Repair vs Replace CO₂', brandSub: 'Embodied vs Annual Use Carbon', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { annualCo2 } from './js/model.js';
+const data = await (await fetch('./data/phoneco2.json')).json();
+const rows=data.cycles.map(y=>annualCo2(data,y,{includeBattery:y>=4}));
+document.getElementById('thesis').innerHTML = `At a <strong>2-year cycle</strong>, manufacturing is <strong>${rows[0].mfgSharePct.toFixed(0)}% of emissions (${rows[0].kgPerYr.toFixed(1)} kg/yr)</strong>. Swapping one battery (+7 kg) to reach <strong>6 years</strong> cuts it to <strong>${rows[4].kgPerYr.toFixed(1)} kg/yr</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].kgPerYr.toFixed(1)} kg/yr</b><span>2-yr replacement</span></div><div class="kpi warn"><b>${rows[2].kgPerYr.toFixed(1)} kg/yr</b><span>4-yr + battery</span></div><div class="kpi good"><b>${rows[4].kgPerYr.toFixed(1)} kg/yr</b><span>6-yr + battery</span></div><div class="kpi"><b>${rows[0].mfgSharePct.toFixed(0)}%</b><span>Mfg share @ 2 yr</span></div>`;
+const W=680,H=205,sx=scale(0,42,120,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36;text(g,112,y+17,`${r.years} yrs`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:120,y:y+3,width:Math.max(3,sx(r.kgPerYr)-120),height:20,rx:3,fill:r.years<=2?COL.terra:r.years<=4?COL.ochre:COL.teal},g);text(g,sx(r.kgPerYr)+6,y+18,`${r.kgPerYr.toFixed(1)} kg/yr (${r.mfgSharePct.toFixed(0)}% mfg)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Cycle</th><th class="num">Total kg</th><th class="num">kg / yr</th><th class="num">Mfg Share</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.years} yrs${r.years>=4?' (+bat)':''}</td><td class="num">${r.totalKg.toFixed(1)}</td><td class="num">${r.kgPerYr.toFixed(1)}</td><td class="num">${r.mfgSharePct.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

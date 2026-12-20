@@ -1,0 +1,1 @@
+{"schema":"buffet-spoilage-v1","sources":{"basis":"Safety-stock spoilage model (fixed display trays + 1.65*sigma*sqrt(N) buffer divided by covers served)"},"display_floor_kg":12.0,"kg_per_guest":0.45,"z_sigma":0.55,"counts":[25,50,100,200,400]}

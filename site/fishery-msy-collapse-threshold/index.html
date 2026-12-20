@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fishery MSY Collapse Threshold</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #240 · Ecological Cliff · Original (CA/PE/GLOBAL)</div><h1>Why does catching just 10% past “sustainable yield” crash a fishery?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Biomass trajectory over 30 years (% of carrying capacity K)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Quota cliff table</h3><a class="small" href="calculator.html">Slide harvest quota (80–130%) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Fishery Collapse Lab', brandSub: 'Gordon-Schaefer Quota Cliff', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { simFishery } from './js/model.js';
+const data = await (await fetch('./data/fishery.json')).json();
+const rows=data.quotas_pct.map(q=>simFishery(data,q));
+document.getElementById('thesis').innerHTML = `At <strong>95% of MSY</strong>, stocks stabilize at <strong>${rows[1].finalPctK.toFixed(0)}% K</strong>. Overshooting just <strong>+10% (110% MSY)</strong> drives biomass straight to zero in <strong>Year ${rows[3].collapseYr}</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].finalPctK.toFixed(0)}% K</b><span>80% MSY (30 yr)</span></div><div class="kpi good"><b>${rows[1].finalPctK.toFixed(0)}% K</b><span>95% MSY (30 yr)</span></div><div class="kpi bad"><b>Yr ${rows[3].collapseYr}</b><span>110% MSY collapse</span></div><div class="kpi bad"><b>Yr ${rows[4].collapseYr}</b><span>120% MSY collapse</span></div>`;
+const W=680,H=200,sx=scale(0,30,50,W-40),sy=scale(0,800,H-30,16),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+[[rows[0],COL.teal],[rows[2],COL.ochre],[rows[3],COL.terra]].forEach(([r,col])=>{svg('path',{d:r.series.map((b,y)=>`${y===0?'M':'L'}${sx(y).toFixed(1)},${sy(b).toFixed(1)}`).join(' '),fill:'none',stroke:col,'stroke-width':2.5},g);text(g,W-36,sy(r.finalB)+4,`${r.quotaPctMsy}%`,{'text-anchor':'end','font-size':10,fill:col});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Quota</th><th class="num">Catch/yr</th><th class="num">Final %K</th><th class="num">Status</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.quotaPctMsy}% MSY</td><td class="num">${r.harvest.toFixed(0)}</td><td class="num">${r.finalPctK.toFixed(1)}%</td><td class="num">${r.collapseYr?'Collapse Yr '+r.collapseYr:'Stable'}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Semiconductor Fab Water Recycling</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #233 · Industrial Water · Derivative (CN/US/JP/KR)</div><h1>How much ultrapure water does one silicon wafer take—and how much is reused?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Net fresh water drawn (MLD) for 100k wafer starts / month</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Recycle-rate comparison</h3><a class="small" href="calculator.html">Slide recycle % &amp; wafers/mo →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Fab Water Recycling', brandSub: 'Ultrapure Gross vs Net Draw', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { fabWater } from './js/model.js';
+const data = await (await fetch('./data/fabwater.json')).json();
+const rows=data.cases.map(c=>({...c,...fabWater(data,c.recycle_pct)}));
+document.getElementById('thesis').innerHTML = `Gross demand is <strong>${rows[0].grossMld.toFixed(1)} MLD</strong>. Lifting recycling from <strong>50% → 86%</strong> slashes net intake to <strong>${rows[2].netMld.toFixed(1)} MLD</strong> (~<strong>${Math.round(rows[2].peopleEq).toLocaleString()} residents</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${rows[0].grossMld.toFixed(1)} MLD</b><span>Gross UPW flow</span></div><div class="kpi bad"><b>${rows[0].netMld.toFixed(1)} MLD</b><span>@ 50% recycle</span></div><div class="kpi warn"><b>${rows[1].netMld.toFixed(1)} MLD</b><span>@ 70% recycle</span></div><div class="kpi good"><b>${rows[2].netMld.toFixed(1)} MLD</b><span>@ 86% recycle</span></div>`;
+const W=680,H=165,sx=scale(0,18,210,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,202,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:210,y:y+4,width:Math.max(3,sx(r.netMld)-210),height:22,rx:3,fill:r.recyclePct>=85?COL.teal:r.recyclePct>=65?COL.ochre:COL.terra},g);text(g,sx(r.netMld)+6,y+19,`${r.netMld.toFixed(1)} MLD (${Math.round(r.peopleEq).toLocaleString()} ppl)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Fab Tier</th><th class="num">Recycle %</th><th class="num">Net L/wafer</th><th class="num">Net MLD</th><th class="num">Residents eq.</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.recyclePct}%</td><td class="num">${Math.round(r.netLWafer).toLocaleString()}</td><td class="num">${r.netMld.toFixed(2)}</td><td class="num">${Math.round(r.peopleEq).toLocaleString()}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

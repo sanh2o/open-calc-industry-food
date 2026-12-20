@@ -1,0 +1,40 @@
+# Manufacturing, Food & Supply Studies (24)
+
+24 interactive open-data calculation studies covering pallets, containers, e-waste, LCA, cold chains, fertilizers, factory BOMs, and supply-chain bottlenecks.
+
+- **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-industry-food/
+- **Portfolio Index:** https://sanh2o.github.io/
+- **Machine-readable Catalog:** `site/data/catalog.json`
+
+## Studies (24)
+
+| # | Study | Question | Calculator |
+|---:|---|---|---|
+| #141 | [Cement Bag Carbon](https://sanh2o.github.io/open-calc-industry-food/cement-bag-carbon/) | How much CO₂ is in one cement bag and one 1BHK flat? | [cement-bag-carbon](https://sanh2o.github.io/open-calc-industry-food/cement-bag-carbon/calculator.html) |
+| #142 | [Household Gold Audit](https://sanh2o.github.io/open-calc-industry-food/household-gold-audit/) | Do Indian households really hold 25,000 tonnes of gold? | [household-gold-audit](https://sanh2o.github.io/open-calc-industry-food/household-gold-audit/calculator.html) |
+| #143 | [Milk: Village to Pouch](https://sanh2o.github.io/open-calc-industry-food/milk-village-to-pouch/) | How does milk get from village to pouch in hours, and at what energy? | [milk-village-to-pouch](https://sanh2o.github.io/open-calc-industry-food/milk-village-to-pouch/calculator.html) |
+| #144 | [Banana Ripening Chambers](https://sanh2o.github.io/open-calc-industry-food/banana-ripening-chambers/) | Why is carbide ripening still common when ethylene chambers exist? | [banana-ripening-chambers](https://sanh2o.github.io/open-calc-industry-food/banana-ripening-chambers/calculator.html) |
+| #145 | [Tea-Plucking Machine Economics](https://sanh2o.github.io/open-calc-industry-food/tea-plucking-machine/) | When does a tea-plucking shear beat hand plucking? | [tea-plucking-machine](https://sanh2o.github.io/open-calc-industry-food/tea-plucking-machine/calculator.html) |
+| #146 | [Sugar Virtual Water Export](https://sanh2o.github.io/open-calc-industry-food/sugar-virtual-water-export/) | How much water does India export inside its sugar? | [sugar-virtual-water-export](https://sanh2o.github.io/open-calc-industry-food/sugar-virtual-water-export/calculator.html) |
+| #147 | [Jeans Water & Tiruppur ZLD](https://sanh2o.github.io/open-calc-industry-food/jeans-water-tiruppur/) | How much water does one pair of jeans use, and what did zero-discharge rules change? | [jeans-water-tiruppur](https://sanh2o.github.io/open-calc-industry-food/jeans-water-tiruppur/calculator.html) |
+| #148 | [Alang Ship-Breaking Steel Share](https://sanh2o.github.io/open-calc-industry-food/alang-steel-share/) | How much of India's steel comes from breaking old ships? | [alang-steel-share](https://sanh2o.github.io/open-calc-industry-food/alang-steel-share/calculator.html) |
+| #149 | [India Smartphone Value-Add](https://sanh2o.github.io/open-calc-industry-food/iphone-india-value-add/) | How much of an India-assembled phone's value is Indian? | [iphone-india-value-add](https://sanh2o.github.io/open-calc-industry-food/iphone-india-value-add/calculator.html) |
+| #150 | [10-Minute Dark Store Math](https://sanh2o.github.io/open-calc-industry-food/dark-store-10min-math/) | Can a 10-minute delivery dark store make money? | [dark-store-10min-math](https://sanh2o.github.io/open-calc-industry-food/dark-store-10min-math/calculator.html) |
+| #151 | [Fashion Return Loop Audit](https://sanh2o.github.io/open-calc-industry-food/fashion-return-loop/) | What does free return shipping cost in carbon and money? | [fashion-return-loop](https://sanh2o.github.io/open-calc-industry-food/fashion-return-loop/calculator.html) |
+| #152 | [Zigzag Brick Kiln Retrofit](https://sanh2o.github.io/open-calc-industry-food/zigzag-brick-kiln/) | What would converting brick kilns to zigzag firing save? | [zigzag-brick-kiln](https://sanh2o.github.io/open-calc-industry-food/zigzag-brick-kiln/calculator.html) |
+| #153 | [Stubble Burning Calendar Window](https://sanh2o.github.io/open-calc-industry-food/stubble-burning-window/) | Why do Punjab farmers burn straw when machines exist? | [stubble-burning-window](https://sanh2o.github.io/open-calc-industry-food/stubble-burning-window/calculator.html) |
+| #154 | [Vaccine vs. Tomato Cold Chain](https://sanh2o.github.io/open-calc-industry-food/cold-chain-vaccine-of-veg/) | Why does a vaccine get a cold chain but a tomato doesn't? | [cold-chain-vaccine-of-veg](https://sanh2o.github.io/open-calc-industry-food/cold-chain-vaccine-of-veg/calculator.html) |
+| #231 | [ISO Container Pallet Waste Geometry](https://sanh2o.github.io/open-calc-industry-food/iso-container-pallet-waste-geometry/) | How much empty air ships inside a 40-ft container because pallets don't match? | [iso-container-pallet-waste-geometry](https://sanh2o.github.io/open-calc-industry-food/iso-container-pallet-waste-geometry/calculator.html) |
+| #232 | [Coffee &amp; Cocoa Altitude Squeeze](https://sanh2o.github.io/open-calc-industry-food/chocolate-coffee-altitude-squeeze/) | How much coffee/cocoa land vanishes per +1 °C of warming? | [chocolate-coffee-altitude-squeeze](https://sanh2o.github.io/open-calc-industry-food/chocolate-coffee-altitude-squeeze/calculator.html) |
+| #233 | [Semiconductor Fab Water Recycling](https://sanh2o.github.io/open-calc-industry-food/semiconductor-fab-water-recycling/) | How much ultrapure water does one silicon wafer take—and how much is reused? | [semiconductor-fab-water-recycling](https://sanh2o.github.io/open-calc-industry-food/semiconductor-fab-water-recycling/calculator.html) |
+| #234 | [Solar PV Supply-Chain Chokepoint](https://sanh2o.github.io/open-calc-industry-food/solar-glass-polysilicon-chokepoint/) | Which slice of a solar panel is hardest for non-China factories to replace? | [solar-glass-polysilicon-chokepoint](https://sanh2o.github.io/open-calc-industry-food/solar-glass-polysilicon-chokepoint/calculator.html) |
+| #235 | [Restaurant Buffet Spoilage Math](https://sanh2o.github.io/open-calc-industry-food/restaurant-buffet-spoilage-math/) | Why do all-you-can-eat buffets throw out more food at small guest counts? | [restaurant-buffet-spoilage-math](https://sanh2o.github.io/open-calc-industry-food/restaurant-buffet-spoilage-math/calculator.html) |
+| #236 | [E-Waste vs. Gold Ore Grade](https://sanh2o.github.io/open-calc-industry-food/ewaste-gold-ore-grade-audit/) | How much richer is a tonne of old circuit boards than a gold mine? | [ewaste-gold-ore-grade-audit](https://sanh2o.github.io/open-calc-industry-food/ewaste-gold-ore-grade-audit/calculator.html) |
+| #237 | [Cotton Tote vs. Plastic Bag Break-Even](https://sanh2o.github.io/open-calc-industry-food/cotton-tote-vs-plastic-bag-break-even/) | How many times must you reuse a cotton tote to beat a thin plastic bag? | [cotton-tote-vs-plastic-bag-break-even](https://sanh2o.github.io/open-calc-industry-food/cotton-tote-vs-plastic-bag-break-even/calculator.html) |
+| #238 | [Natural Gas Inside a Loaf of Bread](https://sanh2o.github.io/open-calc-industry-food/haber-bosch-gas-to-bread-chain/) | How many cubic metres of natural gas hide inside one loaf of bread? | [haber-bosch-gas-to-bread-chain](https://sanh2o.github.io/open-calc-industry-food/haber-bosch-gas-to-bread-chain/calculator.html) |
+| #239 | [Smartphone Repair vs. Replace CO₂](https://sanh2o.github.io/open-calc-industry-food/smartphone-repair-vs-replace-carbon/) | When does fixing a cracked/slow phone beat buying a new one? | [smartphone-repair-vs-replace-carbon](https://sanh2o.github.io/open-calc-industry-food/smartphone-repair-vs-replace-carbon/calculator.html) |
+| #240 | [Fishery MSY Collapse Threshold](https://sanh2o.github.io/open-calc-industry-food/fishery-msy-collapse-threshold/) | Why does catching just 10% past "sustainable yield" crash a fishery? | [fishery-msy-collapse-threshold](https://sanh2o.github.io/open-calc-industry-food/fishery-msy-collapse-threshold/calculator.html) |
+
+## License & Limits
+
+MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.

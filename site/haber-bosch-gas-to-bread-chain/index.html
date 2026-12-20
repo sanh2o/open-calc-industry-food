@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Natural Gas Inside a Loaf of Bread</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #238 · Food-Energy Chain · Original (EU/US/IN/EG)</div><h1>How many cubic metres of natural gas hide inside one loaf of bread?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Litres of natural gas embedded via nitrogen fertiliser per loaf</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Regional intensity</h3><a class="small" href="calculator.html">Slide gas price shock →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Gas-to-Bread Chain', brandSub: 'Haber-Bosch Energy per Loaf', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { loafGas } from './js/model.js';
+const data = await (await fetch('./data/breadgas.json')).json();
+const rows=data.regions.map(r=>loafGas(r));
+document.getElementById('thesis').innerHTML = `Via Haber-Bosch nitrogen, one loaf embodies <strong>${rows[0].litresGas.toFixed(0)}–${rows[3].litresGas.toFixed(0)} L of natural gas</strong> (<strong>${rows[1].litresGas.toFixed(0)} L EU</strong>, <strong>${rows[2].litresGas.toFixed(0)} L India</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].litresGas.toFixed(0)} L</b><span>Low-input wheat</span></div><div class="kpi"><b>${rows[1].litresGas.toFixed(0)} L</b><span>EU wheat loaf</span></div><div class="kpi warn"><b>${rows[2].litresGas.toFixed(0)} L</b><span>India irrigated</span></div><div class="kpi bad"><b>${rows[3].litresGas.toFixed(0)} L</b><span>High-N delta</span></div>`;
+const W=680,H=190,sx=scale(0,48,195,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,186,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:195,y:y+3,width:Math.max(3,sx(r.litresGas)-195),height:20,rx:3,fill:i>=2?COL.terra:COL.teal},g);text(g,sx(r.litresGas)+6,y+18,`${r.litresGas.toFixed(1)} L (${r.gasCostCents.toFixed(2)}¢)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>System</th><th class="num">g N / loaf</th><th class="num">Litres gas</th><th class="num">Gas cost</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${(r.nKg*1000).toFixed(1)} g</td><td class="num">${r.litresGas.toFixed(1)} L</td><td class="num">${r.gasCostCents.toFixed(2)}¢</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

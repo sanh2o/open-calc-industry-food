@@ -1,0 +1,1 @@
+{"schema":"phone-repair-v1","sources":{"basis":"Published OEM environmental reports (~62 kg CO2e manufacture, ~4.5 kg/yr use charging, ~7 kg battery swap)"},"mfg_kg":62.0,"use_kg_yr":4.5,"battery_kg":7.0,"cycles":[2,3,4,5,6]}

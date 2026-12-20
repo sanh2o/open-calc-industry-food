@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZLD Lab · Jeans Water</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Recycling Slider</div><h1>Adjust Tiruppur ZLD recovery rate (0–98%)</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>ZLD water recovery <span class="v" id="l-z"></span></label><input id="r-z" type="range" min="0" max="0.98" step="0.02" value="0.90"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Factory wet-process water: effluent saved vs. fresh intake (L/pair)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { denimWater } from './js/model.js';
+renderChrome({ brandMain: 'Jeans Water & ZLD', brandSub: 'Field vs. factory footprint', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','ZLD Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/jeans.json')).json();
+const rz = document.getElementById('r-z');
+function render() {
+  const z = +rz.value;
+  document.getElementById('l-z').textContent = `${Math.round(z*100)}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ zld: String(z) })}`);
+  const r = denimWater(data.stages, { zldRecovery: z });
+  const fresh = r.factoryBase - r.factorySaved;
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi good"><b>${r.factorySaved.toFixed(0)} L</b><span>Dye water recycled</span></div><div class="kpi bad"><b>${fresh.toFixed(0)} L</b><span>Factory fresh makeup</span></div><div class="kpi warn"><b>−${r.totalCutPct.toFixed(2)}%</b><span>Total footprint cut</span></div><div class="kpi"><b>${r.netTotal.toFixed(0)} L</b><span>Net pair total</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, 360, 145, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Recycled (ZLD)', r.factorySaved, COL.sage], ['Fresh makeup', fresh, COL.terra]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(s, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:Math.max(2,sx(v)-145),height:22,rx:3,fill:col},s); text(s, sx(v)+6, y+19, `${v.toFixed(0)} L`, {class:'lbl'}); });
+}
+rz.addEventListener('input', render);
+render();
+</script></body></html>

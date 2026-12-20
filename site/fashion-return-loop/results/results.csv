@@ -1,0 +1,5 @@
+category,return_pct,extra_returns_per_kept,tax_rs_per_kept,tax_pct_aov,co2_per_kept_kg,co2_mult
+"Electronics (benchmark)",6,0.06,50,0.8,1.35,1.12
+"Men's Casual Apparel",22,0.28,74,6.1,1.32,1.55
+"Footwear (fit sizing)",30,0.43,149,7.8,1.74,1.83
+"Occasion / Ethnic Wear",38,0.61,259,10.8,2.31,2.20

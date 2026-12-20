@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Buffet Spoilage Math</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #235 · Food Waste Physics · Derivative (US/GB/IN/GLOBAL)</div><h1>Why do all-you-can-eat buffets throw out more food at small guest counts?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Unserved food share (%) by guest count (12 kg display tray floor + √N buffer)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Scale curve</h3><a class="small" href="calculator.html">Slide guest count &amp; tray floor →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Buffet Spoilage Math', brandSub: '√N Safety Stock &amp; Tray Floors', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { buffetWaste } from './js/model.js';
+const data = await (await fetch('./data/buffet.json')).json();
+const rows=data.counts.map(n=>buffetWaste(data,n));
+document.getElementById('thesis').innerHTML = `At <strong>25 guests</strong>, fixed display minimums leave <strong>${rows[0].wastePct.toFixed(1)}% unserved (${Math.round(rows[0].wasteGPerGuest)} g/guest)</strong>. By <strong>400 guests</strong>, pooling drops that to <strong>${rows[4].wastePct.toFixed(1)}% (${Math.round(rows[4].wasteGPerGuest)} g/guest)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].wastePct.toFixed(1)}%</b><span>25 guests waste</span></div><div class="kpi warn"><b>${rows[2].wastePct.toFixed(1)}%</b><span>100 guests waste</span></div><div class="kpi good"><b>${rows[4].wastePct.toFixed(1)}%</b><span>400 guests waste</span></div><div class="kpi"><b>${(rows[0].wasteGPerGuest/rows[4].wasteGPerGuest).toFixed(1)}×</b><span>25 vs 400 g/guest</span></div>`;
+const W=680,H=205,sx=scale(0,68,125,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36;text(g,117,y+17,`${r.guests} guests`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:125,y:y+3,width:Math.max(3,sx(r.wastePct)-125),height:20,rx:3,fill:r.wastePct>30?COL.terra:r.wastePct>18?COL.ochre:COL.teal},g);text(g,sx(r.wastePct)+6,y+18,`${r.wastePct.toFixed(1)}% (${Math.round(r.wasteGPerGuest)} g/guest)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Guests</th><th class="num">Eaten kg</th><th class="num">Buffer kg</th><th class="num">Waste %</th><th class="num">g / guest</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.guests}</td><td class="num">${r.eatenKg.toFixed(1)}</td><td class="num">${r.bufferKg.toFixed(1)}</td><td class="num">${r.wastePct.toFixed(1)}%</td><td class="num">${Math.round(r.wasteGPerGuest)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

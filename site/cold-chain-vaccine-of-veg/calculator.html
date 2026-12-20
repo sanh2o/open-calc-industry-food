@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cost Lab · Vaccine vs. Tomato</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Cold-Chain Threshold</div><h1>Lower daily cooling cost or shorten transit days</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Cooling cost (₹/kg-day) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0.2" max="3.0" step="0.1" value="1.4"></div>
+<div class="ctl"><label>Cold duration (days) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1" max="14" step="1" value="7"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Cooling cost as % of product value (produce)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeItems } from './js/model.js';
+renderChrome({ brandMain: 'Vaccine vs. Tomato', brandSub: 'Cold-chain value density', repo: 'https://github.com/sanh2o/open-calc-industry-food', tabs: [['home','index.html','Overview'],['calc','calculator.html','Cost Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/goods.json')).json();
+const rc = document.getElementById('r-c'), rd = document.getElementById('r-d');
+function render() {
+  const c = +rc.value, d = +rd.value;
+  document.getElementById('l-c').textContent = `₹${c.toFixed(1)}`; document.getElementById('l-d').textContent = `${d} d`;
+  history.replaceState(null, '', `?${new URLSearchParams({ c: String(c), d: String(d) })}`);
+  const rows = summarizeItems(data.items, { coolCostDay: c, days: d }).slice(2);
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.worthCooling7d?'good':'bad'}"><b>${r.pctOfValue7d.toFixed(1)}%</b><span>${r.name.split(' (')[0]}</span></div>`).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, Math.max(20, ...rows.map((r) => r.pctOfValue7d))*1.15, 165, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(s, 158, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:165,y:y+4,width:Math.max(3,sx(r.pctOfValue7d)-165),height:22,rx:3,fill:r.worthCooling7d?COL.sage:COL.terra},s); text(s, sx(r.pctOfValue7d)+6, y+19, `${r.pctOfValue7d.toFixed(1)}%`, {class:'lbl'}); });
+}
+[rc, rd].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>
