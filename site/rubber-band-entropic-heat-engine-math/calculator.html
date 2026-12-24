@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Rubber-Band Heat Engine (Entropy Wheel)</title>
+<meta name="description" content="Dial hot-side lamp temp and cold ambient temp (°C)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #540 · Outlandish materials, optical &amp; acoustic curiosities</div>
+  <h1>Dial hot-side lamp temp and cold ambient temp (°C)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Hot lamp side (°C) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="25" max="120" step="5" value="80"></div>
+<div class="ctl"><label>Cold ambient (°C) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0" max="30" step="2" value="20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Carnot ceiling (%) across ΔT</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { tensionRatio, carnotEff } from './js/model.js';
+renderChrome({"brandMain": "F ∝ T Entropy", "brandSub": "Rubber Engine", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), rc = document.getElementById('r-c');
+function render() {
+  const h = +rh.value, c = Math.min(h - 2, +rc.value);
+  const tr = tensionRatio(h, c), eff = carnotEff(h, c);
+  document.getElementById('l-h').textContent = `${h} °C`;
+  document.getElementById('l-c').textContent = `${c} °C`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>+${fmt.pct(tr - 1, 1)}</b><span>Tension boost</span></div><div class="kpi warn"><b>${fmt.pct(eff, 1)}</b><span>Carnot ceiling</span></div><div class="kpi"><b>${h - c} K</b><span>ΔT span</span></div><div class="kpi"><b>${fmt.n(tr, 3)}×</b><span>F_hot / F_cold</span></div>`;
+  document.getElementById('cc-note').textContent = `Ideal polymer entropy pulls harder when heated — real rubber wheels lose energy to hysteresis.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(c, 120, 48, W - 24), sy = scale(0, 0.35, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let t = c; t <= 120; t += 5) pts.push(`${t === c ? 'M' : 'L'}${sx(t)},${sy(carnotEff(t, c))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(h), cy: sy(eff), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rh, rc].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

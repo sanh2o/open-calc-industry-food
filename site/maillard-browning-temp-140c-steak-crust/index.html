@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Wet Steaks Refuse to Brown (140 °C Wall)</title>
+<meta name="description" content="Why does crowding a hot frying pan turn crispy seared steaks into sad gray boiled meat?">
+<meta property="og:title" content="Why Wet Steaks Refuse to Brown (140 °C Wall)">
+<meta property="og:description" content="Why does crowding a hot frying pan turn crispy seared steaks into sad gray boiled meat?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #632 · Weird food, fermentation, coffee, baking &amp; kitchen chemistry · FarmToTableAtlas · GLOBAL</div>
+  <h1>Why does crowding a hot frying pan turn crispy seared steaks into sad gray boiled meat?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Energy (kJ) burned evaporating surface water vs heating steak crust</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard latent heat L_v = 2,260 J/g; illustrative wet-food heat capacity c ≈ 3.5 J/(g·°C).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Thermal tax of surface moisture on a 100 g meat crust</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even a tiny 5-gram film of water on a steak steals 11.3 kJ of pure pan heat just turning into steam — stalling the crust right at 100 °C while the inside overcooks!</p><p>That&#x27;s why chefs obsessively pat proteins bone-dry with paper towels and salt them overnight in the fridge.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Pat dry + don&#x27;t crowd the pan: dry surface leaps past 140 °C in seconds for deep crisp Maillard crust.</li><li>Remember the exact same 2,260 J/g barrier is why sweat cools your skin so powerfully!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { evapKJ, heatCrustKJ } from './js/model.js';
+renderChrome({"brandMain": "L_v = 2,260 J/g", "brandSub": "Maillard Wall", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const crust = heatCrustKJ(40, 120);
+const rows = data.water_g.map(w => ({ w, ev: evapKJ(w), tot: evapKJ(w) + crust, sec: (evapKJ(w) + crust) * 1000 / 800 }));
+document.getElementById('thesis').innerHTML = `Heating a dry <strong>40 g steak crust</strong> from 20 → 140 °C takes <strong>${fmt.n(crust, 1)} kJ</strong> — add just <strong>10 g of surface water</strong> and steam steals <strong>${fmt.n(evapKJ(10), 1)} kJ</strong> extra (more than the crust itself!)`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(crust, 1)} kJ</b><span>Dry crust heat</span></div><div class="kpi warn"><b>2.26 kJ/g</b><span>Steam tax</span></div><div class="kpi bad"><b>${fmt.n(evapKJ(10), 1)} kJ</b><span>10 g wet film</span></div><div class="kpi bad"><b>646×</b><span>Water vs 1 °C</span></div>`;
+const W = 680, H = 205, sx = scale(0, 68, 125, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 30;
+  text(g, 118, y + 14, `${r.w} g water`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 125, y, width: sx(crust) - 125, height: 19, rx: 2, fill: COL.sage }, g);
+  svg('rect', { x: sx(crust), y, width: Math.max(0, sx(r.tot) - sx(crust)), height: 19, rx: 2, fill: COL.terra }, g);
+  text(g, sx(r.tot) + 6, y + 14, `${fmt.n(r.tot, 1)} kJ`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Surface Water</th><th class="n">Steam Tax (kJ)</th><th class="n">Total w/ Crust</th><th class="n">Time @ 800 W</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.w} g</td><td class="n">${fmt.n(r.ev, 1)} kJ</td><td class="n">${fmt.n(r.tot, 1)} kJ</td><td class="n">${fmt.n(r.sec, 0)} s</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Chocolate Tempering: The 2 °C Beta-V Window</title>
+<meta name="description" content="Slide bowl working temperature (°C)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #640 · Weird food, fermentation, coffee, baking &amp; kitchen chemistry</div>
+  <h1>Slide bowl working temperature (°C)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Working temp (°C) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="18" max="45" step="0.5" value="31.5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Crystal survival ladder at bowl temperature</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { temperState, intactForms } from './js/model.js';
+renderChrome({"brandMain": "β-V: 31–32 °C", "brandSub": "Crystal Window", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt = document.getElementById('r-t');
+function render() {
+  const t = +rt.value, st = temperState(t), k = intactForms(t);
+  document.getElementById('l-t').textContent = `${t.toFixed(1)} °C`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${t >= 28 && t <= 32.5 ? 'good' : 'warn'}"><b>${k} / 6</b><span>Solid forms</span></div><div class="kpi"><b>${t < 34 ? 'ALIVE' : 'GONE'}</b><span>β-V seeds</span></div><div class="kpi"><b>${t >= 28 ? 'MELTED' : 'ALIVE'}</b><span>Weak I–IV</span></div><div class="kpi"><b>${fmt.n(37 - t, 1)} °C</b><span>Below mouth</span></div>`;
+  document.getElementById('cc-note').textContent = st;
+  const host = clear(document.getElementById('cc')), W = 560, H = 140, sx = scale(15, 45, 48, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [17, 21, 26, 28, 34, 36].forEach((m, i) => svg('circle', { cx: sx(m), cy: 70, r: i === 4 ? 10 : 7, fill: m > t ? (i === 4 ? COL.sage : COL.teal) : COL.alt, stroke: COL.ink, 'stroke-width': 1.5 }, g));
+  svg('line', { x1: sx(t), y1: 30, x2: sx(t), y2: 112, stroke: COL.terra, 'stroke-width': 3 }, g);
+}
+[rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

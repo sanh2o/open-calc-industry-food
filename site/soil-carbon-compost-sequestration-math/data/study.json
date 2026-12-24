@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 530,
+    "slug": "soil-carbon-compost-sequestration-math",
+    "title": "Compost Soil-Carbon Reality Check",
+    "question": "If every backyard composted kitchen scraps, how much CO₂ would topsoil actually lock away?",
+    "parent": "FarmToTableAtlas",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "dry_frac": 0.5,
+  "c_frac": 0.4,
+  "retentions": [
+    0.05,
+    0.1,
+    0.15,
+    0.25,
+    0.4
+  ]
+}

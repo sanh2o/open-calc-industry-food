@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 734,
+    "slug": "thermal-expansion-bridge-gap-buckling-mm",
+    "title": "Bridge Expansion Gaps: Why Steel Grows Half a Meter",
+    "question": "Why do highways clank over jagged metal comb joints — and how much does a 1 km steel bridge stretch between winter and summer?",
+    "parent": "FacilityAtlas",
+    "section": "BB",
+    "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "materials": [
+    {
+      "name": "Invar alloy",
+      "alpha": 1.2e-06,
+      "e_gpa": 141
+    },
+    {
+      "name": "Window glass",
+      "alpha": 8.5e-06,
+      "e_gpa": 70
+    },
+    {
+      "name": "Concrete",
+      "alpha": 1e-05,
+      "e_gpa": 30
+    },
+    {
+      "name": "Steel",
+      "alpha": 1.2e-05,
+      "e_gpa": 200
+    },
+    {
+      "name": "Brass",
+      "alpha": 1.9e-05,
+      "e_gpa": 100
+    },
+    {
+      "name": "Aluminum",
+      "alpha": 2.3e-05,
+      "e_gpa": 69
+    }
+  ]
+}

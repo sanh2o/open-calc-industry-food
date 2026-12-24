@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Every Bridge Uses Triangles: Maxwell’s Rule</title>
+<meta name="description" content="Why does a pin-jointed triangle stand rock solid while a square collapses sideways instantly at the tiniest nudge?">
+<meta property="og:title" content="Why Every Bridge Uses Triangles: Maxwell’s Rule">
+<meta property="og:description" content="Why does a pin-jointed triangle stand rock solid while a square collapses sideways instantly at the tiniest nudge?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #732 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity · ManufacturingAtlas · GLOBAL</div>
+  <h1>Why does a pin-jointed triangle stand rock solid while a square collapses sideways instantly at the tiniest nudge?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Required bars (2j − 3) vs joints j for statically determinate 2D trusses</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Below 2j − 3 = floppy mechanism (unstable); equal = determinate; above = statically indeterminate (redundant).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Classic polygons &amp; bridge trusses under Maxwell’s 2j − 3 criterion</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every steel crane, Eiffel Tower bay, bike diamond frame, and roof truss obeys one line of high-school counting!</p><p>Why not build a pentagon (5 joints, 5 bars)? It has 2 floppy degrees of freedom — needing 2 internal braces (7 bars total) to triangulate stiff!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Building a wooden bookshelf, deck frame, or robot chassis? One diagonal cross-brace removes 1 full DOF instantly.</li><li>Adding <em>extra</em> redundant diagonals protects against single-bar failure at the cost of thermal stress.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { reqBars2D, trussDof2D, trussState } from './js/model.js';
+renderChrome({"brandMain": "m = 2j − 3", "brandSub": "Maxwell Truss", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.frames.map(f => ({ ...f, req: reqBars2D(f.j), dof: trussDof2D(f.j, f.m), st: trussState(f.j, f.m) }));
+document.getElementById('thesis').innerHTML = `Maxwell’s rule says <strong>m = 2j − 3</strong>: a <strong>triangle (3 joints, 3 bars)</strong> has <strong>0 DOF</strong> — an unbraced <strong>square (4, 4)</strong> flops with <strong>1 DOF</strong> until ONE diagonal locks it rigid!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>0 DOF</b><span>Triangle (3,3)</span></div><div class="kpi bad"><b>1 DOF</b><span>Square (4,4)</span></div><div class="kpi good"><b>0 DOF</b><span>Braced Sq (4,5)</span></div><div class="kpi warn"><b>+1</b><span>X-braced (4,6)</span></div>`;
+const W = 680, H = 225, sx = scale(0, 11, 145, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 138, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10 });
+  svg('rect', { x: 145, y, width: sx(r.m) - 145, height: 14, rx: 2, fill: r.dof > 0 ? COL.terra : COL.sage }, g);
+  svg('line', { x1: sx(r.req), y1: y - 2, x2: sx(r.req), y2: y + 17, stroke: COL.ink, 'stroke-width': 2.5 }, g);
+  text(g, sx(Math.max(r.m, r.req)) + 6, y + 12, `${r.m}/${r.req} bars`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Frame</th><th class="n">Joints j</th><th class="n">Bars m</th><th class="n">Req 2j−3</th><th>Status</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.j}</td><td class="n">${r.m}</td><td class="n">${r.req}</td><td>${r.st}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

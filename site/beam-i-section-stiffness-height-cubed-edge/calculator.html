@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why Beams Stand On Edge: The h³ Stiffness Trick</title>
+<meta name="description" content="Dial plank thickness b (mm) and depth h (mm)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #738 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity</div>
+  <h1>Dial plank thickness b (mm) and depth h (mm)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Thickness b (mm) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="15" max="100" step="5" value="40"></div>
+<div class="ctl"><label>Depth h (mm) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="40" max="300" step="10" value="150"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Side-by-side flat vs on-edge orientation</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { iRect, edgeStiffRatio, edgeStrengthRatio } from './js/model.js';
+renderChrome({"brandMain": "I = b · h³ / 12", "brandSub": "Beam h³ Trick", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb = document.getElementById('r-b'), rh = document.getElementById('r-h');
+function render() {
+  const b = +rb.value, h = +rh.value, sr = edgeStiffRatio(b, h), mr = edgeStrengthRatio(b, h);
+  document.getElementById('l-b').textContent = `${b} mm`;
+  document.getElementById('l-h').textContent = `${h} mm`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(sr, 1)}×</b><span>Stiffness gain</span></div><div class="kpi warn"><b>${fmt.n(mr, 2)}×</b><span>Strength gain</span></div><div class="kpi"><b>${fmt.n(iRect(b, h) / 1e6, 1)}</b><span>I (cm⁴×10²)</span></div><div class="kpi"><b>${fmt.n(b * h / 100, 1)} cm²</b><span>Same area</span></div>`;
+  document.getElementById('cc-note').textContent = `Exact same cross-section & weight — ${fmt.n(sr, 1)}× less deflection upright!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sc = 0.42;
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 110 - (h * sc) / 2, y: 92 - (b * sc) / 2, width: h * sc, height: b * sc, fill: COL.terra, rx: 3 }, g);
+  text(g, 110, 148, 'Flat (1×)', { 'text-anchor': 'middle', 'font-size': 11 });
+  svg('rect', { x: 390 - (b * sc) / 2, y: 92 - (h * sc) / 2, width: b * sc, height: h * sc, fill: COL.sage, rx: 3 }, g);
+  text(g, 390, 162, `On edge (${fmt.n(sr, 1)}×!)`, { 'text-anchor': 'middle', 'font-size': 11 });
+}
+[rb, rh].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>How Many Helium Balloons Lift You?</title>
+<meta name="description" content="Ignoring Pixar’s &#x27;Up&#x27;, how many real party balloons does it take just to float a 70 kg adult?">
+<meta property="og:title" content="How Many Helium Balloons Lift You?">
+<meta property="og:description" content="Ignoring Pixar’s &#x27;Up&#x27;, how many real party balloons does it take just to float a 70 kg adult?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #533 · Outlandish materials, optical &amp; acoustic curiosities · ApronSim · GLOBAL · US</div>
+  <h1>Ignoring Pixar’s &#x27;Up&#x27;, how many real party balloons does it take just to float a 70 kg adult?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Balloons needed to lift payloads (10 g net lift each)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Densities @ STP: air 1.225 g/L, helium 0.179 g/L, hydrogen 0.089 g/L; 14 L party balloon minus ~4.7 g latex/string.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Helium party balloons required by payload</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time a movie shows a toddler floating away holding five helium balloons, Archimedes weeps. A standard balloon only lifts ~10 grams — barely two quarters!</p><p>Even lifting an average 70 kg adult demands ~7,000 balloons tied in a cloud bigger than a living room — and Pixar&#x27;s wooden house would need ~10+ million!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Remember lifting gas buoyancy scales with volume (r³), while skin weight scales with area (r²) — which is why giant airships beat tiny balloons every time.</li><li>Hydrogen adds only ~8.6% more lift than helium while bringing huge fire hazard.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { netLiftG, balloonsNeeded } from './js/model.js';
+renderChrome({"brandMain": "1.05 g / L He", "brandSub": "Buoyancy Lift Lab", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.payloads.map(p => ({ ...p, n: balloonsNeeded(p.kg) }));
+document.getElementById('thesis').innerHTML = `Each 14 L helium party balloon nets just <strong>${fmt.n(netLiftG(), 1)} g</strong> after subtracting its latex and string. Floating a <strong>70 kg adult</strong> takes <strong>${rows[3].n.toLocaleString()} balloons</strong> — a <strong>${fmt.n(rows[3].n * 14 / 1000, 0)} m³</strong> cloud!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].n}</b><span>Smartphone (200 g)</span></div><div class="kpi"><b>${rows[1].n}</b><span>Cat (4 kg)</span></div><div class="kpi warn"><b>${rows[3].n.toLocaleString()}</b><span>Adult (70 kg)</span></div><div class="kpi bad"><b>${rows[4].n.toLocaleString()}</b><span>Small car (1.2 t)</span></div>`;
+const W = 680, H = 215, sx = scale(1, 5.5, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 35, ln = Math.log10(r.n);
+  text(g, 168, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: sx(ln) - 175, height: 22, rx: 3, fill: r.n > 5000 ? COL.terra : r.n > 300 ? COL.ochre : COL.teal }, g);
+  text(g, sx(ln) + 6, y + 15, `${r.n.toLocaleString()} balloons`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Payload</th><th class="n">Mass (kg)</th><th class="n">He Balloons</th><th class="n">Total Gas (m³)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.kg}</td><td class="n">${r.n.toLocaleString()}</td><td class="n">${fmt.n(r.n * 0.014, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

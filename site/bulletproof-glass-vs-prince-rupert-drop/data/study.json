@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 532,
+    "slug": "bulletproof-glass-vs-prince-rupert-drop",
+    "title": "Prince Rupert’s Drop Stress Paradox",
+    "question": "How can a glass teardrop shrug off a hammer blow yet explode into powder if you gently nip its tail?",
+    "parent": "ManufacturingAtlas",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "types": [
+    {
+      "label": "Annealed window glass",
+      "mpa": 40,
+      "shatters": "Large shards"
+    },
+    {
+      "label": "Tempered auto glass",
+      "mpa": 100,
+      "shatters": "Diced cubes"
+    },
+    {
+      "label": "Chemically strengthened",
+      "mpa": 400,
+      "shatters": "Fine cracks"
+    },
+    {
+      "label": "Prince Rupert head",
+      "mpa": 650,
+      "shatters": "Micro-dust @ 1.6 km/s"
+    }
+  ]
+}

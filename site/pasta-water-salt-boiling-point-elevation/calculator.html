@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Salting Pasta Water: Boiling Myth Busted</title>
+<meta name="description" content="Dial salt added per liter (g/L)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #635 · Weird food, fermentation, coffee, baking &amp; kitchen chemistry</div>
+  <h1>Dial salt added per liter (g/L)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Salt (g / L water) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="100" step="2" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Boiling-point elevation ΔT_b (°C)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { boilRiseC } from './js/model.js';
+renderChrome({"brandMain": "ΔT = i·K_b·m", "brandSub": "Pasta Salt Myth", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s');
+function render() {
+  const s = +rs.value, dt = boilRiseC(s);
+  document.getElementById('l-s').textContent = `${s} g/L`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>+${dt.toFixed(3)} °C</b><span>Temp boost</span></div><div class="kpi"><b>${(100 + dt).toFixed(2)} °C</b><span>Boil point</span></div><div class="kpi warn"><b>${fmt.n(s / 58.44, 2)} M</b><span>Molality</span></div><div class="kpi"><b>${s <= 15 ? 'Tasty' : 'Inedible!'}</b><span>Flavor check</span></div>`;
+  document.getElementById('cc-note').textContent = `Salt water for flavor — it takes 57 g/L just to gain +1.0 °C!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 100, 48, W - 24), sy = scale(0, 2.0, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(0)},${sy(0)} L${sx(100)},${sy(boilRiseC(100))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(s), cy: sy(dt), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

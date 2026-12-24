@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 535,
+    "slug": "doppler-siren-pitch-shift-semitones",
+    "title": "Ambulance Siren Doppler Shift in Semitones",
+    "question": "How many musical semitones does an ambulance siren drop as it screams past you at 100 km/h?",
+    "parent": "TeraSurSync",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "c_ms": 343,
+  "speeds_kmh": [
+    20,
+    40,
+    60,
+    100,
+    160,
+    250
+  ]
+}

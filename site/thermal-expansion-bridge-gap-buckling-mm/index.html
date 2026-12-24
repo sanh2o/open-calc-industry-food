@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bridge Expansion Gaps: Why Steel Grows Half a Meter</title>
+<meta name="description" content="Why do highways clank over jagged metal comb joints — and how much does a 1 km steel bridge stretch between winter and summer?">
+<meta property="og:title" content="Bridge Expansion Gaps: Why Steel Grows Half a Meter">
+<meta property="og:description" content="Why do highways clank over jagged metal comb joints — and how much does a 1 km steel bridge stretch between winter and summer?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #734 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity · FacilityAtlas · GLOBAL · IN · CA</div>
+  <h1>Why do highways clank over jagged metal comb joints — and how much does a 1 km steel bridge stretch between winter and summer?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Thermal stretch (mm) of a 1,000 m span over ΔT = 60 °C by material</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard textbook coefficients α (µm/m/°C): steel 12, concrete 10, aluminum 23, brass 19, glass 8.5, invar 1.2.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Material stretch (mm/km) &amp; restrained stress over ΔT = 60 °C</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Railroad tracks that lose their expansion slack kink sideways into wild &#x27;sun kinks&#x27; on 42 °C afternoons — derailing freight trains!</p><p>Why does concrete steel-rebar stay intact together? Because steel (α = 12) and concrete (α = 10) happen to expand almost identically!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Rule of thumb: steel grows ~1.2 mm per 100 m for every 1 °C temperature rise!</li><li>Never bolt long aluminum facade panels tightly without slotted oval holes — aluminum expands nearly 2× as much as steel.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { expandMm, thermalStressMPa } from './js/model.js';
+renderChrome({"brandMain": "ΔL = α · L · ΔT", "brandSub": "Thermal Stretch", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.materials.map(m => ({ ...m, mm: expandMm(1000, 60, m.alpha), mpa: thermalStressMPa(60, m.alpha, m.e_gpa) }));
+document.getElementById('thesis').innerHTML = `Over a <strong>60 °C seasonal swing</strong>, a 1 km <strong>steel bridge</strong> grows <strong>${fmt.n(rows[3].mm, 0)} mm</strong> (<strong>${fmt.n(rows[3].mpa, 0)} MPa</strong> if trapped!) — <strong>aluminum</strong> stretches a wild <strong>${fmt.n(rows[5].mm, 0)} mm</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].mm, 0)} mm</b><span>Invar (1 km)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].mm, 0)} mm</b><span>Concrete</span></div><div class="kpi warn"><b>${fmt.n(rows[3].mm, 0)} mm</b><span>Steel (144 MPa)</span></div><div class="kpi bad"><b>${fmt.n(rows[5].mm, 0)} mm</b><span>Aluminum</span></div>`;
+const W = 680, H = 225, sx = scale(0, 1550, 115, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 108, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 115, y, width: Math.max(6, sx(r.mm) - 115), height: 22, rx: 3, fill: i === 0 ? COL.sage : i >= 4 ? COL.terra : COL.ochre }, g);
+  text(g, sx(r.mm) + 6, y + 15, `${fmt.n(r.mm, 0)} mm`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Material</th><th class="n">ΔL / km (60 °C)</th><th class="n">Restrained Stress</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${fmt.n(r.mm, 0)} mm</td><td class="n">${fmt.n(r.mpa, 0)} MPa</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

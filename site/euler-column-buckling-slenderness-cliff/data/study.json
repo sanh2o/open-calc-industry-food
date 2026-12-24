@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 735,
+    "slug": "euler-column-buckling-slenderness-cliff",
+    "title": "Euler Column Buckling: Why Long Straws Snap Sideways",
+    "question": "Crush a short soda straw and it squashes strong — push a tall straw with two fingers and it bows violently sideways. Why?",
+    "parent": "ManufacturingAtlas",
+    "section": "BB",
+    "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lengths_m": [
+    1,
+    1.5,
+    2,
+    3,
+    4,
+    6
+  ]
+}

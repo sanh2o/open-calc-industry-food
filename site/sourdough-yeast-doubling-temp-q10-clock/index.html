@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sourdough Q₁₀ Clock: Fridge vs Warm Kitchen</title>
+<meta name="description" content="Why does sourdough double in 3 hours on a warm summer counter — yet quietly snooze for 19+ hours inside a 4 °C fridge?">
+<meta property="og:title" content="Sourdough Q₁₀ Clock: Fridge vs Warm Kitchen">
+<meta property="og:description" content="Why does sourdough double in 3 hours on a warm summer counter — yet quietly snooze for 19+ hours inside a 4 °C fridge?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #631 · Weird food, fermentation, coffee, baking &amp; kitchen chemistry · FarmToTableAtlas · GLOBAL</div>
+  <h1>Why does sourdough double in 3 hours on a warm summer counter — yet quietly snooze for 19+ hours inside a 4 °C fridge?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Estimated dough doubling time (hours) from 4 °C fridge to 32 °C proofer</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative Q₁₀ = 2.2 anchored at 4.0 h @ 24 °C; real hydration and starter ratio shift baseline t₀.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Fermentation doubling clock across kitchen temperatures</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every baker fights seasonal drift: a recipe written for a cozy 24 °C kitchen will radically over-proof in a 30 °C monsoon apartment — cut time almost in HALF!</p><p>Chilling to 4 °C doesn&#x27;t just pause yeast: it shifts the yeast-to-lactobacilli balance, unlocking complex organic acids.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use dough temperature (not wall thermostat!) when dialing bulk fermentation time.</li><li>Rule of thumb: every +5 °C cuts fermentation time by roughly one-third.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { doughHours } from './js/model.js';
+renderChrome({"brandMain": "t = t₀·Q₁₀^(ΔT/10)", "brandSub": "Dough Clock", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.temps_c.map(T => ({ T, h: doughHours(T) }));
+document.getElementById('thesis').innerHTML = `Same starter, same flour: <strong>4 °C fridge</strong> takes <strong>${fmt.n(rows[0].h, 1)} hours</strong> while a warm <strong>32 °C summer counter</strong> rips through it in <strong>${fmt.n(rows[6].h, 1)} hours</strong> (<strong>${fmt.n(rows[0].h / rows[6].h, 1)}× faster</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].h, 1)} h</b><span>4 °C fridge</span></div><div class="kpi"><b>${fmt.n(rows[3].h, 1)} h</b><span>20 °C cool room</span></div><div class="kpi warn"><b>4.0 h</b><span>24 °C baseline</span></div><div class="kpi bad"><b>${fmt.n(rows[6].h, 1)} h</b><span>32 °C proofer</span></div>`;
+const W = 680, H = 205, sx = scale(2, 34, 56, W - 26), sy = scale(0, 21, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.T)},${sy(r.h)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.T), cy: sy(r.h), r: 5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Dough Temp</th><th class="n">Doubling Time</th><th class="n">Speed vs 24 °C</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.T} °C</td><td class="n">${fmt.n(r.h, 1)} h</td><td class="n">${fmt.n(4 / r.h, 2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

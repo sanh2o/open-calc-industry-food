@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 732,
+    "slug": "truss-triangle-vs-square-pin-joint-rigidity",
+    "title": "Why Every Bridge Uses Triangles: Maxwell’s Rule",
+    "question": "Why does a pin-jointed triangle stand rock solid while a square collapses sideways instantly at the tiniest nudge?",
+    "parent": "ManufacturingAtlas",
+    "section": "BB",
+    "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "frames": [
+    {
+      "name": "Triangle",
+      "j": 3,
+      "m": 3
+    },
+    {
+      "name": "Square (unbraced)",
+      "j": 4,
+      "m": 4
+    },
+    {
+      "name": "Square (1 brace)",
+      "j": 4,
+      "m": 5
+    },
+    {
+      "name": "Square (X-brace)",
+      "j": 4,
+      "m": 6
+    },
+    {
+      "name": "Pentagon (unbraced)",
+      "j": 5,
+      "m": 5
+    },
+    {
+      "name": "2-Bay Warren Truss",
+      "j": 6,
+      "m": 9
+    }
+  ]
+}

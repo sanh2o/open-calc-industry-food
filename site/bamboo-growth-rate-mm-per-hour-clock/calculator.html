@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Fastest Bamboo: Can You Watch It Grow?</title>
+<meta name="description" content="Dial shoot speed (cm/day) and target height gain (cm)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #522 · Quirky plant, agriculture, fungi &amp; backyard biology</div>
+  <h1>Dial shoot speed (cm/day) and target height gain (cm)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Growth rate (cm/day) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="10" max="100" step="2" value="91"></div>
+<div class="ctl"><label>Target gain (cm) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="5" max="200" step="5" value="100"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Cumulative bamboo height over 48 hours</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hoursForCm } from './js/model.js';
+renderChrome({"brandMain": "91 cm/day", "brandSub": "Growth Clock", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr = document.getElementById('r-r'), rt = document.getElementById('r-t');
+function render() {
+  const cmd = +rr.value, tgt = +rt.value, mmh = (cmd * 10) / 24, hrs = hoursForCm(tgt, mmh);
+  document.getElementById('l-r').textContent = `${cmd} cm/d`;
+  document.getElementById('l-t').textContent = `${tgt} cm`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(mmh, 1)} mm/h</b><span>Hourly speed</span></div><div class="kpi"><b>${fmt.n(hoursForCm(1, mmh) * 60, 1)} min</b><span>Time per 1 cm</span></div><div class="kpi warn"><b>${fmt.n(hrs, 1)} h</b><span>To hit ${tgt} cm</span></div><div class="kpi"><b>${fmt.n(mmh / 0.0042, 0)}×</b><span>vs fingernail</span></div>`;
+  document.getElementById('cc-note').textContent = `At ${cmd} cm/day, a 1-meter shoot springs up in just ${fmt.n(hoursForCm(100, mmh), 1)} hours.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 48, 48, W - 24), sy = scale(0, Math.max(200, cmd * 2.1), 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(0)},${sy(0)} L${sx(48)},${sy(cmd * 2)}`, fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(Math.min(48, hrs)), cy: sy(Math.min(Math.max(200, cmd * 2.1), tgt)), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rr, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

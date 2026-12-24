@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,735,euler-column-buckling-slenderness-cliff,lengths_m,1
+2,735,euler-column-buckling-slenderness-cliff,lengths_m,1.5
+3,735,euler-column-buckling-slenderness-cliff,lengths_m,2
+4,735,euler-column-buckling-slenderness-cliff,lengths_m,3
+5,735,euler-column-buckling-slenderness-cliff,lengths_m,4
+6,735,euler-column-buckling-slenderness-cliff,lengths_m,6

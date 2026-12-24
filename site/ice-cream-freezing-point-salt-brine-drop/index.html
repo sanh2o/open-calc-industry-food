@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Salt-Ice Brine: Why Cream Freezes at −10 °C</title>
+<meta name="description" content="Pure ice sits at 0 °C — so how does dumping rock salt onto ice cubes chill an old-fashioned ice-cream churn down toward −21 °C?">
+<meta property="og:title" content="Salt-Ice Brine: Why Cream Freezes at −10 °C">
+<meta property="og:description" content="Pure ice sits at 0 °C — so how does dumping rock salt onto ice cubes chill an old-fashioned ice-cream churn down toward −21 °C?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #639 · Weird food, fermentation, coffee, baking &amp; kitchen chemistry · FarmToTableAtlas · GLOBAL</div>
+  <h1>Pure ice sits at 0 °C — so how does dumping rock salt onto ice cubes chill an old-fashioned ice-cream churn down toward −21 °C?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Freezing point (°C) vs NaCl added (g / kg water)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Clamped at NaCl–water eutectic minimum −21.1 °C (~23.3 wt% salt); K_f = 1.86 °C·kg/mol, i = 2.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Freezing-point drop from road de-icing to gelato churns</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wait — salt doesn&#x27;t &#x27;make cold&#x27; out of nowhere! It forces ice to melt by breaking crystal bonds, stealing 334 J/g of latent heat right out of the surrounding cream and plunging the slush sub-zero!</p><p>Pass −21.1 °C in a deep Arctic winter and rock salt stops working on icy roads — cities switch to CaCl₂ (i = 3, eutectic −51 °C!).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Homemade ice cream in a bag? Mix roughly 1 part coarse salt to 5 parts crushed ice for brisk −12 to −18 °C slush.</li><li>Road crews switch from NaCl → CaCl₂ / MgCl₂ whenever pavement dips below −10 to −15 °C.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { freezeTempC } from './js/model.js';
+renderChrome({"brandMain": "ΔT_f = i·K_f·m", "brandSub": "Brine Freeze", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.salts_g.map(g => ({ g, t: freezeTempC(g) }));
+document.getElementById('thesis').innerHTML = `At <strong>100 g/kg salt</strong>, slush hits <strong>${fmt.n(rows[2].t, 1)} °C</strong> — double it to <strong>250 g/kg</strong> for <strong>${fmt.n(rows[4].t, 1)} °C</strong>, slamming into the hard <strong>−21.1 °C NaCl eutectic</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>0.0 °C</b><span>Pure water</span></div><div class="kpi warn"><b>${fmt.n(rows[1].t, 1)} °C</b><span>Seawater (35 g)</span></div><div class="kpi good"><b>${fmt.n(rows[2].t, 1)} °C</b><span>100 g/kg brine</span></div><div class="kpi bad"><b>−21.1 °C</b><span>NaCl floor</span></div>`;
+const W = 680, H = 205, sx = scale(-10, 365, 56, W - 26), sy = scale(-23, 2, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(-21.1), x2: W - 26, y2: sy(-21.1), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.8 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.g)},${sy(r.t)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.g), cy: sy(r.t), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">NaCl (g / kg)</th><th class="n">Freeze Temp</th><th class="n">Road / Churn</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.g} g</td><td class="n">${fmt.n(r.t, 1)} °C</td><td class="n">${r.t <= -21 ? 'Eutectic floor' : r.t <= -10 ? 'Ice-cream ready' : r.t < 0 ? 'Light de-ice' : 'Ice'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "num": 536,
+    "slug": "rainbow-42-degree-snell-descartes-angle",
+    "title": "Why Every Rainbow Forms at Exactly 42°",
+    "question": "Why does a rainbow ALWAYS hover around 40°–42° from your shadow's head — never 25° or 60°?",
+    "parent": "SamratYantraAudit",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "colors": [
+    {
+      "label": "Red (650 nm)",
+      "n": 1.331
+    },
+    {
+      "label": "Yellow (580 nm)",
+      "n": 1.333
+    },
+    {
+      "label": "Blue (470 nm)",
+      "n": 1.338
+    },
+    {
+      "label": "Violet (400 nm)",
+      "n": 1.344
+    }
+  ]
+}

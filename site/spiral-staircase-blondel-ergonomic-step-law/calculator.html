@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Staircase Ergonomics: Blondel’s 1675 Stride Law</title>
+<meta name="description" content="Dial step riser height R (mm) and tread depth T (mm)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #739 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity</div>
+  <h1>Dial step riser height R (mm) and tread depth T (mm)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Riser R (mm) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="110" max="240" step="5" value="175"></div>
+<div class="ctl"><label>Tread T (mm) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="140" max="380" step="5" value="280"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Side-profile 3-step staircase preview</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { blondelMm, stairPitchDeg, blondelVerdict } from './js/model.js';
+renderChrome({"brandMain": "2R + T ≈ 630 mm", "brandSub": "Blondel Stairs", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr = document.getElementById('r-r'), rt = document.getElementById('r-t');
+function render() {
+  const r = +rr.value, t = +rt.value, b = blondelMm(r, t), deg = stairPitchDeg(r, t), v = blondelVerdict(b);
+  document.getElementById('l-r').textContent = `${r} mm`;
+  document.getElementById('l-t').textContent = `${t} mm`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${v === 'IDEAL!' ? 'good' : 'warn'}"><b>${b} mm</b><span>Blondel 2R+T</span></div><div class="kpi"><b>${fmt.n(deg, 1)}°</b><span>Pitch angle</span></div><div class="kpi"><b>${v}</b><span>Ergonomics</span></div><div class="kpi"><b>${fmt.n(2700 / r, 1)}</b><span>Steps / 2.7 m</span></div>`;
+  document.getElementById('cc-note').textContent = `Sweet spot: 2R + T between 600–650 mm (630 mm classic gold standard).`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 160, sc = 0.22;
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let x = 140, y = 140, d = `M${x},${y}`;
+  for (let i = 0; i < 3; i++) { y -= r * sc; d += ` L${x},${y}`; x += t * sc; d += ` L${x},${y}`; }
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 3.5 }, g);
+}
+[rr, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

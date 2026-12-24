@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Banana Radiation Dose Calculator</title>
+<meta name="description" content="How many bananas equal a dental X-ray, a transatlantic flight, or a full chest CT scan?">
+<meta property="og:title" content="Banana Radiation Dose Calculator">
+<meta property="og:description" content="How many bananas equal a dental X-ray, a transatlantic flight, or a full chest CT scan?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #528 · Quirky plant, agriculture, fungi &amp; backyard biology · MedicineAtlas · GLOBAL</div>
+  <h1>How many bananas equal a dental X-ray, a transatlantic flight, or a full chest CT scan?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ Banana Equivalent Dose (BED) across exposures</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard BED = 0.1 µSv (note: human kidneys regulate potassium homeostatically, so eating bananas does not accumulate dose).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Everyday radiation doses in µSv and bananas</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Saying &#x27;a flight gave you 40 µSv&#x27; means nothing to normal humans. Saying &#x27;that flight matched 400 bananas — yet a chest CT equals 70,000!&#x27; clicks instantly.</p><p>Remember the biological caveat: eating bananas doesn&#x27;t stack radiation inside you because your body maintains constant potassium and pees out the excess.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use logarithmic unit bridges (like BED) to separate micro-dose panic from real CT/occupational exposures.</li><li>Natural background radiation averages ~2,400–3,000 µSv/yr (~24,000–30,000 bananas/year).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { toBananas, pctOfAnnual } from './js/model.js';
+renderChrome({"brandMain": "1 🍌 = 0.1 µSv", "brandSub": "K-40 Dose Lab", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.exposures.map(e => ({ ...e, beds: toBananas(e.usv), ann: pctOfAnnual(e.usv) }));
+document.getElementById('thesis').innerHTML = `At <strong>0.1 µSv per banana</strong>, a dental X-ray equals <strong>50 bananas</strong>, a long-haul flight hits <strong>400 bananas</strong>, and one chest CT scan rockets to <strong>70,000 bananas</strong> (${fmt.n(rows[5].ann / 100, 1)}× annual background!).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>50 🍌</b><span>Dental X-ray</span></div><div class="kpi"><b>400 🍌</b><span>Long-haul flight</span></div><div class="kpi warn"><b>30,000 🍌</b><span>Annual background</span></div><div class="kpi bad"><b>70,000 🍌</b><span>Chest CT scan</span></div>`;
+const W = 680, H = 225, sx = scale(0, 5.2, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 31, lb = Math.log10(Math.max(1, r.beds));
+  text(g, 168, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: Math.max(4, sx(lb) - 175), height: 20, rx: 3, fill: r.usv >= 3000 ? COL.terra : r.usv >= 40 ? COL.ochre : COL.sage }, g);
+  text(g, sx(lb) + 6, y + 14, `${r.beds.toLocaleString()} 🍌`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Exposure</th><th class="n">Dose (µSv)</th><th class="n">Bananas</th><th class="n">% Annual Bg</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.usv.toLocaleString()}</td><td class="n">${r.beds.toLocaleString()}</td><td class="n">${fmt.n(r.ann, 2)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

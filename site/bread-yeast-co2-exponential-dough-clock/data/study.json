@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 527,
+    "slug": "bread-yeast-co2-exponential-dough-clock",
+    "title": "Bread Dough Yeast Doubling Clock",
+    "question": "Why does leaving pizza dough out for one extra warm hour turn a polite ball into a fridge-eating monster?",
+    "parent": "HilbertsKitchen",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "t_ref_c": 27,
+  "double_ref_h": 1.5,
+  "temps": [
+    {
+      "label": "Fridge cold (4 °C)",
+      "temp_c": 4
+    },
+    {
+      "label": "Cool cellar (14 °C)",
+      "temp_c": 14
+    },
+    {
+      "label": "AC kitchen (22 °C)",
+      "temp_c": 22
+    },
+    {
+      "label": "Warm counter (27 °C)",
+      "temp_c": 27
+    },
+    {
+      "label": "Summer counter (32 °C)",
+      "temp_c": 32
+    }
+  ]
+}

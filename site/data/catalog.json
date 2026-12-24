@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (24)",
-  "count": 24,
+  "title": "Manufacturing, Food & Supply Studies (64)",
+  "count": 64,
   "studies": [
     {
       "num": 141,
@@ -603,6 +603,1001 @@
       "tone": "pine",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 521,
+      "slug": "giant-sequoia-water-capillary-suction",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "How Redwoods Pull Water 115 m Up",
+      "question": "A normal vacuum pump caps out at 10.3 meters — so how does a 115-meter redwood suck sap to the very top?",
+      "hook": "Atmospheric pressure pushes water only 10.3 m up a straw! Redwoods cheat via negative xylem",
+      "key_stat": "Atmospheric pressure pushes water only 10.3 m up a straw! Redwoods cheat via negative xylem tension: lifting 115 m demands −1.13 MPa (−11.1 atm) of pure cohesive water-column pull before cavitation snaps it!",
+      "blurb": "Hydrostatic tension ΔP = ρgh comparing the 10.3 m vacuum-pump wall against tall-tree xylem cohesion ceilings (~122–130 m).",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 522,
+      "slug": "bamboo-growth-rate-mm-per-hour-clock",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Fastest Bamboo: Can You Watch It Grow?",
+      "question": "If record bamboo shoots up 91 cm in 24 hours, is it literally faster than the hour hand on a wristwatch?",
+      "hook": "Guinness record bamboo (91 cm/day = 37.9 mm/hr = 0.63 mm/min) stretches ~1 cm every 16 minutes —",
+      "key_stat": "Guinness record bamboo (91 cm/day = 37.9 mm/hr = 0.63 mm/min) stretches ~1 cm every 16 minutes — literally rivaling the tip of a slow wristwatch hand while outpacing fingernails 10,000×!",
+      "blurb": "Unit-rate comparison converting botanical and human growth speeds into mm/hr and hours-to-grow-10-cm.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "IN",
+        "CN",
+        "JP"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 523,
+      "slug": "sunflower-fibonacci-golden-angle-packing",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Sunflower Golden-Angle Packing Lab",
+      "question": "Why does tweaking a sunflower's seed angle by just 1° turn lush spirals into hideous empty spokes?",
+      "hook": "Vogel’s phyllotaxis spiral r = c√n, θ = n·α hits optimal uniform packing strictly at the golden",
+      "key_stat": "Vogel’s phyllotaxis spiral r = c√n, θ = n·α hits optimal uniform packing strictly at the golden angle 360°·(1 − 1/φ) = 137.508°. Shift to 137.0° or 138.0° and wasted gaps explode immediately!",
+      "blurb": "Interactive Vogel phyllotaxis spiral SVG generator comparing golden-angle packing against rational/near-golden drift.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 524,
+      "slug": "venus-flytrap-snap-buckling-energy-math",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Venus Flytrap 100 ms Snap-Buckling",
+      "question": "How does a plant with zero muscles snap shut in 100 milliseconds — faster than a human blink?",
+      "hook": "Venus flytraps pre-load elastic shell curvature slowly, then unleash snap-buckling in ~0.10 s —",
+      "key_stat": "Venus flytraps pre-load elastic shell curvature slowly, then unleash snap-buckling in ~0.10 s — multiplying peak mechanical power ~100× over slow hydraulic pumping alone!",
+      "blurb": "Compares hydraulic pump duration vs elastic snap-buckling closure time and power amplification P_out / P_charge.",
+      "parent": "RobotAtlas",
+      "places": [
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 525,
+      "slug": "dandelion-seed-vortex-ring-flight-km",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Dandelion Seed Vortex Flight Distance",
+      "question": "How can a dandelion parachute made of 92% empty air ride a gentle breeze for kilometers?",
+      "hook": "Porous bristles stabilize a separated vortex ring overhead, cutting terminal fall speed to ~0.35",
+      "key_stat": "Porous bristles stabilize a separated vortex ring overhead, cutting terminal fall speed to ~0.35 m/s! From a 10 m updraft/hilltop, a 5 m/s breeze carries seeds ~143 m — and convective thermals push past 1+ km!",
+      "blurb": "Ballistic drift distance R = (H_release / v_fall) · U_wind comparing dandelion vortex-ring parachutes against solid disks and acorns.",
+      "parent": "DroughtInterpLab",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 526,
+      "slug": "photosynthesis-1-percent-solar-vs-pv",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Photosynthesis 1% vs Solar Panels 22%",
+      "question": "If green plants had 3 billion years to optimize solar capture, why does a silicon panel beat crops by 20×?",
+      "hook": "Real-world crops convert ~0.5–1.5% of annual sunlight into stored biomass (sugarcane ~2%), while",
+      "key_stat": "Real-world crops convert ~0.5–1.5% of annual sunlight into stored biomass (sugarcane ~2%), while commercial silicon PV turns ~21–22% directly into electricity — requiring ~20× less land per MWh!",
+      "blurb": "Compares annual land area needed per GWh across biomass crops, algae, silicon PV, and multi-junction space solar cells.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 527,
+      "slug": "bread-yeast-co2-exponential-dough-clock",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Bread Dough Yeast Doubling Clock",
+      "question": "Why does leaving pizza dough out for one extra warm hour turn a polite ball into a fridge-eating monster?",
+      "hook": "Yeast gas production doubles roughly every Q₁₀ ≈ 2× per +10 °C: a dough doubling in 1.5 h at 27 °C",
+      "key_stat": "Yeast gas production doubles roughly every Q₁₀ ≈ 2× per +10 °C: a dough doubling in 1.5 h at 27 °C slows to ~6 h in a 7 °C fridge — letting cold fermentation build flavor without over-proofing!",
+      "blurb": "Q₁₀ biological fermentation clock modeling dough volume rise V(t) across kitchen counter (27 °C) vs cold-retard fridge (4–8 °C).",
+      "parent": "HilbertsKitchen",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 528,
+      "slug": "banana-equivalent-dose-potassium40-math",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Banana Radiation Dose Calculator",
+      "question": "How many bananas equal a dental X-ray, a transatlantic flight, or a full chest CT scan?",
+      "hook": "One banana packs ~0.1 µSv of natural potassium-40 radiation: a dental X-ray (5 µSv) = 50 bananas, a",
+      "key_stat": "One banana packs ~0.1 µSv of natural potassium-40 radiation: a dental X-ray (5 µSv) = 50 bananas, a long-haul flight (40 µSv) = 400 bananas, and a chest CT (7,000 µSv) = 70,000 bananas!",
+      "blurb": "Converts microsieverts (µSv) of everyday and medical radiation exposures into Banana Equivalent Doses (BED = 0.1 µSv).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 529,
+      "slug": "slime-mold-tokyo-rail-network-efficiency",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Slime Mold vs Tokyo Rail Network",
+      "question": "How did a brainless yellow slime mold design a rail map almost identical to Tokyo's?",
+      "hook": "Every transport network battles total track length (MST = cheapest) vs average detour (complete",
+      "key_stat": "Every transport network battles total track length (MST = cheapest) vs average detour (complete graph = fastest). Tokyo Rail and Physarum slime mold both sit near the sweet-spot Pareto knee: ~2.1× MST length for ~1.18× shortest-path efficiency!",
+      "blurb": "Compares Cost (relative to Minimum Spanning Tree) vs Fault Tolerance across Tree, Ring, Slime-Mold/Tokyo, and Complete Mesh topologies.",
+      "parent": "MargaGrid",
+      "places": [
+        "JP",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 530,
+      "slug": "soil-carbon-compost-sequestration-math",
+      "chunk": 43,
+      "section": "AG",
+      "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+      "title": "Compost Soil-Carbon Reality Check",
+      "question": "If every backyard composted kitchen scraps, how much CO₂ would topsoil actually lock away?",
+      "hook": "Adding 1 tonne of organic compost stores ~0.10–0.20 t CO₂e in stable humus (illustrative ~15%",
+      "key_stat": "Adding 1 tonne of organic compost stores ~0.10–0.20 t CO₂e in stable humus (illustrative ~15% retention after microbes respire 85%) — awesome for soil sponge water retention, modest against 37 Gt global CO₂!",
+      "blurb": "Mass-balance carbon calculator converting compost tonnes and microbial retention % into stable CO₂e locked per hectare and vs household emissions.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 531,
+      "slug": "paper-folding-42-times-reach-moon-math",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "Fold Paper 42 Times to Reach the Moon",
+      "question": "How thick is an ordinary 0.1 mm sheet of paper after folding it in half 42 times?",
+      "hook": "Exponential doubling 0.1 mm × 2ⁿ hits 10.2 cm at 10 folds, 102 m at 20, 107 km (space!) at 30, and",
+      "key_stat": "Exponential doubling 0.1 mm × 2ⁿ hits 10.2 cm at 10 folds, 102 m at 20, 107 km (space!) at 30, and 439,805 km at 42 folds — sailing right past the 384,400 km Moon!",
+      "blurb": "Log₁₀ thickness tracker comparing 0.1 mm doubling stacks against everyday milestones from a skyscraper to the Moon and Sun.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 532,
+      "slug": "bulletproof-glass-vs-prince-rupert-drop",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "Prince Rupert’s Drop Stress Paradox",
+      "question": "How can a glass teardrop shrug off a hammer blow yet explode into powder if you gently nip its tail?",
+      "hook": "Rapid cold-water quenching locks ~500–700 MPa of surface compression around a hair-trigger tension",
+      "key_stat": "Rapid cold-water quenching locks ~500–700 MPa of surface compression around a hair-trigger tension core. Hammer the head: invincible! Snap the fragile tail: cracks race at ~1,600 m/s, shredding the entire drop in microseconds!",
+      "blurb": "Compares surface compressive armor (MPa) vs crack-propagation velocity across annealed glass, tempered glass, gorilla glass, and Prince Rupert’s drops.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 533,
+      "slug": "helium-balloons-needed-to-lift-a-human",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "How Many Helium Balloons Lift You?",
+      "question": "Ignoring Pixar’s 'Up', how many real party balloons does it take just to float a 70 kg adult?",
+      "hook": "Air minus helium gives ~1.05 g net buoyancy per liter. A standard 14 L latex party balloon lifts",
+      "key_stat": "Air minus helium gives ~1.05 g net buoyancy per liter. A standard 14 L latex party balloon lifts only ~10 g after its rubber+string — so a 70 kg adult needs ~7,000 balloons (~2,500× fewer than a house!).",
+      "blurb": "Exact Archimedes gas-lift calculator (ρ_air − ρ_gas)·V − m_balloon comparing helium vs hydrogen vs hot air across passenger weights.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 534,
+      "slug": "aerogel-99-percent-air-insulation-audit",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "Silica Aerogel: 99% Air Insulation",
+      "question": "How thin a slice of silica aerogel matches a chunky 10 cm brick of fiberglass wall insulation?",
+      "hook": "Silica aerogel (k ≈ 0.015 W/m·K) beats still air (0.026) via the Knudsen effect inside 20 nm pores!",
+      "key_stat": "Silica aerogel (k ≈ 0.015 W/m·K) beats still air (0.026) via the Knudsen effect inside 20 nm pores! Just 3.8 cm of aerogel equals 10 cm of fiberglass — and 1.2 cm beats 50 cm of solid concrete!",
+      "blurb": "Equivalent thermal-resistance thickness t_eq = R · k comparing silica aerogel, PIR foam, fiberglass, wood, and concrete.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 535,
+      "slug": "doppler-siren-pitch-shift-semitones",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "Ambulance Siren Doppler Shift in Semitones",
+      "question": "How many musical semitones does an ambulance siren drop as it screams past you at 100 km/h?",
+      "hook": "At 100 km/h (27.8 m/s) with sound at 343 m/s, an approaching siren shifts UP +1.46 semitones and",
+      "key_stat": "At 100 km/h (27.8 m/s) with sound at 343 m/s, an approaching siren shifts UP +1.46 semitones and receding drops DOWN −1.35 — a razor-audible 2.81-semitone minor-third drop!",
+      "blurb": "Exact acoustic Doppler shift f_obs = f_s · c/(c ∓ v) converted into musical semitones 12·log₂(f_in / f_out) across vehicle speeds.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 536,
+      "slug": "rainbow-42-degree-snell-descartes-angle",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "Why Every Rainbow Forms at Exactly 42°",
+      "question": "Why does a rainbow ALWAYS hover around 40°–42° from your shadow's head — never 25° or 60°?",
+      "hook": "Inside a spherical water drop (n ≈ 1.333 red, 1.344 violet), Descartes’ primary deviation angle",
+      "key_stat": "Inside a spherical water drop (n ≈ 1.333 red, 1.344 violet), Descartes’ primary deviation angle D(i) = 4·asin(sin i / n) − 2i piles up sharply at 42.4° for red and 40.6° for violet — zero light leaks past 42.4°!",
+      "blurb": "Exact Descartes primary-rainbow ray-bending curve computing maximum anti-solar viewing angle across refractive index n.",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 537,
+      "slug": "sonic-boom-mach-cone-half-angle-math",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "Sonic Boom Mach Cone Half-Angle",
+      "question": "Why does a supersonic jet pass silently overhead — then smack you with a boom seconds later?",
+      "hook": "Exact Mach geometry sin(μ) = 1/M pinches shockwaves tighter as speed rises: 90° flat wall at Mach",
+      "key_stat": "Exact Mach geometry sin(μ) = 1/M pinches shockwaves tighter as speed rises: 90° flat wall at Mach 1.0, 30.0° at Concorde Mach 2.0, and just 19.5° at SR-71 Mach 3.0!",
+      "blurb": "Mach cone half-angle μ = asin(1/M) and ground-boom arrival delay t_delay = h · √(M² − 1) / (M · c) across supersonic aircraft.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 538,
+      "slug": "whispering-gallery-ellipse-acoustic-focus",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "Whispering Gallery Ellipse Focus Math",
+      "question": "Stand at one end of an oval dome and whisper — why does a friend 30 m away hear you crystal clear?",
+      "hook": "Every elliptical room satisfies exact equal path length d₁ + d₂ = 2a! So ALL rays bounced off the",
+      "key_stat": "Every elliptical room satisfies exact equal path length d₁ + d₂ = 2a! So ALL rays bounced off the curved wall arrive at the twin focus in perfect phase — beating open-air 1/r² decay by ~20–30 dB!",
+      "blurb": "Exact ellipse focal geometry c = √(a² − b²), path length 2a, and cylindrical vs spherical spreading gain inside St Paul’s, Gol Gumbaz, and US Statuary Hall.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "IN",
+        "GB",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 539,
+      "slug": "bubble-wrap-pop-acoustic-decibel-energy",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "How Loud Is Popping Bubble Wrap?",
+      "question": "If one bubble wrap pop hits ~100 dB peak right next to your fingers, does stomping 100 at once shatter glass?",
+      "hook": "Decibels add logarithmically: 100 incoherent bubbles popping simultaneously add +10·log₁₀(100) =",
+      "key_stat": "Decibels add logarithmically: 100 incoherent bubbles popping simultaneously add +10·log₁₀(100) = +20 dB (hitting 120 dB peak), while 10× bubbles only doubles *perceived* loudness (+10 dB)!",
+      "blurb": "Logarithmic acoustic energy stacking L_total = L₁ + 10·log₁₀(N) showing why 100 simultaneous pops hit +20 dB, not 10,000 dB!",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 540,
+      "slug": "rubber-band-entropic-heat-engine-math",
+      "chunk": 44,
+      "section": "AH",
+      "section_name": "Outlandish materials, optical & acoustic curiosities",
+      "title": "Rubber-Band Heat Engine (Entropy Wheel)",
+      "question": "Why does a stretched rubber band shrink when heated — the exact opposite of a steel wire?",
+      "hook": "Rubber pulls back via polymer ENTROPY, not spring bonds (F ≈ k_B·T/L): heating a band from 20 °C",
+      "key_stat": "Rubber pulls back via polymer ENTROPY, not spring bonds (F ≈ k_B·T/L): heating a band from 20 °C (293 K) to 80 °C (353 K) boosts tension by +20.5%, letting Feynman’s rubber-band wheel run on a desk lamp!",
+      "blurb": "Ideal entropic-elasticity tension scaling F(T) = F₀ · (T / T₀) and Carnot efficiency ceiling across hot/cold temperature differences.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 631,
+      "slug": "sourdough-yeast-doubling-temp-q10-clock",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Sourdough Q₁₀ Clock: Fridge vs Warm Kitchen",
+      "question": "Why does sourdough double in 3 hours on a warm summer counter — yet quietly snooze for 19+ hours inside a 4 °C fridge?",
+      "hook": "Yeast metabolism obeys the exponential Q₁₀ rule (Q₁₀ ≈ 2.2 per 10 °C): anchored at 4.0 h at 24 °C",
+      "key_stat": "Yeast metabolism obeys the exponential Q₁₀ rule (Q₁₀ ≈ 2.2 per 10 °C): anchored at 4.0 h at 24 °C, chilling to 4 °C stretches doubling to 19.4 hours — giving bacteria time to build tangy sour flavor!",
+      "blurb": "Exponential biological Q₁₀ fermentation timer converting kitchen/fridge temperature into exact dough doubling hours.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 632,
+      "slug": "maillard-browning-temp-140c-steak-crust",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Why Wet Steaks Refuse to Brown (140 °C Wall)",
+      "question": "Why does crowding a hot frying pan turn crispy seared steaks into sad gray boiled meat?",
+      "hook": "Boiling water pins surface temperature hard at 100 °C — 40 °C below the ~140 °C Maillard browning",
+      "key_stat": "Boiling water pins surface temperature hard at 100 °C — 40 °C below the ~140 °C Maillard browning zone! Evaporating 1 g of surface moisture steals 2,260 J — equal to heating 1 g of meat by 646 °C!",
+      "blurb": "Phase-change energy ledger comparing sensible meat heating (c ≈ 3.5 J/g·°C) against latent water vaporization (2,260 J/g).",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 633,
+      "slug": "pressure-cooker-clausius-clapeyron-boil",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Pressure Cooker Physics: 121 °C Cuts Time 4×",
+      "question": "How does a sealed steel pot cook dry chickpeas in 25 minutes instead of 2 hours while burning a fraction of the LPG?",
+      "hook": "Raising gauge pressure to 15 psi (2.02 atm) pushes water’s boiling point from 100 °C → 121 °C via",
+      "key_stat": "Raising gauge pressure to 15 psi (2.02 atm) pushes water’s boiling point from 100 °C → 121 °C via Clausius–Clapeyron! Every +10 °C doubles chemical cooking rates — slashing boil time by exact 4.3×!",
+      "blurb": "Clausius–Clapeyron boiling temperature curve across gauge pressure (psi) paired with Arrhenius 2^(ΔT/10) cooking speedup.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 634,
+      "slug": "tea-steeping-caffeine-vs-tannin-diffusion",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Tea Steeping Clock: Caffeine vs Bitter Tannins",
+      "question": "Why does leaving a teabag in for 3 minutes yield a brisk wake-up cup — while 10 minutes turns it puckeringly bitter?",
+      "hook": "Small caffeine molecules diffuse ~4× faster than bulky bitter tannins (illustrative k = 0.55 vs",
+      "key_stat": "Small caffeine molecules diffuse ~4× faster than bulky bitter tannins (illustrative k = 0.55 vs 0.14 min⁻¹): at 2 min you extract 67% caffeine vs only 24% tannins — past 5 min caffeine caps while bitterness keeps climbing!",
+      "blurb": "First-order diffusion curves contrasting fast caffeine extraction against slow bitter polyphenol/tannin release.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "IN",
+        "GB",
+        "JP",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 635,
+      "slug": "pasta-water-salt-boiling-point-elevation",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Salting Pasta Water: Boiling Myth Busted",
+      "question": "Does dumping salt into pasta water make it boil hotter so noodles cook faster — or is that a kitchen myth?",
+      "hook": "Pure myth! Adding a generous 10 g of NaCl per liter raises water’s boiling point by just +0.18 °C",
+      "key_stat": "Pure myth! Adding a generous 10 g of NaCl per liter raises water’s boiling point by just +0.18 °C (100.00 → 100.18 °C)! You’d need 58 g/L (nearly double seawater!) just to gain +1.0 °C!",
+      "blurb": "Exact colligative ebullioscopic elevation ΔT_b = i · K_b · m for NaCl solutions from a pinch to saturated brine.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 636,
+      "slug": "espresso-darcy-grind-size-bar-pressure",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Espresso Darcy Flow: Grind Size Squared Law",
+      "question": "Why does tweaking a coffee grinder just one tiny click finer choke a 9-bar espresso machine from a 25-second shot into a 100-second drip?",
+      "hook": "Under Darcy’s Law + Kozeny–Carman permeability (k ∝ d²), halving average coffee-grind diameter",
+      "key_stat": "Under Darcy’s Law + Kozeny–Carman permeability (k ∝ d²), halving average coffee-grind diameter slashes shot flow rate by exact 4× — stretching a classic 25 s double shot straight out to 100 s!",
+      "blurb": "Porous-bed Darcy flow model illustrating quadratic grind-size sensitivity (d²) vs linear pump pressure (ΔP).",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 637,
+      "slug": "alcohol-burn-off-cooking-retention-myth",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Cooking Alcohol Burn-Off Myth (USDA Data)",
+      "question": "If you pour wine into a simmering stew or briefly flambé a sauce, how much alcohol actually survives in the dish?",
+      "hook": "Classic USDA retention measurements demolish the 'it all cooks off' myth: flambéing keeps 75% of",
+      "key_stat": "Classic USDA retention measurements demolish the 'it all cooks off' myth: flambéing keeps 75% of the alcohol, simmering 15 minutes keeps 40%, 1 hour keeps 25%, and even 2.5 hours still leaves 5% behind!",
+      "blurb": "USDA / Augustin et al. (1992) experimental alcohol-retention decay table from flambé to 2.5-hour simmer.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 638,
+      "slug": "honey-water-activity-never-spoils-osmosis",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Why Honey Never Spoils: Water Activity Wall",
+      "question": "Why can archaeologists pull edible 3,000-year-old honey straight out of tombs while fresh berries mold in 3 days?",
+      "hook": "Microbes don’t care about total moisture — they care about FREE water activity (a_w)! Honey locks",
+      "key_stat": "Microbes don’t care about total moisture — they care about FREE water activity (a_w)! Honey locks sugar tightly down to a_w ≈ 0.56–0.58, below the hard ~0.60 biological floor where bacteria, yeast, and mold dehydrate to death!",
+      "blurb": "Microbial survival thresholds mapped across food water activity a_w from dry honey (0.58) to fresh meat (0.99).",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 639,
+      "slug": "ice-cream-freezing-point-salt-brine-drop",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Salt-Ice Brine: Why Cream Freezes at −10 °C",
+      "question": "Pure ice sits at 0 °C — so how does dumping rock salt onto ice cubes chill an old-fashioned ice-cream churn down toward −21 °C?",
+      "hook": "NaCl depresses freezing point by 3.6× more than it lifts boiling point (K_f = 1.86 vs K_b = 0.512",
+      "key_stat": "NaCl depresses freezing point by 3.6× more than it lifts boiling point (K_f = 1.86 vs K_b = 0.512 °C·kg/mol)! Adding 100 g salt/L drops freezing to −6.4 °C — all the way down to the −21.1 °C NaCl eutectic floor!",
+      "blurb": "Cryoscopic freezing-point depression ΔT_f = i · K_f · m with real NaCl–water eutectic cap (−21.1 °C).",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 640,
+      "slug": "chocolate-tempering-beta-v-crystal-window",
+      "chunk": 54,
+      "section": "AR",
+      "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+      "title": "Chocolate Tempering: The 2 °C Beta-V Window",
+      "question": "Why does melted chocolate cool into crumbly, gray-streaked mush unless you dance through a razor-thin 2 °C window?",
+      "hook": "Cocoa butter freezes into SIX distinct crystal polymorphs (Forms I–VI, melting from 17 °C → 36 °C)!",
+      "key_stat": "Cocoa butter freezes into SIX distinct crystal polymorphs (Forms I–VI, melting from 17 °C → 36 °C)! Only Form V (β-V, melts at 34 °C) snaps crisply, shines like glass, and melts smoothly on a 37 °C tongue!",
+      "blurb": "Polymorphic phase map of cocoa butter Forms I–VI pinpointing the narrow 31–32 °C seeding/working window.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 731,
+      "slug": "catenary-arch-hyperbolic-cosine-cable-sag",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Bridge Cable Sag: Why Tight Ropes Snap Immediately",
+      "question": "Hang a 100 m bridge cable or backyard clothesline — why does pulling out the last 10% of sag make anchor tension explode to infinity?",
+      "hook": "Horizontal tension obeys T_H = w·L² / (8·sag)! Cut sag from 10 m down to 1 m and anchor pull",
+      "key_stat": "Horizontal tension obeys T_H = w·L² / (8·sag)! Cut sag from 10 m down to 1 m and anchor pull skyrockets 10× — try pulling a heavy rope dead flat (sag → 0) and steel cables snap immediately!",
+      "blurb": "Exact horizontal tension & parabolic/catenary sag curve calculator comparing tight clotheslines vs Golden Gate suspension proportions.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 732,
+      "slug": "truss-triangle-vs-square-pin-joint-rigidity",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Why Every Bridge Uses Triangles: Maxwell’s Rule",
+      "question": "Why does a pin-jointed triangle stand rock solid while a square collapses sideways instantly at the tiniest nudge?",
+      "hook": "Maxwell’s 1864 rule demands m = 2j − 3 rigid bars for j pinned joints in 2D! A triangle (j=3) needs",
+      "key_stat": "Maxwell’s 1864 rule demands m = 2j − 3 rigid bars for j pinned joints in 2D! A triangle (j=3) needs exact 3 bars (0 DOF); a square (j=4) needs 5 bars — missing 1 diagonal leaves 1 flopping collapse mechanism!",
+      "blurb": "Exact 2D Maxwell pin-joint determinacy calculator (DOF = max(0, 2j − 3 − m)) from triangle to 10-bay Warren bridge trusses.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 733,
+      "slug": "stone-voussoir-arch-middle-third-stability",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Roman Stone Arches: The Middle-Third Survival Rule",
+      "question": "Roman stone arches stand 2,000 years with zero mortar and zero steel — how thin can you shave an arch before it folds open?",
+      "hook": "Jacques Heyman proved a semicircular stone arch collapses the instant thickness-to-radius drops",
+      "key_stat": "Jacques Heyman proved a semicircular stone arch collapses the instant thickness-to-radius drops below t/R = 0.106 (5.3% of span!) — because the line of thrust can no longer stay inside the stones! Stay inside the middle third (e ≤ t/6) for zero tension!",
+      "blurb": "Heyman geometric factor of safety (t/R) / 0.106 and middle-third eccentricity limit e_max = t / 6 for mortarless masonry arches.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 734,
+      "slug": "thermal-expansion-bridge-gap-buckling-mm",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Bridge Expansion Gaps: Why Steel Grows Half a Meter",
+      "question": "Why do highways clank over jagged metal comb joints — and how much does a 1 km steel bridge stretch between winter and summer?",
+      "hook": "Steel stretches α = 12 µm/m/°C! Across a 60 °C swing (Canadian winter −20 °C → summer +40 °C), a",
+      "key_stat": "Steel stretches α = 12 µm/m/°C! Across a 60 °C swing (Canadian winter −20 °C → summer +40 °C), a 1,000 m steel deck grows 720 mm (72 cm!) — pin it down and constrained thermal stress hits a crushing 144 MPa!",
+      "blurb": "Exact linear thermal expansion ΔL = α·L·ΔT (mm) and restrained thermal stress σ = E·α·ΔT (MPa) across structural materials.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 735,
+      "slug": "euler-column-buckling-slenderness-cliff",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Euler Column Buckling: Why Long Straws Snap Sideways",
+      "question": "Crush a short soda straw and it squashes strong — push a tall straw with two fingers and it bows violently sideways. Why?",
+      "hook": "Euler’s critical load scales as 1 / (K·L)²! Doubling column height slashes safe load 4× — yet",
+      "key_stat": "Euler’s critical load scales as 1 / (K·L)²! Doubling column height slashes safe load 4× — yet welding both ends rigidly (K = 0.5) boosts strength 4× over pinned hinges (K = 1.0) and 16× over a flagpole cantilever (K = 2.0)!",
+      "blurb": "Exact Euler critical buckling load P_cr = π²·E·I / (K·L)² across length and end-fixity boundary conditions K = 0.5, 0.7, 1.0, 2.0.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 736,
+      "slug": "cantilever-balcony-deflection-length-fourth",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Cantilever Balcony Math: Why 2× Overhang Droops 16×",
+      "question": "Extend an architectural balcony or diving board just 2× farther out — why does the tip suddenly bounce 16× lower?",
+      "hook": "A uniformly loaded cantilever droops as L⁴! Double a concrete balcony from 1.5 m → 3.0 m and tip",
+      "key_stat": "A uniformly loaded cantilever droops as L⁴! Double a concrete balcony from 1.5 m → 3.0 m and tip deflection skyrockets 16× (e.g. 2 mm → 32 mm!). Even simply-supported beams droop only 1/10th as much as cantilevers!",
+      "blurb": "Exact Euler–Bernoulli tip deflection δ = w·L⁴ / (8·EI) comparing cantilever overhang vs simply-supported span (5·w·L⁴ / 384·EI).",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 737,
+      "slug": "concrete-curing-hydration-strength-28-day-log",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Why Concrete Takes 28 Days: Hydration Strength Curve",
+      "question": "Concrete turns rock-hard overnight — so why do engineers refuse to certify a bridge slab until Day 28?",
+      "hook": "ACI 209 hydration follows f(t) = f₂₈ · t / (4 + 0.85·t): Day 1 holds barely 20.6% strength, Day 3",
+      "key_stat": "ACI 209 hydration follows f(t) = f₂₈ · t / (4 + 0.85·t): Day 1 holds barely 20.6% strength, Day 3 hits 45.8%, Day 7 hits 70.4%, Day 28 hits 100.7% — and Roman/dam concrete keeps gaining silently past 116% after 1 year!",
+      "blurb": "Exact ACI 209 moist-cured Type I Portland cement strength-development curve from 1 day to 10 years.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 738,
+      "slug": "beam-i-section-stiffness-height-cubed-edge",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Why Beams Stand On Edge: The h³ Stiffness Trick",
+      "question": "Take one wooden 2×6 plank — lay it flat and it sags badly; flip it onto its skinny edge and it turns 9× stiffer at zero extra weight. How?",
+      "hook": "Area moment of inertia obeys I = b · h³ / 12! Standing a 50 × 150 mm joist upright multiplies",
+      "key_stat": "Area moment of inertia obeys I = b · h³ / 12! Standing a 50 × 150 mm joist upright multiplies bending stiffness by (h / b)² = 9.0× and strength by h / b = 3.0× — exact same wood, zero extra dollars!",
+      "blurb": "Compares flat vs on-edge rectangular joists (b×h vs h×b) plus hollow I-beam flange efficiency factor.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 739,
+      "slug": "spiral-staircase-blondel-ergonomic-step-law",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Staircase Ergonomics: Blondel’s 1675 Stride Law",
+      "question": "Why does one subtle staircase feel effortless to climb while another immediately trips your toes?",
+      "hook": "François Blondel proved in 1675 that comfortable human stairs satisfy 2·R + T ∈ [600, 650] mm",
+      "key_stat": "François Blondel proved in 1675 that comfortable human stairs satisfy 2·R + T ∈ [600, 650] mm (ideal 630 mm)! Raising step height R by just 15 mm forces tread depth T to shrink 30 mm to match natural stride!",
+      "blurb": "Exact Blondel stride score 2R + T (mm) and stair pitch angle arctan(R / T) across home, palace, and cramped loft stairs.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 740,
+      "slug": "dome-hoop-tension-52-degree-cracking-angle",
+      "chunk": 64,
+      "section": "BB",
+      "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+      "title": "Why Every Masonry Dome Cracks at 51.8°",
+      "question": "St. Peter’s, Pantheon, Gol Gumbaz — why do great masonry domes crack outward vertically near the exact same angle down from the crown?",
+      "hook": "Exact membrane hoop stress on a uniform hemisphere flips sign at cos(φ*) = (−1 + √5)/2 = 1/φ",
+      "key_stat": "Exact membrane hoop stress on a uniform hemisphere flips sign at cos(φ*) = (−1 + √5)/2 = 1/φ (golden ratio!) ⇒ exact φ* = 51.83°! Above 51.8°, rings squeeze safely together; BELOW 51.8°, tension tries to burst the dome open!",
+      "blurb": "Exact hemispherical membrane hoop stress N_θ / (w·R) = cos φ − 1/(1 + cos φ) highlighting the golden-ratio 51.83° tension cliff.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN"
+      ],
+      "tone": "terracotta",
+      "status": "published",
+      "built_at": "2026-12-24",
       "tab_labels": [
         "Overview",
         "Calculator",

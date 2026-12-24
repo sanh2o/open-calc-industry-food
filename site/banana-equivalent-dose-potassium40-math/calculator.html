@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Banana Radiation Dose Calculator</title>
+<meta name="description" content="Enter any dose (µSv) to convert into bananas and annual %">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #528 · Quirky plant, agriculture, fungi &amp; backyard biology</div>
+  <h1>Enter any dose (µSv) to convert into bananas and annual %</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Dose log₁₀(µSv) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="-1" max="4" step="0.25" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Exposure compared against annual background (3,000 µSv)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { toBananas, pctOfAnnual } from './js/model.js';
+renderChrome({"brandMain": "1 🍌 = 0.1 µSv", "brandSub": "K-40 Dose Lab", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d');
+function render() {
+  const usv = Math.pow(10, +rd.value), b = toBananas(usv), pct = pctOfAnnual(usv);
+  document.getElementById('l-d').textContent = `${usv < 10 ? usv.toFixed(1) : Math.round(usv)} µSv`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(b, b < 10 ? 1 : 0)}</b><span>Bananas (BED)</span></div><div class="kpi"><b>${fmt.n(usv, usv < 10 ? 1 : 0)} µSv</b><span>Radiation dose</span></div><div class="kpi ${pct > 100 ? 'bad' : 'good'}"><b>${fmt.n(pct, 1)}%</b><span>of annual bg</span></div><div class="kpi"><b>${fmt.n(usv / 40, 1)}×</b><span>vs long flight</span></div>`;
+  document.getElementById('cc-note').textContent = `Pedagogical unit only — potassium homeostasis keeps food doses from stacking.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 160, sx = scale(-1, 4, 48, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 48, y: 64, width: W - 72, height: 14, rx: 7, fill: COL.alt }, g);
+  svg('rect', { x: 48, y: 64, width: Math.max(4, sx(+rd.value) - 48), height: 14, rx: 7, fill: pct > 100 ? COL.terra : COL.teal }, g);
+  svg('line', { x1: sx(Math.log10(3000)), x2: sx(Math.log10(3000)), y1: 42, y2: 100, stroke: COL.ochre, 'stroke-dasharray': '3,3', 'stroke-width': 2 }, g);
+  text(g, sx(Math.log10(3000)), 36, '1 yr bg', { 'text-anchor': 'middle', fill: COL.ochre, 'font-size': 10 });
+}
+[rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

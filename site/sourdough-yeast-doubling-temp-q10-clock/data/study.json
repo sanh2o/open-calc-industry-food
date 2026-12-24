@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 631,
+    "slug": "sourdough-yeast-doubling-temp-q10-clock",
+    "title": "Sourdough Q₁₀ Clock: Fridge vs Warm Kitchen",
+    "question": "Why does sourdough double in 3 hours on a warm summer counter — yet quietly snooze for 19+ hours inside a 4 °C fridge?",
+    "parent": "FarmToTableAtlas",
+    "section": "AR",
+    "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "temps_c": [
+    4,
+    10,
+    16,
+    20,
+    24,
+    28,
+    32
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 639,
+    "slug": "ice-cream-freezing-point-salt-brine-drop",
+    "title": "Salt-Ice Brine: Why Cream Freezes at −10 °C",
+    "question": "Pure ice sits at 0 °C — so how does dumping rock salt onto ice cubes chill an old-fashioned ice-cream churn down toward −21 °C?",
+    "parent": "FarmToTableAtlas",
+    "section": "AR",
+    "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "salts_g": [
+    0,
+    35,
+    100,
+    180,
+    250,
+    350
+  ]
+}

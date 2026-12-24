@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "num": 525,
+    "slug": "dandelion-seed-vortex-ring-flight-km",
+    "title": "Dandelion Seed Vortex Flight Distance",
+    "question": "How can a dandelion parachute made of 92% empty air ride a gentle breeze for kilometers?",
+    "parent": "DroughtInterpLab",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "height_m": 10,
+  "wind_ms": 5,
+  "seeds": [
+    {
+      "label": "Acorn / heavy nut",
+      "v_fall": 12.0
+    },
+    {
+      "label": "Maple samara (helicopter)",
+      "v_fall": 1.1
+    },
+    {
+      "label": "Solid paper parachute",
+      "v_fall": 0.7
+    },
+    {
+      "label": "Dandelion (vortex ring)",
+      "v_fall": 0.35
+    }
+  ]
+}

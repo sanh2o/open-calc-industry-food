@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Slime Mold vs Tokyo Rail Network</title>
+<meta name="description" content="How did a brainless yellow slime mold design a rail map almost identical to Tokyo&#x27;s?">
+<meta property="og:title" content="Slime Mold vs Tokyo Rail Network">
+<meta property="og:description" content="How did a brainless yellow slime mold design a rail map almost identical to Tokyo&#x27;s?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #529 · Quirky plant, agriculture, fungi &amp; backyard biology · MargaGrid · JP · GLOBAL</div>
+  <h1>How did a brainless yellow slime mold design a rail map almost identical to Tokyo&#x27;s?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cost (× MST) vs fault tolerance across network topologies</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative normalized metrics capturing the Tero et al. (2010) Science Tokyo Rail vs Physarum polycephalum Pareto frontier.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Network topology trade-off scorecard</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Tero et al. (2010) dropped oat flakes where Tokyo&#x27;s 36 major stations sit, let a single-celled slime mold crawl between them, and watched redundant weak tubes die off while core corridors thickened.</p><p>The final yellow web matched real human-engineered Tokyo rail remarkably closely — pure feedback optimization without a single committee meeting!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never optimize purely for minimum cost (a tree): snip one edge and your city splits in two!</li><li>Aim for the Pareto knee (~1.6–2.2× MST) where a few strategic loops buy massive resilience.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { efficiencyScore } from './js/model.js';
+renderChrome({"brandMain": "MST vs Mesh", "brandSub": "Network Trade-off", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.topos.map(t => ({ ...t, sc: efficiencyScore(t.detour, t.cost, 0.6, t.resilience) }));
+document.getElementById('thesis').innerHTML = `A pure tree (MST) costs 1.0× but dies on a single broken edge (<strong>0% resilience</strong>). A complete mesh costs <strong>9.5×</strong>. Both <strong>Physarum slime mold (1.75×)</strong> and <strong>Tokyo Rail (2.05×)</strong> hit the exact Pareto knee!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>0%</b><span>MST tree resilience</span></div><div class="kpi good"><b>1.75×</b><span>Slime-mold cost</span></div><div class="kpi good"><b>2.05×</b><span>Tokyo Rail cost</span></div><div class="kpi warn"><b>9.5×</b><span>Complete mesh cost</span></div>`;
+const W = 680, H = 215, sx = scale(0, 10, 180, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 35;
+  text(g, 172, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 180, y, width: sx(r.cost) - 180, height: 22, rx: 3, fill: r.cost > 5 ? COL.terra : r.resilience >= 0.9 ? COL.sage : COL.ochre }, g);
+  text(g, sx(r.cost) + 6, y + 15, `${r.cost.toFixed(2)}× MST · ${fmt.pct(r.resilience, 0)} safe`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Topology</th><th class="n">Cost (×MST)</th><th class="n">Detour</th><th class="n">Resilience</th><th class="n">Score</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.cost.toFixed(2)}×</td><td class="n">${r.detour.toFixed(2)}×</td><td class="n">${fmt.pct(r.resilience, 0)}</td><td class="n">${fmt.n(r.sc, 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

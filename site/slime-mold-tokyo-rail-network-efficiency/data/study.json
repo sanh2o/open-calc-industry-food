@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 529,
+    "slug": "slime-mold-tokyo-rail-network-efficiency",
+    "title": "Slime Mold vs Tokyo Rail Network",
+    "question": "How did a brainless yellow slime mold design a rail map almost identical to Tokyo's?",
+    "parent": "MargaGrid",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "JP",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "topos": [
+    {
+      "label": "Pure Tree (MST)",
+      "cost": 1.0,
+      "detour": 1.85,
+      "resilience": 0.0
+    },
+    {
+      "label": "Single Ring",
+      "cost": 1.15,
+      "detour": 1.65,
+      "resilience": 1.0
+    },
+    {
+      "label": "Physarum Slime Mold",
+      "cost": 1.75,
+      "detour": 1.2,
+      "resilience": 0.9
+    },
+    {
+      "label": "Tokyo Rail Network",
+      "cost": 2.05,
+      "detour": 1.16,
+      "resilience": 0.95
+    },
+    {
+      "label": "Complete Mesh",
+      "cost": 9.5,
+      "detour": 1.0,
+      "resilience": 1.0
+    }
+  ]
+}

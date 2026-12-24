@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 528,
+    "slug": "banana-equivalent-dose-potassium40-math",
+    "title": "Banana Radiation Dose Calculator",
+    "question": "How many bananas equal a dental X-ray, a transatlantic flight, or a full chest CT scan?",
+    "parent": "MedicineAtlas",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bed_usv": 0.1,
+  "exposures": [
+    {
+      "label": "1 banana (BED)",
+      "usv": 0.1
+    },
+    {
+      "label": "Dental X-ray",
+      "usv": 5
+    },
+    {
+      "label": "Transatlantic flight",
+      "usv": 40
+    },
+    {
+      "label": "Chest X-ray",
+      "usv": 100
+    },
+    {
+      "label": "Annual background",
+      "usv": 3000
+    },
+    {
+      "label": "Chest CT scan",
+      "usv": 7000
+    }
+  ]
+}

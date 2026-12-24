@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 534,
+    "slug": "aerogel-99-percent-air-insulation-audit",
+    "title": "Silica Aerogel: 99% Air Insulation",
+    "question": "How thin a slice of silica aerogel matches a chunky 10 cm brick of fiberglass wall insulation?",
+    "parent": "ManufacturingAtlas",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "r_target": 2.5,
+  "materials": [
+    {
+      "label": "Silica aerogel",
+      "k": 0.015
+    },
+    {
+      "label": "PIR rigid foam",
+      "k": 0.022
+    },
+    {
+      "label": "Still dry air",
+      "k": 0.026
+    },
+    {
+      "label": "Fiberglass batt",
+      "k": 0.04
+    },
+    {
+      "label": "Softwood timber",
+      "k": 0.12
+    },
+    {
+      "label": "Concrete wall",
+      "k": 1.4
+    }
+  ]
+}

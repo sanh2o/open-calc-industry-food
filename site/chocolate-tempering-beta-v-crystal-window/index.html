@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Chocolate Tempering: The 2 °C Beta-V Window</title>
+<meta name="description" content="Why does melted chocolate cool into crumbly, gray-streaked mush unless you dance through a razor-thin 2 °C window?">
+<meta property="og:title" content="Chocolate Tempering: The 2 °C Beta-V Window">
+<meta property="og:description" content="Why does melted chocolate cool into crumbly, gray-streaked mush unless you dance through a razor-thin 2 °C window?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #640 · Weird food, fermentation, coffee, baking &amp; kitchen chemistry · FarmToTableAtlas · GLOBAL · EU</div>
+  <h1>Why does melted chocolate cool into crumbly, gray-streaked mush unless you dance through a razor-thin 2 °C window?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cocoa butter crystal polymorph melting points (°C) vs body temp (37 °C)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard food-science polymorph chart (Wille &amp; Lutton 1966): dark chocolate β-V melts ~33.8–34 °C.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">All six cocoa-butter crystal forms (texture &amp; melt point)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Form IV melts at 28 °C (soft, dull, smears instantly in warm hands); Form VI melts at 36 °C (chalky gray &#x27;fat bloom&#x27; on old bars!).</p><p>Tempering simply melts everything to 45 °C, cools to 27 °C, then gently reheats to <strong>31–32 °C</strong> — killing unstable Forms I–IV while leaving pure Form V seeds alive!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Overshoot 34 °C by even 2 °C while working dark chocolate and you wipe out every Form V seed — start the curve over!</li><li>Milk chocolate contains dairy fat, shifting the sweet working window slightly cooler (~29–30 °C).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { intactForms } from './js/model.js';
+renderChrome({"brandMain": "β-V: 31–32 °C", "brandSub": "Crystal Window", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.forms;
+document.getElementById('thesis').innerHTML = `Six cocoa-butter crystals span <strong>17 °C → 36 °C</strong> — hold chocolate right between <strong>28 °C and 34 °C</strong> (sweet spot <strong>31–32 °C</strong>) so weak Forms I–IV melt away while glossy <strong>β-V</strong> crystals survive!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>28 °C</b><span>Form IV melts</span></div><div class="kpi good"><b>31–32 °C</b><span>Sweet spot!</span></div><div class="kpi good"><b>34 °C</b><span>β-V melts</span></div><div class="kpi"><b>37 °C</b><span>Mouth temp</span></div>`;
+const W = 680, H = 225, sx = scale(10, 40, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: sx(37), y1: 15, x2: sx(37), y2: 205, stroke: COL.terra, 'stroke-dasharray': '4 3', 'stroke-width': 1.8 }, g);
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 122, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 130, y, width: sx(r.melt_c) - 130, height: 22, rx: 3, fill: i === 4 ? COL.sage : i === 5 ? COL.muted : COL.ochre }, g);
+  text(g, sx(r.melt_c) + 6, y + 15, `${r.melt_c} °C`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Polymorph</th><th class="n">Melt (°C)</th><th>Texture / Result</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.melt_c} °C</td><td>${r.note}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

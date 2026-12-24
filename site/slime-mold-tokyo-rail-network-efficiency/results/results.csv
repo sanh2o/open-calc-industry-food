@@ -1,0 +1,6 @@
+label,cost,detour,resilience
+"Pure Tree (MST)",1,1.85,0
+"Single Ring",1.15,1.65,1
+"Physarum Slime Mold",1.75,1.2,0.9
+"Tokyo Rail Network",2.05,1.16,0.95
+"Complete Mesh",9.5,1,1

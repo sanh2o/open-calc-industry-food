@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · How Redwoods Pull Water 115 m Up</title>
+<meta name="description" content="Slide tree or pipe height (m) against 1 atm suction limit">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #521 · Quirky plant, agriculture, fungi &amp; backyard biology</div>
+  <h1>Slide tree or pipe height (m) against 1 atm suction limit</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Height (m) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="2" max="135" step="1" value="116"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Static tension (MPa) vs Koch et al. ~130 m ceiling</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { tensionMPa, tensionAtm } from './js/model.js';
+renderChrome({"brandMain": "ΔP = −ρgh", "brandSub": "Tree Tension Physics", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h');
+function render() {
+  const h = +rh.value, mpa = tensionMPa(h), atm = tensionAtm(h);
+  document.getElementById('l-h').textContent = `${h} m`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${h > 10.33 ? 'warn' : 'good'}"><b>−${fmt.n(mpa, 3)} MPa</b><span>Static tension</span></div><div class="kpi"><b>−${fmt.n(atm, 2)} atm</b><span>Atmospheres</span></div><div class="kpi ${h > 10.33 ? 'bad' : 'good'}"><b>${h > 10.33 ? 'No pump!' : 'Pump OK'}</b><span>Suction straw</span></div><div class="kpi"><b>${fmt.n(Math.max(0, 130 - h), 0)} m</b><span>Left to 130 m</span></div>`;
+  document.getElementById('cc-note').textContent = h > 10.33 ? 'Exceeds 1 atm vacuum suction — requires cohesive xylem pull or submerged pump!' : 'Still reachable by ordinary atmospheric suction.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 135, 48, W - 24), sy = scale(0, 1.4, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(0)},${sy(0)} L${sx(135)},${sy(tensionMPa(135))}`, fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(h), cy: sy(mpa), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rh].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

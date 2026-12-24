@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 538,
+    "slug": "whispering-gallery-ellipse-acoustic-focus",
+    "title": "Whispering Gallery Ellipse Focus Math",
+    "question": "Stand at one end of an oval dome and whisper — why does a friend 30 m away hear you crystal clear?",
+    "parent": "NagaraAtlas",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "IN",
+      "GB",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "halls": [
+    {
+      "label": "Boardroom ellipse",
+      "a": 6,
+      "b": 4
+    },
+    {
+      "label": "Grand Central oyster",
+      "a": 11,
+      "b": 8
+    },
+    {
+      "label": "Capitol Statuary Hall",
+      "a": 15,
+      "b": 10
+    },
+    {
+      "label": "Monumental hall",
+      "a": 25,
+      "b": 16
+    }
+  ]
+}

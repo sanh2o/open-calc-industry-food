@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 522,
+    "slug": "bamboo-growth-rate-mm-per-hour-clock",
+    "title": "Fastest Bamboo: Can You Watch It Grow?",
+    "question": "If record bamboo shoots up 91 cm in 24 hours, is it literally faster than the hour hand on a wristwatch?",
+    "parent": "FarmToTableAtlas",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "IN",
+      "CN",
+      "JP"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "species": [
+    {
+      "label": "Human fingernail",
+      "mm_hr": 0.0042
+    },
+    {
+      "label": "Human head hair",
+      "mm_hr": 0.017
+    },
+    {
+      "label": "Oak sapling (avg)",
+      "mm_hr": 0.05
+    },
+    {
+      "label": "Garden zucchini",
+      "mm_hr": 1.2
+    },
+    {
+      "label": "Typical moso bamboo",
+      "mm_hr": 20.0
+    },
+    {
+      "label": "Record bamboo (91 cm/d)",
+      "mm_hr": 37.9
+    }
+  ]
+}

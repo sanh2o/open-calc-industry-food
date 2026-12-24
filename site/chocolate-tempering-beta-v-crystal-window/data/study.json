@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 640,
+    "slug": "chocolate-tempering-beta-v-crystal-window",
+    "title": "Chocolate Tempering: The 2 °C Beta-V Window",
+    "question": "Why does melted chocolate cool into crumbly, gray-streaked mush unless you dance through a razor-thin 2 °C window?",
+    "parent": "FarmToTableAtlas",
+    "section": "AR",
+    "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "forms": [
+    {
+      "name": "Form I (γ)",
+      "melt_c": 17,
+      "note": "Soft, crumbly, melts cold"
+    },
+    {
+      "name": "Form II (α)",
+      "melt_c": 21,
+      "note": "Soft, crumbly"
+    },
+    {
+      "name": "Form III (β'₂)",
+      "melt_c": 26,
+      "note": "Firm, poor snap"
+    },
+    {
+      "name": "Form IV (β'₁)",
+      "melt_c": 28,
+      "note": "Dull, bends, melts in hand"
+    },
+    {
+      "name": "Form V (β₂)",
+      "melt_c": 34,
+      "note": "Glossy, crisp snap!"
+    },
+    {
+      "name": "Form VI (β₁)",
+      "melt_c": 36,
+      "note": "Hard, gray fat bloom"
+    }
+  ]
+}

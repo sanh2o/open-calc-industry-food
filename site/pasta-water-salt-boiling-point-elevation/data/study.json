@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 635,
+    "slug": "pasta-water-salt-boiling-point-elevation",
+    "title": "Salting Pasta Water: Boiling Myth Busted",
+    "question": "Does dumping salt into pasta water make it boil hotter so noodles cook faster — or is that a kitchen myth?",
+    "parent": "FarmToTableAtlas",
+    "section": "AR",
+    "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "salts_g": [
+    0,
+    5,
+    10,
+    20,
+    35,
+    58.4,
+    100
+  ]
+}

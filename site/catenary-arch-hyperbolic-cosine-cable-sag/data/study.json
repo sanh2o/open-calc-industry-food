@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 731,
+    "slug": "catenary-arch-hyperbolic-cosine-cable-sag",
+    "title": "Bridge Cable Sag: Why Tight Ropes Snap Immediately",
+    "question": "Hang a 100 m bridge cable or backyard clothesline — why does pulling out the last 10% of sag make anchor tension explode to infinity?",
+    "parent": "RetroEngineering",
+    "section": "BB",
+    "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sags_m": [
+    1,
+    2,
+    5,
+    10,
+    15,
+    20,
+    25
+  ]
+}

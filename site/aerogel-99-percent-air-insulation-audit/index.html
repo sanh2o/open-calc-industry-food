@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Silica Aerogel: 99% Air Insulation</title>
+<meta name="description" content="How thin a slice of silica aerogel matches a chunky 10 cm brick of fiberglass wall insulation?">
+<meta property="og:title" content="Silica Aerogel: 99% Air Insulation">
+<meta property="og:description" content="How thin a slice of silica aerogel matches a chunky 10 cm brick of fiberglass wall insulation?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #534 · Outlandish materials, optical &amp; acoustic curiosities · ManufacturingAtlas · GLOBAL</div>
+  <h1>How thin a slice of silica aerogel matches a chunky 10 cm brick of fiberglass wall insulation?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Wall thickness (cm) required to match R = 2.5 m²·K/W</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard textbook thermal conductivities: aerogel 0.015, PIR 0.022, fiberglass 0.040, softwood 0.12, concrete 1.4 W/(m·K).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Material thickness for identical R-value = 2.5 m²·K/W</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wait — how can a material beat STILL AIR at insulating? Silica aerogel&#x27;s pores are smaller than the mean free path of air molecules (~68 nm), trapping gas molecules so they bounce off walls instead of colliding and passing heat!</p><p>That&#x27;s why NASA wraps Mars rovers in translucent smoke-light aerogel blankets instead of bulky foam.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use thin aerogel blankets only where space is ultra-tight (historic stone walls, cryogenic pipes, spacesuits) — fiberglass/cellulose still dominates cost per R-value!</li><li>Always check thermal bridges (steel studs/bolts) before chasing exotic insulation.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { equivCm } from './js/model.js';
+renderChrome({"brandMain": "k = 0.015 W/m·K", "brandSub": "Aerogel Audit", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.materials.map(m => ({ ...m, cm: equivCm(data.r_target, m.k) }));
+document.getElementById('thesis').innerHTML = `To hit <strong>R = 2.5 m²·K/W</strong>, you need <strong>350 cm of solid concrete</strong>, 30 cm of timber, or 10 cm of fiberglass — yet just <strong>${fmt.n(rows[0].cm, 2)} cm</strong> of 99%-air silica aerogel!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].cm, 2)} cm</b><span>Silica aerogel</span></div><div class="kpi"><b>${fmt.n(rows[1].cm, 1)} cm</b><span>PIR foam</span></div><div class="kpi warn"><b>${fmt.n(rows[3].cm, 0)} cm</b><span>Fiberglass batt</span></div><div class="kpi bad"><b>${fmt.n(rows[5].cm, 0)} cm</b><span>Solid concrete</span></div>`;
+const W = 680, H = 225, sx = scale(0, 2.7, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 31, lc = Math.log10(r.cm);
+  text(g, 168, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: Math.max(4, sx(lc) - 175), height: 20, rx: 3, fill: r.k <= 0.02 ? COL.sage : r.k <= 0.05 ? COL.teal : r.k <= 0.2 ? COL.ochre : COL.terra }, g);
+  text(g, sx(lc) + 6, y + 14, `${fmt.n(r.cm, 1)} cm`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Material</th><th class="n">k (W/m·K)</th><th class="n">Thickness (R=2.5)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.k.toFixed(3)}</td><td class="n">${fmt.n(r.cm, 2)} cm</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

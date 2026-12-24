@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 638,
+    "slug": "honey-water-activity-never-spoils-osmosis",
+    "title": "Why Honey Never Spoils: Water Activity Wall",
+    "question": "Why can archaeologists pull edible 3,000-year-old honey straight out of tombs while fresh berries mold in 3 days?",
+    "parent": "FarmToTableAtlas",
+    "section": "AR",
+    "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "foods": [
+    {
+      "name": "Raw honey",
+      "aw": 0.58
+    },
+    {
+      "name": "Raisins / dates",
+      "aw": 0.62
+    },
+    {
+      "name": "Fruit jam",
+      "aw": 0.8
+    },
+    {
+      "name": "Salted ham / cheese",
+      "aw": 0.88
+    },
+    {
+      "name": "Fresh bread",
+      "aw": 0.95
+    },
+    {
+      "name": "Fresh meat / milk",
+      "aw": 0.99
+    }
+  ]
+}

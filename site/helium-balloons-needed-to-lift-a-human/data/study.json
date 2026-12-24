@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 533,
+    "slug": "helium-balloons-needed-to-lift-a-human",
+    "title": "How Many Helium Balloons Lift You?",
+    "question": "Ignoring Pixar’s 'Up', how many real party balloons does it take just to float a 70 kg adult?",
+    "parent": "ApronSim",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rho_air": 1.225,
+  "payloads": [
+    {
+      "label": "Smartphone (0.2 kg)",
+      "kg": 0.2
+    },
+    {
+      "label": "House cat (4 kg)",
+      "kg": 4
+    },
+    {
+      "label": "Child (25 kg)",
+      "kg": 25
+    },
+    {
+      "label": "Adult (70 kg)",
+      "kg": 70
+    },
+    {
+      "label": "Small car (1,200 kg)",
+      "kg": 1200
+    }
+  ]
+}

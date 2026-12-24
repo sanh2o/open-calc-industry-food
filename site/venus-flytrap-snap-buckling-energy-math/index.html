@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Venus Flytrap 100 ms Snap-Buckling</title>
+<meta name="description" content="How does a plant with zero muscles snap shut in 100 milliseconds — faster than a human blink?">
+<meta property="og:title" content="Venus Flytrap 100 ms Snap-Buckling">
+<meta property="og:description" content="How does a plant with zero muscles snap shut in 100 milliseconds — faster than a human blink?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #524 · Quirky plant, agriculture, fungi &amp; backyard biology · RobotAtlas · US · GLOBAL</div>
+  <h1>How does a plant with zero muscles snap shut in 100 milliseconds — faster than a human blink?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Peak power amplification factor (t_charge / t_snap)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative classic elastic-catapult scaling matching Forterre et al. (2005) Nature geometry.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Biological elastic-latch speedups</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Pumping water across plant cell membranes takes seconds — way too slow to trap a buzzing fly. So Venus flytraps evolved curved double-convex shells just like those cheap rubber popper toys.</p><p>Trigger two hairs inside 20 seconds and hydraulic pressure nudges the shell over a cliff: snap-buckling flips the curve inside-out in ~100 milliseconds!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Soft-robotics engineers steal snap-buckling directly to build fast grippers from tiny slow pneumatic actuators.</li><li>Power amplification = slow charge energy / fast release time — same trick powers mantis shrimp and click beetles.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { powerAmp } from './js/model.js';
+renderChrome({"brandMain": "t_snap ≈ 100 ms", "brandSub": "Elastic Snap Math", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.systems.map(s => ({ ...s, amp: powerAmp(s.t_charge_s, s.t_snap_s, s.eta) }));
+document.getElementById('thesis').innerHTML = `By loading elastic shell energy slowly over <strong>15 seconds</strong> and snap-buckling in <strong>100 ms</strong>, a Venus flytrap amplifies peak mechanical power by <strong>${fmt.n(rows[1].amp, 0)}×</strong> — zero muscles needed!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${fmt.n(rows[0].amp, 1)}×</b><span>Slow leaf fold</span></div><div class="kpi good"><b>${fmt.n(rows[1].amp, 0)}×</b><span>Venus flytrap</span></div><div class="kpi warn"><b>${fmt.n(rows[2].amp, 0)}×</b><span>Soft-robot dome</span></div><div class="kpi bad"><b>${fmt.n(rows[3].amp, 0)}×</b><span>Flea resilin latch</span></div>`;
+const W = 680, H = 200, sx = scale(0, 440, 185, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 40;
+  text(g, 178, y + 16, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 185, y, width: Math.max(4, sx(r.amp) - 185), height: 24, rx: 3, fill: r.amp > 200 ? COL.terra : r.amp > 50 ? COL.sage : COL.teal }, g);
+  text(g, sx(r.amp) + 6, y + 16, `${fmt.n(r.amp, 0)}×`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>System</th><th class="n">Charge (s)</th><th class="n">Snap (ms)</th><th class="n">Power Amp</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.t_charge_s}</td><td class="n">${fmt.n(r.t_snap_s * 1000, 0)} ms</td><td class="n">${fmt.n(r.amp, 0)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

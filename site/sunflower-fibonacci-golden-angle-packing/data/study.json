@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 523,
+    "slug": "sunflower-fibonacci-golden-angle-packing",
+    "title": "Sunflower Golden-Angle Packing Lab",
+    "question": "Why does tweaking a sunflower's seed angle by just 1° turn lush spirals into hideous empty spokes?",
+    "parent": "PowerLawAtlas",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "golden_deg": 137.507764,
+  "angles": [
+    136.0,
+    137.0,
+    137.3,
+    137.508,
+    137.7,
+    138.0,
+    139.0
+  ]
+}

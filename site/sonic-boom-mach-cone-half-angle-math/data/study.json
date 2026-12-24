@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 537,
+    "slug": "sonic-boom-mach-cone-half-angle-math",
+    "title": "Sonic Boom Mach Cone Half-Angle",
+    "question": "Why does a supersonic jet pass silently overhead — then smack you with a boom seconds later?",
+    "parent": "ApronSim",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "machs": [
+    1.05,
+    1.2,
+    1.5,
+    2.0,
+    3.2,
+    5.0
+  ]
+}

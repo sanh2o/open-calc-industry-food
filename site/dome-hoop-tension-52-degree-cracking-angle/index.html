@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Every Masonry Dome Cracks at 51.8°</title>
+<meta name="description" content="St. Peter’s, Pantheon, Gol Gumbaz — why do great masonry domes crack outward vertically near the exact same angle down from the crown?">
+<meta property="og:title" content="Why Every Masonry Dome Cracks at 51.8°">
+<meta property="og:description" content="St. Peter’s, Pantheon, Gol Gumbaz — why do great masonry domes crack outward vertically near the exact same angle down from the crown?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #740 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity · RetroEngineering · GLOBAL · EU · IN</div>
+  <h1>St. Peter’s, Pantheon, Gol Gumbaz — why do great masonry domes crack outward vertically near the exact same angle down from the crown?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Normalized dome hoop force N_θ / (w·R) from crown (0°) to base (90°)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Negative = safe inward compression; positive = outward bursting tension (requires iron/stone chains!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Membrane hoop force across dome zenith angle φ</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Yes, the GOLDEN RATIO literally determines where cathedrals split open! Solving cos²φ + cosφ − 1 = 0 yields cosφ = 0.61803 → exact 51.83°!</p><p>That&#x27;s why Michelangelo wrapped St. Peter&#x27;s base in giant iron tension chains, and why the Pantheon piles massive stepped concrete rings over its lower haunches!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Building a brick pizza oven or earthbag dome? Reinforce the lower 38° skirt (φ &gt; 52°) with steel wire or buttress earth!</li><li>Pointed ogive domes (Taj Mahal, Florence Duomo) squeeze the tension ring much lower, reducing bursting thrust.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hoopNorm, goldenCrackDeg } from './js/model.js';
+renderChrome({"brandMain": "φ* = 51.83°", "brandSub": "Dome Crack Ring", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.angles.map(a => ({ a, h: hoopNorm(a) }));
+document.getElementById('thesis').innerHTML = `From crown (<strong>+0.50 compression</strong>) down to base (<strong>−1.00 tension</strong>), hoop stress crosses zero at the golden-ratio angle <strong>φ* = ${fmt.n(goldenCrackDeg(), 2)}°</strong> — where every masonry dome needs iron chains or buttress rings!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>+0.50</b><span>Crown (0°)</span></div><div class="kpi warn"><b>51.83°</b><span>Zero-hoop cliff</span></div><div class="kpi bad"><b>−0.17</b><span>60° tension</span></div><div class="kpi bad"><b>−1.00</b><span>Base burst (90°)</span></div>`;
+const W = 680, H = 205, sx = scale(-2, 92, 56, W - 26), sy = scale(-1.1, 0.65, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(0), x2: W - 26, y2: sy(0), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.8 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.a)},${sy(r.h)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.a), cy: sy(r.h), r: 5, fill: r.h < 0 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Angle φ (°)</th><th class="n">N_θ / (wR)</th><th>Regime</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.a}°</td><td class="n">${r.h >= 0 ? '+' : ''}${fmt.n(r.h, 3)}</td><td>${Math.abs(r.h) < 0.005 ? 'Golden flip!' : r.h > 0 ? 'Compression' : 'Burst tension'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

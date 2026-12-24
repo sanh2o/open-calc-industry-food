@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · How Loud Is Popping Bubble Wrap?</title>
+<meta name="description" content="Dial simultaneous bubble count and single-pop dB">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #539 · Outlandish materials, optical &amp; acoustic curiosities</div>
+  <h1>Dial simultaneous bubble count and single-pop dB</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Bubbles popped (N) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="500" step="1" value="50"></div>
+<div class="ctl"><label>Single pop (dB) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="70" max="110" step="5" value="100"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Stacked dB curve (log₁₀ scale)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { stackDb, loudnessMult } from './js/model.js';
+renderChrome({"brandMain": "ΔdB = 10 logN", "brandSub": "Pop Acoustics Lab", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n'), rb = document.getElementById('r-b');
+function render() {
+  const n = +rn.value, base = +rb.value;
+  const db = stackDb(n, base), loud = loudnessMult(n);
+  document.getElementById('l-n').textContent = `${n} pops`;
+  document.getElementById('l-b').textContent = `${base} dB`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${db >= 120 ? 'bad' : db >= 110 ? 'warn' : 'good'}"><b>${fmt.n(db, 1)} dB</b><span>Combined peak</span></div><div class="kpi"><b>+${fmt.n(db - base, 1)} dB</b><span>Added gain</span></div><div class="kpi"><b>${fmt.n(loud, 2)}×</b><span>Perceived loudness</span></div><div class="kpi"><b>${n}×</b><span>Acoustic energy</span></div>`;
+  document.getElementById('cc-note').textContent = `You need 10× more simultaneous pops just to add another +10 dB!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 3, 48, W - 24), sy = scale(base - 2, base + 32, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(0)},${sy(base)} L${sx(3)},${sy(base + 30)}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(Math.log10(n)), cy: sy(db), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rn, rb].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

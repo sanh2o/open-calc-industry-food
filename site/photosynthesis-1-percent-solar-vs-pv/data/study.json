@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 526,
+    "slug": "photosynthesis-1-percent-solar-vs-pv",
+    "title": "Photosynthesis 1% vs Solar Panels 22%",
+    "question": "If green plants had 3 billion years to optimize solar capture, why does a silicon panel beat crops by 20×?",
+    "parent": "GridAtlas",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "insol_wm2": 200,
+  "sources": [
+    {
+      "label": "Temperate forest / wheat",
+      "eff": 0.005
+    },
+    {
+      "label": "Corn ethanol (biomass)",
+      "eff": 0.01
+    },
+    {
+      "label": "Sugarcane (tropical)",
+      "eff": 0.02
+    },
+    {
+      "label": "Silicon PV (commercial)",
+      "eff": 0.215
+    },
+    {
+      "label": "Perovskite-Si tandem",
+      "eff": 0.3
+    }
+  ]
+}

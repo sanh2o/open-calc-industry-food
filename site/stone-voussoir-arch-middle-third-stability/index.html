@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Roman Stone Arches: The Middle-Third Survival Rule</title>
+<meta name="description" content="Roman stone arches stand 2,000 years with zero mortar and zero steel — how thin can you shave an arch before it folds open?">
+<meta property="og:title" content="Roman Stone Arches: The Middle-Third Survival Rule">
+<meta property="og:description" content="Roman stone arches stand 2,000 years with zero mortar and zero steel — how thin can you shave an arch before it folds open?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #733 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity · RetroEngineering · GLOBAL · EU</div>
+  <h1>Roman stone arches stand 2,000 years with zero mortar and zero steel — how thin can you shave an arch before it folds open?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Heyman geometric factor of safety (t / t_min) across stone arch thickness ratios</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Minimum self-weight semicircular masonry arch t_min / R = 0.106 (Heyman 1966 / Couplet 1730).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Arch thickness-to-radius ratio vs Heyman safety margin</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Stone has monstrous crushing strength yet practically ZERO tensile glue! If the force line leaves the middle third (e &gt; t/6), mortarless joints quietly crack open on one face — leave the stones (e &gt; t/2) and four hinges form: instant collapse!</p><p>That&#x27;s why ancient Roman bridges (Pont du Gard!) feel chunky with t/R ≈ 0.15–0.25 — a rock-solid 2× geometric margin.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Doubling the <em>weight</em> of a stone arch barely changes collapse safety — masonry arches fail by <em>geometry</em>, not rock strength!</li><li>Never judge an old masonry bridge solely by cracks: harmless hinge cracks adjust thrust lines safely inside t/R ≥ 0.15.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { heymanFoS } from './js/model.js';
+renderChrome({"brandMain": "t / R ≥ 0.106", "brandSub": "Arch Kernel", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ratios.map(r => ({ r, fos: heymanFoS(r), pct: r * 50 }));
+document.getElementById('thesis').innerHTML = `Below <strong>t/R = 0.106</strong> (FoS <strong>1.00×</strong>), a mortarless semicircle folds open under its own weight! Roman aqueduct proportions (<strong>t/R = 0.20–0.25</strong>) lock in a sturdy <strong>${fmt.n(rows[4].fos, 2)}–${fmt.n(rows[5].fos, 2)}×</strong> geometric margin!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>0.106</b><span>Hard t/R floor</span></div><div class="kpi bad"><b>${fmt.n(rows[0].fos, 2)}×</b><span>t/R = 0.08</span></div><div class="kpi good"><b>${fmt.n(rows[4].fos, 2)}×</b><span>t/R = 0.20</span></div><div class="kpi good"><b>${fmt.n(rows[6].fos, 2)}×</b><span>t/R = 0.32</span></div>`;
+const W = 680, H = 205, sx = scale(0.06, 0.34, 56, W - 26), sy = scale(0, 3.3, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(1), x2: W - 26, y2: sy(1), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.8 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.r)},${sy(r.fos)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.r), cy: sy(r.fos), r: 5, fill: r.fos < 1 ? COL.terra : r.fos < 1.5 ? COL.ochre : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">t / R</th><th class="n">t / Span</th><th class="n">Heyman FoS</th><th>Verdict</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.r.toFixed(3)}</td><td class="n">${fmt.n(r.pct, 1)}%</td><td class="n">${fmt.n(r.fos, 2)}×</td><td>${r.fos < 1 ? 'COLLAPSE' : r.fos < 1.5 ? 'Thin' : 'Safe Roman'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

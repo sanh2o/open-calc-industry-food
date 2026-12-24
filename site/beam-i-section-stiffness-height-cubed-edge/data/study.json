@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 738,
+    "slug": "beam-i-section-stiffness-height-cubed-edge",
+    "title": "Why Beams Stand On Edge: The h³ Stiffness Trick",
+    "question": "Take one wooden 2×6 plank — lay it flat and it sags badly; flip it onto its skinny edge and it turns 9× stiffer at zero extra weight. How?",
+    "parent": "ManufacturingAtlas",
+    "section": "BB",
+    "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "planks": [
+    {
+      "name": "1×2 (20×40)",
+      "b": 20,
+      "h": 40
+    },
+    {
+      "name": "2×4 (38×89)",
+      "b": 38,
+      "h": 89
+    },
+    {
+      "name": "50×150 joist",
+      "b": 50,
+      "h": 150
+    },
+    {
+      "name": "2×6 (38×140)",
+      "b": 38,
+      "h": 140
+    },
+    {
+      "name": "2×8 (38×184)",
+      "b": 38,
+      "h": 184
+    },
+    {
+      "name": "2×10 (38×235)",
+      "b": 38,
+      "h": 235
+    }
+  ]
+}

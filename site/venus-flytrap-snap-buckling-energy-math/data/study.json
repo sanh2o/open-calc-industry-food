@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 524,
+    "slug": "venus-flytrap-snap-buckling-energy-math",
+    "title": "Venus Flytrap 100 ms Snap-Buckling",
+    "question": "How does a plant with zero muscles snap shut in 100 milliseconds — faster than a human blink?",
+    "parent": "RobotAtlas",
+    "section": "AG",
+    "section_name": "Quirky plant, agriculture, fungi & backyard biology",
+    "places": [
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "systems": [
+    {
+      "label": "Slow hydraulic leaf fold",
+      "t_charge_s": 10,
+      "t_snap_s": 5.0,
+      "eta": 0.8
+    },
+    {
+      "label": "Venus flytrap lobe",
+      "t_charge_s": 15,
+      "t_snap_s": 0.1,
+      "eta": 0.7
+    },
+    {
+      "label": "Soft-robot popper dome",
+      "t_charge_s": 8,
+      "t_snap_s": 0.05,
+      "eta": 0.75
+    },
+    {
+      "label": "Flea leg resilin latch",
+      "t_charge_s": 0.5,
+      "t_snap_s": 0.001,
+      "eta": 0.8
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Concrete Takes 28 Days: Hydration Strength Curve</title>
+<meta name="description" content="Concrete turns rock-hard overnight — so why do engineers refuse to certify a bridge slab until Day 28?">
+<meta property="og:title" content="Why Concrete Takes 28 Days: Hydration Strength Curve">
+<meta property="og:description" content="Concrete turns rock-hard overnight — so why do engineers refuse to certify a bridge slab until Day 28?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #737 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity · ManufacturingAtlas · GLOBAL · IN</div>
+  <h1>Concrete turns rock-hard overnight — so why do engineers refuse to certify a bridge slab until Day 28?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Compressive strength (% of 28-day spec) vs curing days (log scale)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard ACI 209R-92 normal-weight moist-cured Type I cement constants (a = 4.0, b = 0.85).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Concrete hydration strength checkpoints for M30 (30 MPa) mix</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Concrete doesn&#x27;t &#x27;dry out&#x27; — it chemically reacts with water (hydration)! Stop watering a fresh slab on Day 2 and you freeze it permanently below ~60% strength!</p><p>Why 28 days? It&#x27;s the historical sweet spot where 85–90% of lifetime hydration finishes without stalling construction schedules for a whole year.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Keep fresh sidewalks &amp; roof slabs damp for at least 7 days (reaches ~70% spec) — curing beats adding extra cement bags!</li><li>Stripping formwork too early (Day 2–3) leaves concrete carrying full dead load at under half design strength.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cureRatio, cureMPa } from './js/model.js';
+renderChrome({"brandMain": "f(t)=t/(4+0.85t)", "brandSub": "Concrete Cure", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.days.map(t => ({ t, r: cureRatio(t), mpa: cureMPa(t, 30) }));
+document.getElementById('thesis').innerHTML = `An <strong>M30 slab</strong> hits only <strong>${fmt.pct(rows[0].r, 0)} on Day 1</strong>, crosses <strong>${fmt.pct(rows[2].r, 0)} at Day 7</strong>, certifies <strong>${fmt.pct(rows[4].r, 0)} at Day 28</strong> — and keeps hardening to <strong>${fmt.pct(rows[6].r, 1)} after 1 year</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(rows[0].r, 0)}</b><span>Day 1 (${fmt.n(rows[0].mpa, 1)} MPa)</span></div><div class="kpi warn"><b>${fmt.pct(rows[2].r, 0)}</b><span>Day 7 (${fmt.n(rows[2].mpa, 1)} MPa)</span></div><div class="kpi good"><b>${fmt.pct(rows[4].r, 0)}</b><span>Day 28 spec</span></div><div class="kpi good"><b>117.6%</b><span>∞ asymptote</span></div>`;
+const W = 680, H = 205, sx = scale(0, 2.7, 56, W - 26), sy = scale(0, 1.25, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(1.0), x2: W - 26, y2: sy(1.0), stroke: COL.sage, 'stroke-dasharray': '5 3', 'stroke-width': 1.6 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(Math.log10(r.t))},${sy(r.r)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.6 }, g);
+rows.forEach(r => svg('circle', { cx: sx(Math.log10(r.t)), cy: sy(r.r), r: 5, fill: r.t < 7 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Day t</th><th class="n">% of 28-day</th><th class="n">M30 Strength</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.t} d</td><td class="n">${fmt.pct(r.r, 1)}</td><td class="n">${fmt.n(r.mpa, 1)} MPa</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

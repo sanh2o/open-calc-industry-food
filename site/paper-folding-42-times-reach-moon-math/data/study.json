@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "num": 531,
+    "slug": "paper-folding-42-times-reach-moon-math",
+    "title": "Fold Paper 42 Times to Reach the Moon",
+    "question": "How thick is an ordinary 0.1 mm sheet of paper after folding it in half 42 times?",
+    "parent": "PowerLawAtlas",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "t0_m": 0.0001,
+  "milestones": [
+    {
+      "label": "10 folds (~hand width)",
+      "n": 10
+    },
+    {
+      "label": "20 folds (~30-story tower)",
+      "n": 20
+    },
+    {
+      "label": "30 folds (Kármán space!)",
+      "n": 30
+    },
+    {
+      "label": "42 folds (past the Moon!)",
+      "n": 42
+    },
+    {
+      "label": "51 folds (past the Sun!)",
+      "n": 51
+    }
+  ]
+}

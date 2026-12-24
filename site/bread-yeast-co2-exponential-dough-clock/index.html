@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bread Dough Yeast Doubling Clock</title>
+<meta name="description" content="Why does leaving pizza dough out for one extra warm hour turn a polite ball into a fridge-eating monster?">
+<meta property="og:title" content="Bread Dough Yeast Doubling Clock">
+<meta property="og:description" content="Why does leaving pizza dough out for one extra warm hour turn a polite ball into a fridge-eating monster?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #527 · Quirky plant, agriculture, fungi &amp; backyard biology · HilbertsKitchen · GLOBAL · EU · IN</div>
+  <h1>Why does leaving pizza dough out for one extra warm hour turn a polite ball into a fridge-eating monster?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Dough volume multiplier vs hours by temperature</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative Q₁₀ = 2.0 biological rule of thumb; gluten gas leaks past ~3× over-proofed volume.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Time to double dough volume by proof temp</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Bakers swear cold-fermenting dough in the fridge for 48 hours creates magic crust blisters. It&#x27;s pure Arrhenius/Q₁₀ math: slowing yeast down 4–5× buys enzymes hours to break starch into sweet complex sugars before CO₂ tears the gluten.</p><p>On a hot 32 °C Mumbai counter, that same dough can double inside ~64 minutes!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Always judge proofing by volume (poke test + doubling), never the recipe&#x27;s fixed clock — a 5 °C kitchen swing changes rise time ~40%!</li><li>Use 4 °C fridge retards overnight to replace rigid morning schedules.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { doubleHours, doughVol } from './js/model.js';
+renderChrome({"brandMain": "V = V₀·2^(t/d)", "brandSub": "Yeast Clock", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.temps.map(t => ({ ...t, dh: doubleHours(t.temp_c), v2: doughVol(2, t.temp_c) }));
+document.getElementById('thesis').innerHTML = `Under Q₁₀ = 2.0 yeast kinetics, a dough that doubles in <strong>1.5 h</strong> on a warm 27 °C counter slows to <strong>${fmt.n(rows[0].dh, 1)} h</strong> in a 4 °C fridge — and rockets to <strong>${fmt.n(rows[4].dh, 2)} h</strong> on a 32 °C summer afternoon!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].dh, 1)} h</b><span>4 °C fridge retard</span></div><div class="kpi"><b>${fmt.n(rows[2].dh, 2)} h</b><span>22 °C AC kitchen</span></div><div class="kpi warn"><b>1.50 h</b><span>27 °C warm counter</span></div><div class="kpi bad"><b>${fmt.n(rows[4].dh, 2)} h</b><span>32 °C summer rush</span></div>`;
+const W = 680, H = 220, sx = scale(0, 8, 56, W - 26), sy = scale(0.9, 3.7, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, x2: W - 26, y1: sy(2), y2: sy(2), stroke: COL.sage, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, 60, sy(2) - 5, '2× doubled', { fill: COL.sage, 'font-size': 9.8 });
+[[COL.teal, 4], [COL.ochre, 22], [COL.terra, 32]].forEach(([col, tc]) => {
+  const pts = []; for (let h = 0; h <= 8; h += 0.25) pts.push(`${h === 0 ? 'M' : 'L'}${sx(h)},${sy(doughVol(h, tc))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: col, 'stroke-width': 2.5 }, g);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Environment</th><th class="n">Temp (°C)</th><th class="n">Double Time</th><th class="n">Vol @ 2 h</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.temp_c}</td><td class="n">${fmt.n(r.dh, 2)} h</td><td class="n">${fmt.n(r.v2, 2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 739,
+    "slug": "spiral-staircase-blondel-ergonomic-step-law",
+    "title": "Staircase Ergonomics: Blondel’s 1675 Stride Law",
+    "question": "Why does one subtle staircase feel effortless to climb while another immediately trips your toes?",
+    "parent": "FacilityAtlas",
+    "section": "BB",
+    "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stairs": [
+    {
+      "name": "Garden / Terrace",
+      "r": 140,
+      "t": 350
+    },
+    {
+      "name": "Public Monument",
+      "r": 155,
+      "t": 320
+    },
+    {
+      "name": "Ideal Home",
+      "r": 175,
+      "t": 280
+    },
+    {
+      "name": "US Max IRC",
+      "r": 197,
+      "t": 254
+    },
+    {
+      "name": "Attic Loft",
+      "r": 210,
+      "t": 200
+    },
+    {
+      "name": "Ship Ladder",
+      "r": 240,
+      "t": 120
+    }
+  ]
+}

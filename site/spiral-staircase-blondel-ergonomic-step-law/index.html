@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Staircase Ergonomics: Blondel’s 1675 Stride Law</title>
+<meta name="description" content="Why does one subtle staircase feel effortless to climb while another immediately trips your toes?">
+<meta property="og:title" content="Staircase Ergonomics: Blondel’s 1675 Stride Law">
+<meta property="og:description" content="Why does one subtle staircase feel effortless to climb while another immediately trips your toes?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #739 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity · FacilityAtlas · GLOBAL · EU · US</div>
+  <h1>Why does one subtle staircase feel effortless to climb while another immediately trips your toes?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Staircase pitch (°) &amp; Blondel stride value (2R + T mm) across archetypes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard architectural rule: 2R + T = 600–650 mm (ideal 630 mm); residential pitch ≈ 30°–38°.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Stair archetype, riser R, tread T, Blondel sum &amp; pitch</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Your brain memorizes the exact riser height after Step 1! Even a 5 mm construction error on a single stair multiplies tripping accidents dramatically.</p><p>On spiral stairs, tread depth tapers from skinny near the center pole (danger!) to huge on the outer rim — codes measure T along the &#x27;walkline&#x27;!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Standard sweet spot for homes: R = 175 mm, T = 280 mm → 2R + T = exact 630 mm, crisp 32° slope!</li><li>Outdoor garden steps feel safer gentler (~20°–26°): lower R to 130–150 mm and widen T to 330–370 mm.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { blondelMm, stairPitchDeg, blondelVerdict } from './js/model.js';
+renderChrome({"brandMain": "2R + T ≈ 630 mm", "brandSub": "Blondel Stairs", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.stairs.map(s => { const b = blondelMm(s.r, s.t); return { ...s, b, deg: stairPitchDeg(s.r, s.t), v: blondelVerdict(b) }; });
+document.getElementById('thesis').innerHTML = `Garden, monument, and ideal home stairs ALL land on exact <strong>630 mm Blondel stride</strong> — even as pitch climbs from <strong>${fmt.n(rows[0].deg, 0)}° → ${fmt.n(rows[2].deg, 0)}°</strong>! Ship ladders hit a steep <strong>${fmt.n(rows[5].deg, 0)}°</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>630 mm</b><span>Ideal 2R + T</span></div><div class="kpi good"><b>${fmt.n(rows[2].deg, 1)}°</b><span>Ideal home</span></div><div class="kpi warn"><b>${fmt.n(rows[3].deg, 1)}°</b><span>US IRC max</span></div><div class="kpi bad"><b>${fmt.n(rows[5].deg, 1)}°</b><span>Ship ladder</span></div>`;
+const W = 680, H = 225, sx = scale(0, 70, 125, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 118, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: 125, y, width: sx(r.deg) - 125, height: 22, rx: 3, fill: r.deg < 35 ? COL.sage : r.deg < 42 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.deg) + 6, y + 15, `${fmt.n(r.deg, 1)}° (2R+T=${r.b})`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Type</th><th class="n">R / T (mm)</th><th class="n">2R + T</th><th class="n">Pitch</th><th>Verdict</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.r} / ${r.t}</td><td class="n">${r.b}</td><td class="n">${fmt.n(r.deg, 1)}°</td><td>${r.v}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

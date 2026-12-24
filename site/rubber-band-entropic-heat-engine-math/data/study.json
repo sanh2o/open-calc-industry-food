@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 540,
+    "slug": "rubber-band-entropic-heat-engine-math",
+    "title": "Rubber-Band Heat Engine (Entropy Wheel)",
+    "question": "Why does a stretched rubber band shrink when heated — the exact opposite of a steel wire?",
+    "parent": "RetroEngineering",
+    "section": "AH",
+    "section_name": "Outlandish materials, optical & acoustic curiosities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "t_cold_c": 20,
+  "temps_c": [
+    20,
+    40,
+    60,
+    80,
+    100
+  ]
+}

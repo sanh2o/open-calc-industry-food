@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 633,
+    "slug": "pressure-cooker-clausius-clapeyron-boil",
+    "title": "Pressure Cooker Physics: 121 °C Cuts Time 4×",
+    "question": "How does a sealed steel pot cook dry chickpeas in 25 minutes instead of 2 hours while burning a fraction of the LPG?",
+    "parent": "FarmToTableAtlas",
+    "section": "AR",
+    "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+    "places": [
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "psis": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Dandelion Seed Vortex Flight Distance</title>
+<meta name="description" content="How can a dandelion parachute made of 92% empty air ride a gentle breeze for kilometers?">
+<meta property="og:title" content="Dandelion Seed Vortex Flight Distance">
+<meta property="og:description" content="How can a dandelion parachute made of 92% empty air ride a gentle breeze for kilometers?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #525 · Quirky plant, agriculture, fungi &amp; backyard biology · DroughtInterpLab · GLOBAL</div>
+  <h1>How can a dandelion parachute made of 92% empty air ride a gentle breeze for kilometers?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Glide distance (m) from 10 m height in a 5 m/s breeze</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Cummins et al. (2018) Nature discovered the detached vortex ring above dandelion pappi (~92% porosity).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Seed dispersal glide ratios (10 m height, 5 m/s wind)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Solid parachutes leak messy swirling wakes. Dandelion bristles leave 92% gaps — creating a magically stable hovering donut-shaped vortex that triples effective drag coefficient!</p><p>Nature literally invented a whisper-light aerodynamic stabilizer 4× more material-efficient than any solid sheet.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Wind-dispersed invasive weeds spread dramatically farther on dry, breezy afternoons than calm humid mornings.</li><li>Micro-drone researchers copy porous bristle crowns to build battery-free wind sensors.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { driftMeters, hangSeconds } from './js/model.js';
+renderChrome({"brandMain": "R = (H/v_f) · U", "brandSub": "Seed Flight Math", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.seeds.map(s => ({ ...s, t: hangSeconds(data.height_m, s.v_fall), d: driftMeters(data.height_m, s.v_fall, data.wind_ms) }));
+document.getElementById('thesis').innerHTML = `From a 10 m gust in a <strong>5 m/s breeze</strong>, an acorn lands <strong>${fmt.n(rows[0].d, 1)} m</strong> away — while a dandelion’s vortex ring buys <strong>${fmt.n(rows[3].t, 1)} s of hang time</strong>, sailing <strong>${fmt.n(rows[3].d, 0)} meters</strong> (over <strong>1.4 km</strong> from a 100 m thermal!)`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].d, 1)} m</b><span>Acorn (12 m/s fall)</span></div><div class="kpi"><b>${fmt.n(rows[1].d, 0)} m</b><span>Maple helicopter</span></div><div class="kpi warn"><b>${fmt.n(rows[2].d, 0)} m</b><span>Solid paper chute</span></div><div class="kpi good"><b>${fmt.n(rows[3].d, 0)} m</b><span>Dandelion vortex</span></div>`;
+const W = 680, H = 200, sx = scale(0, 160, 185, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 40;
+  text(g, 178, y + 16, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 185, y, width: Math.max(4, sx(r.d) - 185), height: 24, rx: 3, fill: r.d > 100 ? COL.sage : r.d > 40 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.d) + 6, y + 16, `${fmt.n(r.d, 1)} m`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Seed</th><th class="n">v_fall (m/s)</th><th class="n">Hang (s)</th><th class="n">Drift (m)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.v_fall}</td><td class="n">${fmt.n(r.t, 1)}</td><td class="n">${fmt.n(r.d, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

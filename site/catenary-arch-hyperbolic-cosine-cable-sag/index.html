@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bridge Cable Sag: Why Tight Ropes Snap Immediately</title>
+<meta name="description" content="Hang a 100 m bridge cable or backyard clothesline — why does pulling out the last 10% of sag make anchor tension explode to infinity?">
+<meta property="og:title" content="Bridge Cable Sag: Why Tight Ropes Snap Immediately">
+<meta property="og:description" content="Hang a 100 m bridge cable or backyard clothesline — why does pulling out the last 10% of sag make anchor tension explode to infinity?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #731 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity · RetroEngineering · GLOBAL · US · IN</div>
+  <h1>Hang a 100 m bridge cable or backyard clothesline — why does pulling out the last 10% of sag make anchor tension explode to infinity?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Horizontal anchor tension (kN) vs sag (m) for 100 m span at w = 10 kN/m</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard parabolic/shallow-catenary engineering formula; Golden Gate sag-to-span ratio ≈ 1:8.9.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Tension explosion as sag tightens (100 m span, 10 kN/m load)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Flip an upside-down catenary hanging chain and pure tension flips into pure compression — Robert Hooke’s 1675 secret behind St. Paul’s Dome and the St. Louis Gateway Arch!</p><p>That&#x27;s why power lines and suspension bridges ALWAYS droop gracefully: sag is cheap steel insurance.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Suspension bridges hit peak economy near sag ≈ L / 8 to L / 11 (Golden Gate: 143 m sag on 1,280 m span!).</li><li>On hammocks or zip-lines, aim for ~30° hang angle — trying to pull dead horizontal multiplies tree load 10×!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { horizTensionKN, maxTensionKN } from './js/model.js';
+renderChrome({"brandMain": "T_H = w·L²/(8·s)", "brandSub": "Catenary Tension", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.sags_m.map(s => ({ s, th: horizTensionKN(10, 100, s), tm: maxTensionKN(10, 100, s) }));
+document.getElementById('thesis').innerHTML = `On a <strong>100 m span (10 kN/m)</strong>, relaxing sag from <strong>1 m → 10 m</strong> slashes anchor pull <strong>10× (${rows[0].th.toLocaleString()} → ${rows[3].th.toLocaleString()} kN)</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].th.toLocaleString()} kN</b><span>1 m sag (1:100)</span></div><div class="kpi warn"><b>${rows[2].th.toLocaleString()} kN</b><span>5 m sag (1:20)</span></div><div class="kpi good"><b>${rows[3].th.toLocaleString()} kN</b><span>10 m sag (1:10)</span></div><div class="kpi good"><b>${rows[6].th.toLocaleString()} kN</b><span>25 m sag (1:4)</span></div>`;
+const W = 680, H = 205, sx = scale(0, 27, 56, W - 26), sy = scale(0, 13500, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.s)},${sy(r.th)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.s), cy: sy(r.th), r: 5, fill: r.s < 5 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Sag (m)</th><th class="n">Sag/Span</th><th class="n">T_H (kN)</th><th class="n">T_max (kN)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.s} m</td><td class="n">1:${fmt.n(100 / r.s, 0)}</td><td class="n">${fmt.n(r.th, 0)}</td><td class="n">${fmt.n(r.tm, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 637,
+    "slug": "alcohol-burn-off-cooking-retention-myth",
+    "title": "Cooking Alcohol Burn-Off Myth (USDA Data)",
+    "question": "If you pour wine into a simmering stew or briefly flambé a sauce, how much alcohol actually survives in the dish?",
+    "parent": "FarmToTableAtlas",
+    "section": "AR",
+    "section_name": "Weird food, fermentation, coffee, baking & kitchen chemistry",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "steps": [
+    {
+      "label": "Flambé (~10 s)",
+      "pct": 75,
+      "min": 0
+    },
+    {
+      "label": "Simmer 15 min",
+      "pct": 40,
+      "min": 15
+    },
+    {
+      "label": "Simmer 30 min",
+      "pct": 35,
+      "min": 30
+    },
+    {
+      "label": "Simmer 60 min",
+      "pct": 25,
+      "min": 60
+    },
+    {
+      "label": "Simmer 120 min",
+      "pct": 10,
+      "min": 120
+    },
+    {
+      "label": "Simmer 150 min",
+      "pct": 5,
+      "min": 150
+    }
+  ]
+}

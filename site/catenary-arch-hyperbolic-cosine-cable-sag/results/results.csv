@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,731,catenary-arch-hyperbolic-cosine-cable-sag,sags_m,1
+2,731,catenary-arch-hyperbolic-cosine-cable-sag,sags_m,2
+3,731,catenary-arch-hyperbolic-cosine-cable-sag,sags_m,5
+4,731,catenary-arch-hyperbolic-cosine-cable-sag,sags_m,10
+5,731,catenary-arch-hyperbolic-cosine-cable-sag,sags_m,15
+6,731,catenary-arch-hyperbolic-cosine-cable-sag,sags_m,20
+7,731,catenary-arch-hyperbolic-cosine-cable-sag,sags_m,25

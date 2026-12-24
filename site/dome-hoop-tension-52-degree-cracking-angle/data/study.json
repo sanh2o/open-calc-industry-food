@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 740,
+    "slug": "dome-hoop-tension-52-degree-cracking-angle",
+    "title": "Why Every Masonry Dome Cracks at 51.8°",
+    "question": "St. Peter’s, Pantheon, Gol Gumbaz — why do great masonry domes crack outward vertically near the exact same angle down from the crown?",
+    "parent": "RetroEngineering",
+    "section": "BB",
+    "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "angles": [
+    0,
+    15,
+    30,
+    45,
+    51.83,
+    60,
+    75,
+    90
+  ]
+}

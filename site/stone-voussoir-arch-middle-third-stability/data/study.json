@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 733,
+    "slug": "stone-voussoir-arch-middle-third-stability",
+    "title": "Roman Stone Arches: The Middle-Third Survival Rule",
+    "question": "Roman stone arches stand 2,000 years with zero mortar and zero steel — how thin can you shave an arch before it folds open?",
+    "parent": "RetroEngineering",
+    "section": "BB",
+    "section_name": "Bridges, Arches, Beams, Stairs & Structural Sanity",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ratios": [
+    0.08,
+    0.106,
+    0.13,
+    0.16,
+    0.2,
+    0.25,
+    0.32
+  ]
+}

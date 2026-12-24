@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Bridge Expansion Gaps: Why Steel Grows Half a Meter</title>
+<meta name="description" content="Dial bridge span length (m) and temperature swing ΔT (°C)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #734 · Bridges, Arches, Beams, Stairs &amp; Structural Sanity</div>
+  <h1>Dial bridge span length (m) and temperature swing ΔT (°C)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Span length (m) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="20" max="2000" step="20" value="500"></div>
+<div class="ctl"><label>Temp swing ΔT (°C) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="10" max="90" step="5" value="50"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Steel vs aluminum stretch (mm)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { expandMm, thermalStressMPa } from './js/model.js';
+renderChrome({"brandMain": "ΔL = α · L · ΔT", "brandSub": "Thermal Stretch", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rl = document.getElementById('r-l'), rt = document.getElementById('r-t');
+function render() {
+  const L = +rl.value, dt = +rt.value, ms = expandMm(L, dt, 12e-6), ma = expandMm(L, dt, 23e-6), sig = thermalStressMPa(dt, 12e-6, 200);
+  document.getElementById('l-l').textContent = `${L} m`;
+  document.getElementById('l-t').textContent = `${dt} °C`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(ms, 0)} mm</b><span>Steel stretch</span></div><div class="kpi bad"><b>${fmt.n(ma, 0)} mm</b><span>Aluminum</span></div><div class="kpi bad"><b>${fmt.n(sig, 0)} MPa</b><span>Trapped stress</span></div><div class="kpi"><b>${fmt.n(ms / 2.54 / 10, 1)} in</b><span>Steel gap</span></div>`;
+  document.getElementById('cc-note').textContent = `Mild steel yields near ~250 MPa — bolt it tight across ΔT = 104 °C and it permanently bends!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 140, sx = scale(0, Math.max(500, ma * 1.15), 100, W - 36);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Steel', ms, COL.teal], ['Aluminum', ma, COL.terra]].forEach(([lbl, v, col], i) => {
+    const y = 30 + i * 50;
+    text(g, 92, y + 18, lbl, { 'text-anchor': 'end', 'font-size': 11 });
+    svg('rect', { x: 100, y, width: Math.max(4, sx(v) - 100), height: 26, rx: 4, fill: col }, g);
+    text(g, sx(v) + 6, y + 18, `${fmt.n(v, 0)} mm`, { 'font-size': 10, fill: COL.ink });
+  });
+}
+[rl, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

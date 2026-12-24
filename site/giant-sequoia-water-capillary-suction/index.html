@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>How Redwoods Pull Water 115 m Up</title>
+<meta name="description" content="A normal vacuum pump caps out at 10.3 meters — so how does a 115-meter redwood suck sap to the very top?">
+<meta property="og:title" content="How Redwoods Pull Water 115 m Up">
+<meta property="og:description" content="A normal vacuum pump caps out at 10.3 meters — so how does a 115-meter redwood suck sap to the very top?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #521 · Quirky plant, agriculture, fungi &amp; backyard biology · HydroAuditSeries · US · GLOBAL</div>
+  <h1>A normal vacuum pump caps out at 10.3 meters — so how does a 115-meter redwood suck sap to the very top?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Xylem water tension (MPa) vs tree height (0–130 m)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard ρgh = 9.81 kPa/m; ignores viscous friction drag which adds another ~0.5–0.8 MPa inside real trunks.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Hydrostatic lift tension across famous tree heights</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Try sucking through a 12-meter straw and water boils into vacuum at 10.3 meters. Giant sequoias and Hyperion redwoods pull water 11× higher by running microscopic 10 µm xylem tubes completely free of air bubbles.</p><p>Hydrogen bonds let liquid water hold together under negative tension — like millions of invisible steel cables dangling from every leaf pore.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Same 10.3 m suction ceiling explains why deep borewell pumps sit SUBMERGED at the bottom pushing UP, never at the top pulling.</li><li>Drought kills tall trees first because peak leaf tension snaps columns via cavitation embolism.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { tensionMPa, tensionAtm } from './js/model.js';
+renderChrome({"brandMain": "ΔP = −ρgh", "brandSub": "Tree Tension Physics", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.heights_m.map(h => ({ h, mpa: tensionMPa(h), atm: tensionAtm(h) }));
+document.getElementById('thesis').innerHTML = `Standard suction pumps hit a brick wall at <strong>10.33 m (1 atm)</strong>. Hyperion (115.9 m) pulls pure cohesive water tension of <strong>−${fmt.n(rows[4].mpa, 2)} MPa (−${fmt.n(rows[4].atm, 1)} atm)</strong> — right below the ~130 m biological cavitation ceiling!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>10.3 m</b><span>Vacuum-pump wall</span></div><div class="kpi"><b>−${fmt.n(rows[2].mpa, 2)} MPa</b><span>60 m canopy</span></div><div class="kpi bad"><b>−${fmt.n(rows[4].mpa, 2)} MPa</b><span>Hyperion (115.9 m)</span></div><div class="kpi bad"><b>~130 m</b><span>Koch et al. limit</span></div>`;
+const W = 680, H = 215, sx = scale(0, 135, 56, W - 26), sy = scale(0, 1.4, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, x2: W - 26, y1: sy(0.101325), y2: sy(0.101325), stroke: COL.ochre, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, W - 30, sy(0.101325) - 5, '1 atm vacuum limit (10.3 m)', { 'text-anchor': 'end', fill: COL.ochre, 'font-size': 9.8 });
+svg('path', { d: `M${sx(0)},${sy(0)} L${sx(130)},${sy(tensionMPa(130))}`, fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.h), cy: sy(r.mpa), r: 4.5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Height (m)</th><th class="n">Static −MPa</th><th class="n">Static −atm</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.h} m</td><td class="n">${fmt.n(r.mpa, 3)}</td><td class="n">${fmt.n(r.atm, 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>
