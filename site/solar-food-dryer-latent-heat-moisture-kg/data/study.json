@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 878,
+    "slug": "solar-food-dryer-latent-heat-moisture-kg",
+    "title": "Solar Crop Drying: Why Boiling Off Water Eats Megajoules",
+    "question": "If you dry 100 kg of fresh mangoes or tomatoes down to shelf-safe flakes, how much pure solar heat does water's latent heat demand?",
+    "parent": "FarmToTableAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "IN",
+      "NG",
+      "KE",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "crops": [
+    {
+      "name": "Paddy rice (22→13%)",
+      "mc0": 22,
+      "mc1": 13
+    },
+    {
+      "name": "Chilies (75→10%)",
+      "mc0": 75,
+      "mc1": 10
+    },
+    {
+      "name": "Potato slices (78→8%)",
+      "mc0": 78,
+      "mc1": 8
+    },
+    {
+      "name": "Mango strips (83→12%)",
+      "mc0": 83,
+      "mc1": 12
+    },
+    {
+      "name": "Onions (86→6%)",
+      "mc0": 86,
+      "mc1": 6
+    },
+    {
+      "name": "Tomatoes (92→10%)",
+      "mc0": 92,
+      "mc1": 10
+    }
+  ]
+}

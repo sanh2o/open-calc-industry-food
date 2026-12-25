@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 876,
+    "slug": "wood-kiln-drying-tangential-shrinkage-warp",
+    "title": "Wood Shrinkage: Why Boards Cup & Doors Stick in Summer",
+    "question": "Why does a wide solid-oak tabletop grow 6 millimeters wider every humid summer — while barely changing length at all?",
+    "parent": "ManufacturingAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "CA",
+      "US",
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "species": [
+    {
+      "name": "White oak (tang.)",
+      "ct": 0.00365
+    },
+    {
+      "name": "Sugar maple (tang.)",
+      "ct": 0.00353
+    },
+    {
+      "name": "Douglas fir (tang.)",
+      "ct": 0.00275
+    },
+    {
+      "name": "Black walnut (tang.)",
+      "ct": 0.00274
+    },
+    {
+      "name": "Teak (very stable)",
+      "ct": 0.00186
+    },
+    {
+      "name": "White oak (radial)",
+      "ct": 0.0018
+    }
+  ]
+}

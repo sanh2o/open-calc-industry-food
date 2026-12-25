@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 874,
+    "slug": "bakers-percentage-hydration-crumb-density",
+    "title": "Baker’s Percentage: Scaling Any Loaf Without Tears",
+    "question": "Why do professional bakers claim a bread recipe adds up to '182%' — and how does 10% extra water turn bagels into ciabatta?",
+    "parent": "FarmToTableAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "breads": [
+    {
+      "name": "Stiff pasta / pretzel",
+      "hyd": 50,
+      "salt": 2.0
+    },
+    {
+      "name": "Classic bagel",
+      "hyd": 57,
+      "salt": 2.0
+    },
+    {
+      "name": "Sandwich loaf",
+      "hyd": 65,
+      "salt": 2.0
+    },
+    {
+      "name": "French baguette",
+      "hyd": 70,
+      "salt": 2.0
+    },
+    {
+      "name": "Artisan sourdough",
+      "hyd": 76,
+      "salt": 2.2
+    },
+    {
+      "name": "Open-crumb ciabatta",
+      "hyd": 84,
+      "salt": 2.2
+    }
+  ]
+}

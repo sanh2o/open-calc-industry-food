@@ -1,12 +1,12 @@
-# Manufacturing, Food & Supply Studies (64)
+# Manufacturing, Food & Supply Studies (74)
 
-64 interactive open-data calculation studies covering pallets, containers, e-waste, LCA, cold chains, fertilizers, factory BOMs, and supply-chain bottlenecks.
+74 interactive open-data calculation studies covering pallets, containers, e-waste, LCA, cold chains, fertilizers, factory BOMs, and supply-chain bottlenecks.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-industry-food/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (64)
+## Studies (74)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -74,7 +74,13 @@
 | #738 | [Why Beams Stand On Edge: The h³ Stiffness Trick](https://sanh2o.github.io/open-calc-industry-food/beam-i-section-stiffness-height-cubed-edge/) | Take one wooden 2×6 plank — lay it flat and it sags badly; flip it onto its skinny edge and it turns 9× stiffer at zero extra weight. How? | [beam-i-section-stiffness-height-cubed-edge](https://sanh2o.github.io/open-calc-industry-food/beam-i-section-stiffness-height-cubed-edge/calculator.html) |
 | #739 | [Staircase Ergonomics: Blondel’s 1675 Stride Law](https://sanh2o.github.io/open-calc-industry-food/spiral-staircase-blondel-ergonomic-step-law/) | Why does one subtle staircase feel effortless to climb while another immediately trips your toes? | [spiral-staircase-blondel-ergonomic-step-law](https://sanh2o.github.io/open-calc-industry-food/spiral-staircase-blondel-ergonomic-step-law/calculator.html) |
 | #740 | [Why Every Masonry Dome Cracks at 51.8°](https://sanh2o.github.io/open-calc-industry-food/dome-hoop-tension-52-degree-cracking-angle/) | St. Peter’s, Pantheon, Gol Gumbaz — why do great masonry domes crack outward vertically near the exact same angle down from the crown? | [dome-hoop-tension-52-degree-cracking-angle](https://sanh2o.github.io/open-calc-industry-food/dome-hoop-tension-52-degree-cracking-angle/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #871 | [ISO A4 Paper: Why √2 Beats US Letter on Waste](https://sanh2o.github.io/open-calc-industry-food/iso-a4-paper-sqrt2-zero-waste-halving/) | Why does folding an A4 sheet in half produce an EXACT miniature A4 (A5) — while US Letter breaks proportions every single fold? | [iso-a4-paper-sqrt2-zero-waste-halving](https://sanh2o.github.io/open-calc-industry-food/iso-a4-paper-sqrt2-zero-waste-halving/calculator.html) |
+| #872 | [3D Printing Layer Height: Why Fine Prints Take 4× Longer](https://sanh2o.github.io/open-calc-industry-food/fdm-3d-printing-layer-height-time-roughness/) | If you drop FDM layer height from 0.28 mm to 0.08 mm for smoother curves, how badly does print time explode? | [fdm-3d-printing-layer-height-time-roughness](https://sanh2o.github.io/open-calc-industry-food/fdm-3d-printing-layer-height-time-roughness/calculator.html) |
+| #873 | [Glass Bottle vs. Aluminum Can: The Hidden Freight Tax](https://sanh2o.github.io/open-calc-industry-food/glass-bottle-vs-aluminum-can-tare-weight/) | When a truck hauls 10,000 drinks across the country, how much of its diesel fuel goes purely toward shipping heavy glass? | [glass-bottle-vs-aluminum-can-tare-weight](https://sanh2o.github.io/open-calc-industry-food/glass-bottle-vs-aluminum-can-tare-weight/calculator.html) |
+| #874 | [Baker’s Percentage: Scaling Any Loaf Without Tears](https://sanh2o.github.io/open-calc-industry-food/bakers-percentage-hydration-crumb-density/) | Why do professional bakers claim a bread recipe adds up to '182%' — and how does 10% extra water turn bagels into ciabatta? | [bakers-percentage-hydration-crumb-density](https://sanh2o.github.io/open-calc-industry-food/bakers-percentage-hydration-crumb-density/calculator.html) |
+| #875 | [Coffee Brewing Math: Extraction Yield vs. TDS Strength](https://sanh2o.github.io/open-calc-industry-food/coffee-extraction-yield-tds-brewing-chart/) | What separates a sour under-extracted cup from a bitter over-extracted cup on the exact SCA Brewing Control Chart? | [coffee-extraction-yield-tds-brewing-chart](https://sanh2o.github.io/open-calc-industry-food/coffee-extraction-yield-tds-brewing-chart/calculator.html) |
+| #876 | [Wood Shrinkage: Why Boards Cup & Doors Stick in Summer](https://sanh2o.github.io/open-calc-industry-food/wood-kiln-drying-tangential-shrinkage-warp/) | Why does a wide solid-oak tabletop grow 6 millimeters wider every humid summer — while barely changing length at all? | [wood-kiln-drying-tangential-shrinkage-warp](https://sanh2o.github.io/open-calc-industry-food/wood-kiln-drying-tangential-shrinkage-warp/calculator.html) |
+| #877 | [Bolt Torque Trap: Why Oil Doubles Clamping Force](https://sanh2o.github.io/open-calc-industry-food/bolt-torque-preload-friction-uncertainty/) | If you torque an oiled wheel lug nut to the EXACT dry factory spec, why can you stretch and snap the steel stud? | [bolt-torque-preload-friction-uncertainty](https://sanh2o.github.io/open-calc-industry-food/bolt-torque-preload-friction-uncertainty/calculator.html) |
+| #878 | [Solar Crop Drying: Why Boiling Off Water Eats Megajoules](https://sanh2o.github.io/open-calc-industry-food/solar-food-dryer-latent-heat-moisture-kg/) | If you dry 100 kg of fresh mangoes or tomatoes down to shelf-safe flakes, how much pure solar heat does water's latent heat demand? | [solar-food-dryer-latent-heat-moisture-kg](https://sanh2o.github.io/open-calc-industry-food/solar-food-dryer-latent-heat-moisture-kg/calculator.html) |
+| #879 | [Sheet Metal Bend Math: Why Flat Blanks Are Shorter](https://sanh2o.github.io/open-calc-industry-food/sheet-metal-kfactor-bend-allowance-math/) | If you bend two 50 mm flanges at 90° out of 4 mm steel, why does cutting a 100 mm flat strip overshoot by ~7 mm? | [sheet-metal-kfactor-bend-allowance-math](https://sanh2o.github.io/open-calc-industry-food/sheet-metal-kfactor-bend-allowance-math/calculator.html) |
+| #880 | [Gear Ratio Trade-Off: Power Never Changes, Speed Swaps](https://sanh2o.github.io/open-calc-industry-food/gear-train-ratio-torque-rpm-backlash-math/) | If a tiny robot servo spins at 6,000 RPM with weak torque, how does a 100:1 harmonic drive turn it into a steel-crushing arm? | [gear-train-ratio-torque-rpm-backlash-math](https://sanh2o.github.io/open-calc-industry-food/gear-train-ratio-torque-rpm-backlash-math/calculator.html) |

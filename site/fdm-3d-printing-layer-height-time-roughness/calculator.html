@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · 3D Printing Layer Height: Why Fine Prints Take 4× Longer</title>
+<meta name="description" content="Dial part height, layer thickness, and surface overhang slope">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #872 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics</div>
+  <h1>Dial part height, layer thickness, and surface overhang slope</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Part height (mm) <span class="v" id="l-z"></span></label><input id="r-z" type="range" min="20" max="250" step="5" value="100"></div>
+<div class="ctl"><label>Layer height (mm) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="0.06" max="0.40" step="0.02" value="0.20"></div>
+<div class="ctl"><label>Wall slope (° from flat) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="15" max="90" step="5" value="45"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Hyperbolic print-time explosion (hours) as layer height shrinks</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { layerCount, printTimeMin, stairRoughnessUm } from './js/model.js';
+renderChrome({"brandMain": "t ∝ 1 / h_layer", "brandSub": "3D Print Time", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rz = document.getElementById('r-z'), rh = document.getElementById('r-h'), rs = document.getElementById('r-s');
+function render() {
+  const z = +rz.value, h = +rh.value, s = +rs.value;
+  const n = layerCount(z, h), hr = printTimeMin(z, h) / 60, um = stairRoughnessUm(h, s);
+  document.getElementById('l-z').textContent = `${z} mm`;
+  document.getElementById('l-h').textContent = `${h.toFixed(2)} mm`;
+  document.getElementById('l-s').textContent = `${s}°`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${hr > 6 ? 'bad' : 'good'}"><b>${hr.toFixed(2)} hr</b><span>Est. print time</span></div><div class="kpi"><b>${n.toLocaleString()}</b><span>Total layers</span></div><div class="kpi warn"><b>${Math.round(um)} µm</b><span>Cusp roughness</span></div><div class="kpi"><b>${(0.4 / h).toFixed(1)}×</b><span>Nozzle / layer</span></div>`;
+  document.getElementById('cc-note').textContent = `Vertical walls (90°) barely care about layer height; shallow roofs (15°–30°) scream for adaptive variable layers!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0.06, 0.40, 48, W - 24);
+  const mx = (printTimeMin(z, 0.06) / 60) * 1.1;
+  const sy = scale(0, mx, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let lh = 0.06; lh <= 0.401; lh += 0.01) d += `${lh === 0.06 ? 'M' : 'L'}${sx(lh)},${sy(printTimeMin(z, lh) / 60)}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(h), cy: sy(hr), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Layer height (0.06 mm ultra-fine → 0.40 mm coarse)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rz, rh, rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ISO A4 Paper: Why √2 Beats US Letter on Waste</title>
+<meta name="description" content="Why does folding an A4 sheet in half produce an EXACT miniature A4 (A5) — while US Letter breaks proportions every single fold?">
+<meta property="og:title" content="ISO A4 Paper: Why √2 Beats US Letter on Waste">
+<meta property="og:description" content="Why does folding an A4 sheet in half produce an EXACT miniature A4 (A5) — while US Letter breaks proportions every single fold?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #871 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics · ManufacturingAtlas · GLOBAL · EU · IN · US</div>
+  <h1>Why does folding an A4 sheet in half produce an EXACT miniature A4 (A5) — while US Letter breaks proportions every single fold?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Exact aspect ratio after 1st fold: √2 (teal) stays 1.414 forever; US Letter (ochre) flips to 1.545!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Scale a document from A3 → A4 on a copier: literally 1 / √2 = 70.7% with zero cropped margins!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">ISO 216 theoretical dimensions, area, and exact 80 gsm sheet weight</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Georg Christoph Lichtenberg spotted the √2 paper trick in <strong>1786</strong> — France adopted it during the Revolution, Germany standardized DIN 476 in 1922, and virtually the entire planet followed!</p><p>Notice postal weight math becomes trivial: one A4 sheet of 80 gsm paper = <strong>5 g</strong>, so 16 sheets = 80 g (one A0 square meter)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>80 gsm × 1 A4 = exact 5.0 g</strong> (16 sheets = 1.00 m² A0 = 80 g)!</li><li>US Letter (1.294) oscillates between fat and skinny every time you fold it in half.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { aSeriesMm, sheetMassG, foldedRatio } from './js/model.js';
+renderChrome({"brandMain": "h / w = √2", "brandSub": "ISO A-Series Paper", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const a4 = aSeriesMm(4), usF = foldedRatio(11 / 8.5), isoF = foldedRatio(Math.SQRT2);
+document.getElementById('thesis').innerHTML = `Fold <strong>A4</strong> in half: ratio stays <strong>${isoF.toFixed(4)}</strong> (exact √2!). Fold <strong>US Letter</strong> (1.294): ratio jumps to <strong>${usF.toFixed(3)}</strong> — and 1 sheet of 80 gsm A4 weighs literally <strong>${sheetMassG(4, 80).toFixed(2)} g!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.4142</b><span>ISO √2 fixed ratio</span></div><div class="kpi warn"><b>5.00 g</b><span>One 80 gsm A4 sheet</span></div><div class="kpi"><b>70.7%</b><span>Exact A3→A4 shrink</span></div><div class="kpi bad"><b>1.545</b><span>Half US Letter ratio</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1.05, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.sizes.forEach((s, i) => {
+  const a = aSeriesMm(s.n), x = 58 + i * 100;
+  svg('rect', { x, y: sy(a.areaM2), width: 48, height: Math.max(2, 180 - sy(a.areaM2)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 24, 198, `A${s.n}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(a.areaM2) - 5, `${a.areaM2.toFixed(3)}m²`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Size</th><th class="n">W × H (mm)</th><th class="n">Ratio</th><th class="n">Area (m²)</th><th class="n">80 gsm (g)</th></tr></thead><tbody>` + data.sizes.map(s => {
+  const a = aSeriesMm(s.n);
+  return `<tr><td>${s.name}</td><td class="n">${s.w} × ${s.h}</td><td class="n">${(s.h / s.w).toFixed(4)}</td><td class="n">${a.areaM2.toFixed(4)}</td><td class="n">${sheetMassG(s.n, 80).toFixed(2)} g</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

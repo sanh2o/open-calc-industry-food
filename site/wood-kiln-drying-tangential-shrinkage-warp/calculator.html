@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Wood Shrinkage: Why Boards Cup &amp; Doors Stick in Summer</title>
+<meta name="description" content="Dial board width (mm), seasonal moisture swing (%), and species coefficient">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #876 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics</div>
+  <h1>Dial board width (mm), seasonal moisture swing (%), and species coefficient</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Board width (mm) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="150" max="1500" step="50" value="900"></div>
+<div class="ctl"><label>Moisture swing ΔMC (%) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1" max="15" step="0.5" value="6"></div>
+<div class="ctl"><label>Species / cut <span class="v" id="l-s"></span></label><select id="s-sp"><option value="0.00365">White oak (tang.)</option><option value="0.00353">Sugar maple (tang.)</option><option value="0.00274">Black walnut (tang.)</option><option value="0.00186">Teak (tang.)</option><option value="0.00180">White oak (radial)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total board width movement (mm) across ΔMC (1% → 15%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { woodMoveMm, totalShrinkPct } from './js/model.js';
+renderChrome({"brandMain": "Δw = w · k · ΔMC", "brandSub": "Wood Shrinkage", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw = document.getElementById('r-w'), rm = document.getElementById('r-m'), ssp = document.getElementById('s-sp');
+function render() {
+  const w = +rw.value, mc = +rm.value, ct = +ssp.value;
+  const mv = woodMoveMm(w, ct, mc);
+  document.getElementById('l-w').textContent = `${w} mm`;
+  document.getElementById('l-m').textContent = `${mc.toFixed(1)}%`;
+  document.getElementById('l-s').textContent = ct.toFixed(5);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${mv > 12 ? 'bad' : 'good'}"><b>${mv.toFixed(1)} mm</b><span>Cross-grain move</span></div><div class="kpi warn"><b>${(mv / 2).toFixed(1)} mm</b><span>Each edge shift</span></div><div class="kpi"><b>${((mv / w) * 100).toFixed(2)}%</b><span>Percent shift</span></div><div class="kpi"><b>${(w + mv).toFixed(1)} mm</b><span>Peak width</span></div>`;
+  document.getElementById('cc-note').textContent = `Leave at least ${(mv * 0.6).toFixed(1)} mm expansion gap on each side inside cabinet/door grooves!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(1, 15, 48, W - 24);
+  const mx = woodMoveMm(w, ct, 15) * 1.1;
+  const sy = scale(0, Math.max(5, mx), 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(1)},${sy(woodMoveMm(w, ct, 1))} L${sx(15)},${sy(woodMoveMm(w, ct, 15))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(mc), cy: sy(mv), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Seasonal moisture swing ΔMC (%)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rw, rm, ssp].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

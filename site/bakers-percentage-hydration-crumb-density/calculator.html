@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Baker’s Percentage: Scaling Any Loaf Without Tears</title>
+<meta name="description" content="Dial target dough weight (g), hydration %, and salt %">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #874 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics</div>
+  <h1>Dial target dough weight (g), hydration %, and salt %</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Target dough weight (g) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="400" max="2400" step="50" value="900"></div>
+<div class="ctl"><label>Hydration (%) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="45" max="95" step="1" value="72"></div>
+<div class="ctl"><label>Salt (%) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="1.0" max="3.0" step="0.1" value="2.0"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Ingredient mass share inside your total loaf dough</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { doughFormula } from './js/model.js';
+renderChrome({"brandMain": "Water / Flour = H%", "brandSub": "Baker’s Math", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw = document.getElementById('r-w'), rh = document.getElementById('r-h'), rs = document.getElementById('r-s');
+function render() {
+  const w = +rw.value, h = +rh.value, s = +rs.value;
+  const f = doughFormula(w, h, s);
+  document.getElementById('l-w').textContent = `${w} g`;
+  document.getElementById('l-h').textContent = `${h}%`;
+  document.getElementById('l-s').textContent = `${s.toFixed(1)}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(f.flourG)} g</b><span>Flour (100%)</span></div><div class="kpi warn"><b>${Math.round(f.waterG)} g</b><span>Water (${h}%)</span></div><div class="kpi"><b>${f.saltG.toFixed(1)} g</b><span>Salt (${s.toFixed(1)}%)</span></div><div class="kpi"><b>${f.yeastG.toFixed(1)} g</b><span>Yeast (0.8%)</span></div>`;
+  document.getElementById('cc-note').textContent = `Total baker’s sum = ${f.totalPct.toFixed(1)}%. Divide target dough by ${(f.totalPct / 100).toFixed(3)} to solve flour instantly!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 140, sx = scale(0, w, 70, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 70, y: 40, width: Math.max(2, sx(f.flourG) - 70), height: 40, fill: COL.ochre }, g);
+  svg('rect', { x: sx(f.flourG), y: 40, width: Math.max(2, sx(f.flourG + f.waterG) - sx(f.flourG)), height: 40, fill: COL.teal }, g);
+  svg('rect', { x: sx(f.flourG + f.waterG), y: 40, width: Math.max(2, sx(w) - sx(f.flourG + f.waterG)), height: 40, fill: COL.terra }, g);
+  text(g, W / 2, 114, 'Ochre = Flour · Teal = Water · Terracotta = Salt + Yeast', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rw, rh, rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

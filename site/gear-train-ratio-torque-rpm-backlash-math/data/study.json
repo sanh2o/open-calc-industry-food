@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 880,
+    "slug": "gear-train-ratio-torque-rpm-backlash-math",
+    "title": "Gear Ratio Trade-Off: Power Never Changes, Speed Swaps",
+    "question": "If a tiny robot servo spins at 6,000 RPM with weak torque, how does a 100:1 harmonic drive turn it into a steel-crushing arm?",
+    "parent": "RobotAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "drives": [
+    {
+      "name": "Single spur (4:1)",
+      "ratio": 4,
+      "stages": 1,
+      "effPer": 0.96
+    },
+    {
+      "name": "Planetary (10:1)",
+      "ratio": 10,
+      "stages": 1,
+      "effPer": 0.95
+    },
+    {
+      "name": "2-stage spur (25:1)",
+      "ratio": 25,
+      "stages": 2,
+      "effPer": 0.95
+    },
+    {
+      "name": "Harmonic drive (100:1)",
+      "ratio": 100,
+      "stages": 1,
+      "effPer": 0.85
+    },
+    {
+      "name": "3-stage crane (125:1)",
+      "ratio": 125,
+      "stages": 3,
+      "effPer": 0.95
+    },
+    {
+      "name": "Worm gear (50:1)",
+      "ratio": 50,
+      "stages": 1,
+      "effPer": 0.55
+    }
+  ]
+}

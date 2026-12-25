@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sheet Metal Bend Math: Why Flat Blanks Are Shorter</title>
+<meta name="description" content="If you bend two 50 mm flanges at 90° out of 4 mm steel, why does cutting a 100 mm flat strip overshoot by ~7 mm?">
+<meta property="og:title" content="Sheet Metal Bend Math: Why Flat Blanks Are Shorter">
+<meta property="og:description" content="If you bend two 50 mm flanges at 90° out of 4 mm steel, why does cutting a 100 mm flat strip overshoot by ~7 mm?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #879 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics · ManufacturingAtlas · GLOBAL · US · DE · IN</div>
+  <h1>If you bend two 50 mm flanges at 90° out of 4 mm steel, why does cutting a 100 mm flat strip overshoot by ~7 mm?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Bend deduction (mm trimmed off flat blank!) for a 90° bend across 6 common shop setups</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Flat length = Outside Flange 1 + Outside Flange 2 − Bend Deduction (BD)!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Bend allowance (BA), outside setback (OSSB), and bend deduction (BD) at 90°</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice how close <strong>BD ≈ 1.7–1.8 × T</strong> is for typical 90° air bends where R ≈ T! Shop machinists use that rule in their head before confirming in CAD with an empirical coupon test.</p><p>Every press-brake shop keeps test strips because real K-factor shifts with grain direction and V-die opening.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Pocket check (90°, R ≈ T): bend deduction ≈ <strong>1.8 × thickness</strong>!</li><li>4 bends in one chassis add up fast — test a coupon on your exact die to nail real K.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bendMetrics } from './js/model.js';
+renderChrome({"brandMain": "BA = θ·(R + K·T)", "brandSub": "Bend Allowance", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s4 = bendMetrics(90, 4, 4, 0.40), al = bendMetrics(90, 2, 2, 0.33);
+document.getElementById('thesis').innerHTML = `To make a <strong>50 + 50 mm 90° bracket</strong> in <strong>4 mm steel</strong> (R=4, K=0.40), you cut <strong>${fmt.n(100 - s4.bd, 1)} mm</strong> flat — NOT 100 mm! Bend deduction removes <strong>${fmt.n(s4.bd, 2)} mm</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>−${fmt.n(s4.bd, 2)} mm</b><span>4 mm steel 90° BD</span></div><div class="kpi good"><b>${fmt.n(100 - s4.bd, 1)} mm</b><span>Cut length (50+50)</span></div><div class="kpi"><b>${fmt.n(s4.ba, 2)} mm</b><span>Neutral arc (BA)</span></div><div class="kpi warn"><b>−${fmt.n(al.bd, 2)} mm</b><span>2 mm aluminum BD</span></div>`;
+const W = 680, H = 220, sy = scale(0, 8.5, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.metals.forEach((m, i) => {
+  const b = bendMetrics(90, m.r, m.t, m.k), x = 58 + i * 100;
+  svg('rect', { x, y: sy(b.bd), width: 48, height: Math.max(2, 180 - sy(b.bd)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 24, 198, m.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(b.bd) - 5, `−${b.bd.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Setup</th><th class="n">Thick (mm)</th><th class="n">Radius</th><th class="n">BA (mm)</th><th class="n">OSSB</th><th class="n">BD (mm)</th></tr></thead><tbody>` + data.metals.map(m => {
+  const b = bendMetrics(90, m.r, m.t, m.k);
+  return `<tr><td>${m.name}</td><td class="n">${m.t.toFixed(1)}</td><td class="n">${m.r.toFixed(1)}</td><td class="n">${b.ba.toFixed(2)}</td><td class="n">${b.ossb.toFixed(2)}</td><td class="n">${b.bd.toFixed(2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

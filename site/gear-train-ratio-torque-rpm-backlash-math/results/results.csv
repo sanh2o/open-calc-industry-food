@@ -1,0 +1,7 @@
+name,ratio,stages,effPer
+"Single spur (4:1)",4,1,0.96
+"Planetary (10:1)",10,1,0.95
+"2-stage spur (25:1)",25,2,0.95
+"Harmonic drive (100:1)",100,1,0.85
+"3-stage crane (125:1)",125,3,0.95
+"Worm gear (50:1)",50,1,0.55

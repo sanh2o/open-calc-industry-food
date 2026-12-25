@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 873,
+    "slug": "glass-bottle-vs-aluminum-can-tare-weight",
+    "title": "Glass Bottle vs. Aluminum Can: The Hidden Freight Tax",
+    "question": "When a truck hauls 10,000 drinks across the country, how much of its diesel fuel goes purely toward shipping heavy glass?",
+    "parent": "ManufacturingAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "packs": [
+    {
+      "name": "Aluminum can (355 mL)",
+      "volMl": 355,
+      "tareG": 13
+    },
+    {
+      "name": "PET bottle (500 mL)",
+      "volMl": 500,
+      "tareG": 18
+    },
+    {
+      "name": "Aseptic carton (1 L)",
+      "volMl": 1000,
+      "tareG": 30
+    },
+    {
+      "name": "Thin glass (330 mL)",
+      "volMl": 330,
+      "tareG": 190
+    },
+    {
+      "name": "Std glass (355 mL)",
+      "volMl": 355,
+      "tareG": 210
+    },
+    {
+      "name": "Heavy wine (750 mL)",
+      "volMl": 750,
+      "tareG": 520
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-industry-food",
+  "repo": "open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (64)",
-  "count": 64,
+  "title": "Manufacturing, Food & Supply Studies (74)",
+  "count": 74,
   "studies": [
     {
       "num": 141,
@@ -1598,6 +1598,273 @@
       "tone": "terracotta",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 871,
+      "slug": "iso-a4-paper-sqrt2-zero-waste-halving",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "ISO A4 Paper: Why √2 Beats US Letter on Waste",
+      "question": "Why does folding an A4 sheet in half produce an EXACT miniature A4 (A5) — while US Letter breaks proportions every single fold?",
+      "hook": "Only aspect ratio r = √2 ≈ 1.4142 satisfies (w)/(h/2) = h/w! Starting at A0 = exactly 1.000 m²",
+      "key_stat": "Only aspect ratio r = √2 ≈ 1.4142 satisfies (w)/(h/2) = h/w! Starting at A0 = exactly 1.000 m² (841×1,189 mm), folding down to A4 gives 1/16 m² = 62,370 mm² (so 80 gsm paper weighs EXACTLY 5.0 grams per sheet!)",
+      "blurb": "Exact ISO 216 A-series (A0–A8) geometry calculator comparing aspect-ratio preservation and trim waste against US Letter (11 × 8.5 in).",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 872,
+      "slug": "fdm-3d-printing-layer-height-time-roughness",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "3D Printing Layer Height: Why Fine Prints Take 4× Longer",
+      "question": "If you drop FDM layer height from 0.28 mm to 0.08 mm for smoother curves, how badly does print time explode?",
+      "hook": "Printing a 100 mm tall vase at 0.28 mm takes 357 layers; switching to 0.08 mm explodes to 1,250",
+      "key_stat": "Printing a 100 mm tall vase at 0.28 mm takes 357 layers; switching to 0.08 mm explodes to 1,250 layers (3.5× longer!) — yet cuts theoretical peak-to-valley stair-step roughness on a 45° slope from 99 µm down to 28 µm!",
+      "blurb": "Compares layer count, print time multiplier, and theoretical cusp roughness (h·cos θ) across FDM 3D-printing layer heights (0.08 → 0.40 mm).",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 873,
+      "slug": "glass-bottle-vs-aluminum-can-tare-weight",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "Glass Bottle vs. Aluminum Can: The Hidden Freight Tax",
+      "question": "When a truck hauls 10,000 drinks across the country, how much of its diesel fuel goes purely toward shipping heavy glass?",
+      "hook": "A 355 mL aluminum can weighs just 13 g (3.7% tare ratio!). A matching glass bottle weighs ~210",
+      "key_stat": "A 355 mL aluminum can weighs just 13 g (3.7% tare ratio!). A matching glass bottle weighs ~210 g (59% tare!) — meaning shipping glass forces trucks to haul 16× MORE dead packaging weight and ~35% more total freight tonnage!",
+      "blurb": "Compares packaging tare mass, payload efficiency (% liquid), and truckload count across aluminum cans, PET plastic, cartons, and glass bottles.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 874,
+      "slug": "bakers-percentage-hydration-crumb-density",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "Baker’s Percentage: Scaling Any Loaf Without Tears",
+      "question": "Why do professional bakers claim a bread recipe adds up to '182%' — and how does 10% extra water turn bagels into ciabatta?",
+      "hook": "Baker’s math anchors flour = 100% and measures water, salt (~2%), and yeast relative to flour",
+      "key_stat": "Baker’s math anchors flour = 100% and measures water, salt (~2%), and yeast relative to flour mass! Jumping hydration from 55% (bagel) → 82% (ciabatta) lifts finished wet share from 35% → 45% — flipping chewy to lacy!",
+      "blurb": "Exact baker's percentage scaler converting total target dough weight and hydration % into precise flour, water, salt, and starter grams.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 875,
+      "slug": "coffee-extraction-yield-tds-brewing-chart",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "Coffee Brewing Math: Extraction Yield vs. TDS Strength",
+      "question": "What separates a sour under-extracted cup from a bitter over-extracted cup on the exact SCA Brewing Control Chart?",
+      "hook": "SCA’s golden cup balances Extraction Yield (EY = 18–22% of dry grounds dissolved!) against",
+      "key_stat": "SCA’s golden cup balances Extraction Yield (EY = 18–22% of dry grounds dissolved!) against Strength (TDS = 1.15–1.35% dissolved solids in the mug)! At 18 g dose → 300 g brew, hitting 1.25% TDS lands at 20.8% EY — dead center!",
+      "blurb": "Specialty Coffee Association (SCA) brewing control equation linking dry dose (g), brewed beverage weight (g), TDS strength %, and extraction yield %.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 876,
+      "slug": "wood-kiln-drying-tangential-shrinkage-warp",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "Wood Shrinkage: Why Boards Cup & Doors Stick in Summer",
+      "question": "Why does a wide solid-oak tabletop grow 6 millimeters wider every humid summer — while barely changing length at all?",
+      "hook": "Wood shrinks wildly unevenly below ~28% Fiber Saturation Point: ~0.1–0.2% lengthwise, ~4%",
+      "key_stat": "Wood shrinks wildly unevenly below ~28% Fiber Saturation Point: ~0.1–0.2% lengthwise, ~4% radially, and ~8% tangentially! A 1-meter tangential oak slab shifting 10% moisture moves a dramatic ~10 mm across the grain!",
+      "blurb": "USDA Forest Products Lab anisotropic wood-movement calculator comparing longitudinal, radial, and tangential expansion across species and moisture swings.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "CA",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 877,
+      "slug": "bolt-torque-preload-friction-uncertainty",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "Bolt Torque Trap: Why Oil Doubles Clamping Force",
+      "question": "If you torque an oiled wheel lug nut to the EXACT dry factory spec, why can you stretch and snap the steel stud?",
+      "hook": "Classic torque-tension formula T = K · D · F hides ~90% of your wrench energy in thread & head",
+      "key_stat": "Classic torque-tension formula T = K · D · F hides ~90% of your wrench energy in thread & head friction! Switching dry (K = 0.20) to oiled (K = 0.10) at the exact same torque DOUBLES clamping force (+100% preload!)",
+      "blurb": "Compares bolt clamping preload F = T / (K·D) across dry, zinc, anti-seize, oil, and PTFE nut-factor conditions.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 878,
+      "slug": "solar-food-dryer-latent-heat-moisture-kg",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "Solar Crop Drying: Why Boiling Off Water Eats Megajoules",
+      "question": "If you dry 100 kg of fresh mangoes or tomatoes down to shelf-safe flakes, how much pure solar heat does water's latent heat demand?",
+      "hook": "Evaporating 1 kg of water swallows 2.26 MJ (0.63 kWh)! Drying 100 kg of 90%-water tomatoes down",
+      "key_stat": "Evaporating 1 kg of water swallows 2.26 MJ (0.63 kWh)! Drying 100 kg of 90%-water tomatoes down to 10%-water flakes removes 88.9 kg of water — needing 55.8 kWh_th of pure evaporation heat (even at 100% efficiency!)",
+      "blurb": "Exact moisture mass-balance and latent-heat energy calculator sizing solar dryer collector area (m²) for tomatoes, mangoes, chilies, grains, and onions.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "IN",
+        "NG",
+        "KE",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 879,
+      "slug": "sheet-metal-kfactor-bend-allowance-math",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "Sheet Metal Bend Math: Why Flat Blanks Are Shorter",
+      "question": "If you bend two 50 mm flanges at 90° out of 4 mm steel, why does cutting a 100 mm flat strip overshoot by ~7 mm?",
+      "hook": "Inside steel compresses while outside stretches around a shifted neutral axis at R + K·T (K ≈",
+      "key_stat": "Inside steel compresses while outside stretches around a shifted neutral axis at R + K·T (K ≈ 0.33–0.45)! For a 90° bend in 4 mm steel (R = 4 mm, K = 0.40), bend deduction shrinks the flat blank by 7.2 mm!",
+      "blurb": "Standard CAD/press-brake sheet metal bend allowance (BA) and bend deduction (BD) calculator across K-factor, thickness, inside radius, and bend angle.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 880,
+      "slug": "gear-train-ratio-torque-rpm-backlash-math",
+      "chunk": 78,
+      "section": "BP",
+      "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+      "title": "Gear Ratio Trade-Off: Power Never Changes, Speed Swaps",
+      "question": "If a tiny robot servo spins at 6,000 RPM with weak torque, how does a 100:1 harmonic drive turn it into a steel-crushing arm?",
+      "hook": "Conservation of power gives τ_out = τ_in · GR · η and RPM_out = RPM_in / GR! At η = 95% per",
+      "key_stat": "Conservation of power gives τ_out = τ_in · GR · η and RPM_out = RPM_in / GR! At η = 95% per stage, a 100:1 two-stage gearbox slows 6,000 → 60 RPM while multiplying torque 90.2× — never creating free watts!",
+      "blurb": "Multi-stage gear-train calculator tracking output RPM, multiplied torque (N·m), stage efficiency compounding (η^s), and input/output power conservation.",
+      "parent": "RobotAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "DE",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

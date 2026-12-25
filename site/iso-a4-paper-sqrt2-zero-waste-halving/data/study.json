@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 871,
+    "slug": "iso-a4-paper-sqrt2-zero-waste-halving",
+    "title": "ISO A4 Paper: Why √2 Beats US Letter on Waste",
+    "question": "Why does folding an A4 sheet in half produce an EXACT miniature A4 (A5) — while US Letter breaks proportions every single fold?",
+    "parent": "ManufacturingAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sizes": [
+    {
+      "name": "A0 (poster)",
+      "n": 0,
+      "w": 841,
+      "h": 1189
+    },
+    {
+      "name": "A1 (chart)",
+      "n": 1,
+      "w": 594,
+      "h": 841
+    },
+    {
+      "name": "A2 (drawing)",
+      "n": 2,
+      "w": 420,
+      "h": 594
+    },
+    {
+      "name": "A3 (tabloid)",
+      "n": 3,
+      "w": 297,
+      "h": 420
+    },
+    {
+      "name": "A4 (standard)",
+      "n": 4,
+      "w": 210,
+      "h": 297
+    },
+    {
+      "name": "A5 (notebook)",
+      "n": 5,
+      "w": 148,
+      "h": 210
+    }
+  ]
+}

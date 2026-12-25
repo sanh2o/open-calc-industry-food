@@ -1,0 +1,7 @@
+name,k,t,r
+"Soft aluminum (air, K=0.33)",0.33,2,2
+"Mild steel (air, K=0.40)",0.4,3,3
+"Thick steel (4 mm, K=0.40)",0.4,4,4
+"Stainless 304 (K=0.45)",0.45,2,3
+"Copper busbar (K=0.38)",0.38,3,2
+"Bottoming die (K=0.42)",0.42,2.5,1.5

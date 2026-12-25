@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Glass Bottle vs. Aluminum Can: The Hidden Freight Tax</title>
+<meta name="description" content="When a truck hauls 10,000 drinks across the country, how much of its diesel fuel goes purely toward shipping heavy glass?">
+<meta property="og:title" content="Glass Bottle vs. Aluminum Can: The Hidden Freight Tax">
+<meta property="og:description" content="When a truck hauls 10,000 drinks across the country, how much of its diesel fuel goes purely toward shipping heavy glass?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #873 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics · ManufacturingAtlas · GLOBAL · US · EU · IN</div>
+  <h1>When a truck hauls 10,000 drinks across the country, how much of its diesel fuel goes purely toward shipping heavy glass?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Packaging dead-weight grams hauled per 1.0 liter of actual beverage</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Aluminum cans carry just 37 g of metal per liter vs. ~592 g of glass — 16× lighter!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Tare ratio, payload share %, and dead mass hauled per 10,000 L shipped</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time craft breweries switched from glass bottles to lightweight aluminum cans, freight bills plummeted AND recycling rates jumped — because cans weigh 16× less AND stack tightly without thick dividers!</p><p>Returnable refillable glass beats single-use only inside <strong>short local delivery loops</strong> (<200–300 km) where truck miles stay tiny.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Aluminum cans are <strong>96.5% drink</strong>; single-use glass bottles are <strong>~37% dead glass</strong> by weight!</li><li>Refillable glass wins only locally; long-haul shipping strongly favors light cans and cartons.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { packStats } from './js/model.js';
+renderChrome({"brandMain": "Tare / Liquid", "brandSub": "Glass vs. Can Weight", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const can = packStats(355, 13), gl = packStats(355, 210), wine = packStats(750, 520);
+document.getElementById('thesis').innerHTML = `Shipping <strong>1 liter of drink</strong> hauls just <strong>${Math.round(can.pkgPerLiterG)} g</strong> of aluminum — vs. <strong>${Math.round(gl.pkgPerLiterG)} g</strong> of standard glass (<strong>${fmt.n(gl.pkgPerLiterG / can.pkgPerLiterG, 0)}× more packaging mass!</strong>) and <strong>${Math.round(wine.pkgPerLiterG)} g</strong> for heavy wine bottles!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(can.pkgPerLiterG)} g/L</b><span>Aluminum can</span></div><div class="kpi good"><b>${Math.round(packStats(500, 18).pkgPerLiterG)} g/L</b><span>PET bottle</span></div><div class="kpi bad"><b>${Math.round(gl.pkgPerLiterG)} g/L</b><span>Std glass bottle</span></div><div class="kpi bad"><b>${Math.round(wine.pkgPerLiterG)} g/L</b><span>Heavy wine bottle</span></div>`;
+const W = 680, H = 220, sy = scale(0, 760, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.packs.forEach((pk, i) => {
+  const s = packStats(pk.volMl, pk.tareG), x = 58 + i * 100;
+  svg('rect', { x, y: sy(s.pkgPerLiterG), width: 48, height: Math.max(2, 180 - sy(s.pkgPerLiterG)), rx: 3, fill: s.pkgPerLiterG > 300 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, pk.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9 });
+  text(g, x + 24, sy(s.pkgPerLiterG) - 5, `${Math.round(s.pkgPerLiterG)}g`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Package</th><th class="n">Vol (mL)</th><th class="n">Tare (g)</th><th class="n">g / Liter</th><th class="n">Liquid %</th><th class="n">10k L Pkg (t)</th></tr></thead><tbody>` + data.packs.map(pk => {
+  const s = packStats(pk.volMl, pk.tareG);
+  return `<tr><td>${pk.name}</td><td class="n">${pk.volMl}</td><td class="n">${pk.tareG}</td><td class="n">${Math.round(s.pkgPerLiterG)}</td><td class="n">${fmt.pct(s.liquidFrac, 1)}</td><td class="n">${(s.pkgPerLiterG * 10 / 1000).toFixed(2)} t</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

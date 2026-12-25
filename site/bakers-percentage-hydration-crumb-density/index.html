@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Baker’s Percentage: Scaling Any Loaf Without Tears</title>
+<meta name="description" content="Why do professional bakers claim a bread recipe adds up to &#x27;182%&#x27; — and how does 10% extra water turn bagels into ciabatta?">
+<meta property="og:title" content="Baker’s Percentage: Scaling Any Loaf Without Tears">
+<meta property="og:description" content="Why do professional bakers claim a bread recipe adds up to &#x27;182%&#x27; — and how does 10% extra water turn bagels into ciabatta?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #874 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics · FarmToTableAtlas · GLOBAL · EU · US</div>
+  <h1>Why do professional bakers claim a bread recipe adds up to &#x27;182%&#x27; — and how does 10% extra water turn bagels into ciabatta?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Hydration % (water ÷ flour) across classic world bread styles</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Adding +5% water softens dough dramatically because gluten networks dilute fast above 72%!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact ingredient weights (g) to produce one 900 g loaf</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Baker’s percentage is literally <strong>dimensionless scaling genius</strong>: want 2 loaves instead of 1, or 50 kg instead of 900 g? Never rescale ratios — just divide target weight by <code>totalPct / 100</code>!</p><p>Notice whole-wheat flour absorbs ~6–10% more water than white bread flour to feel identically tacky.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Master rule: <strong>Flour = 100%</strong>, <strong>Salt = 2%</strong>, water moves from 55% (chewy) → 85% (airy)!</li><li>To hit exact loaf weight, compute <code>Flour = Target ÷ (total% / 100)</code>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { doughFormula } from './js/model.js';
+renderChrome({"brandMain": "Water / Flour = H%", "brandSub": "Baker’s Math", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const bag = doughFormula(900, 57, 2.0), ciab = doughFormula(900, 84, 2.2);
+document.getElementById('thesis').innerHTML = `Same exact <strong>900 g total dough</strong>: a bagel uses <strong>${Math.round(bag.waterG)} g water</strong> (${fmt.pct(bag.wetShare, 0)} of dough); lacy ciabatta uses <strong>${Math.round(ciab.waterG)} g water</strong> — just <strong>+${Math.round(ciab.waterG - bag.waterG)} g extra water</strong> flips the entire texture!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>57%</b><span>Bagel hydration</span></div><div class="kpi good"><b>70%</b><span>Baguette hydration</span></div><div class="kpi warn"><b>84%</b><span>Ciabatta hydration</span></div><div class="kpi"><b>100%</b><span>Flour always = 100%</span></div>`;
+const W = 680, H = 220, sy = scale(0, 96, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.breads.forEach((b, i) => {
+  const x = 58 + i * 100;
+  svg('rect', { x, y: sy(b.hyd), width: 48, height: Math.max(2, 180 - sy(b.hyd)), rx: 3, fill: b.hyd > 74 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, b.name.split(' ').at(-1).slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(b.hyd) - 5, `${b.hyd}%`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Bread Style</th><th class="n">Hyd %</th><th class="n">Flour (g)</th><th class="n">Water (g)</th><th class="n">Salt (g)</th><th class="n">Total %</th></tr></thead><tbody>` + data.breads.map(b => {
+  const f = doughFormula(900, b.hyd, b.salt);
+  return `<tr><td>${b.name}</td><td class="n">${b.hyd}%</td><td class="n">${Math.round(f.flourG)}</td><td class="n">${Math.round(f.waterG)}</td><td class="n">${f.saltG.toFixed(1)}</td><td class="n">${f.totalPct.toFixed(1)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

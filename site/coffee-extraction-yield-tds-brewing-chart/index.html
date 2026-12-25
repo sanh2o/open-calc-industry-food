@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Coffee Brewing Math: Extraction Yield vs. TDS Strength</title>
+<meta name="description" content="What separates a sour under-extracted cup from a bitter over-extracted cup on the exact SCA Brewing Control Chart?">
+<meta property="og:title" content="Coffee Brewing Math: Extraction Yield vs. TDS Strength">
+<meta property="og:description" content="What separates a sour under-extracted cup from a bitter over-extracted cup on the exact SCA Brewing Control Chart?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #875 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics · FarmToTableAtlas · GLOBAL · US · EU</div>
+  <h1>What separates a sour under-extracted cup from a bitter over-extracted cup on the exact SCA Brewing Control Chart?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Extraction Yield (EY %) across 6 brew methods (shaded band = 18–22% sweet spot)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Note ~30% of roasted coffee mass is soluble; pulling past ~22% dissolves bitter astringent woody compounds!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Dose, yield, TDS %, ratio, and extraction yield across 6 classic methods</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>People constantly mix up <strong>strength</strong> (how watery vs. intense the cup feels = TDS %) and <strong>extraction</strong> (how thoroughly you washed the beans = EY %)! You can have a weak over-extracted bitter cup OR a strong under-extracted sour shot!</p><p>That simple distinction turns dialing in coffee from guesswork into exact 1-line chemistry.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Strength ≠ Extraction!</strong> Dilution fixes strength; grind size &amp; temp fix extraction.</li><li>Target <strong>18–22% EY</strong> whether brewing a 1:16 pour-over or a 1:2 espresso!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { extractionYieldPct, brewRatio } from './js/model.js';
+renderChrome({"brandMain": "EY = (Bev · TDS) / Dose", "brandSub": "Coffee Extraction", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const gf = extractionYieldPct(18, 300, 1.25), esp = extractionYieldPct(18, 36, 10.0);
+document.getElementById('thesis').innerHTML = `Whether sipping a <strong>${fmt.n(gf, 1)}% EY pour-over</strong> (1.25% TDS) or a thick <strong>${fmt.n(esp, 1)}% EY espresso</strong> (10% TDS!), specialty coffee ALWAYS aims inside the exact same <strong>18–22% extraction window!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>18–22%</b><span>Ideal EY window</span></div><div class="kpi"><b>${fmt.n(gf, 1)}%</b><span>Filter EY @ 1.25% TDS</span></div><div class="kpi warn"><b>${fmt.n(esp, 1)}%</b><span>Espresso EY @ 10% TDS</span></div><div class="kpi"><b>1:16.7</b><span>Golden filter ratio</span></div>`;
+const W = 680, H = 220, sy = scale(0, 26, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('rect', { x: 50, y: sy(22), width: W - 70, height: sy(18) - sy(22), fill: COL.sageS }, g);
+data.brews.forEach((b, i) => {
+  const ey = extractionYieldPct(b.doseG, b.bevG, b.tdsPct), x = 58 + i * 100;
+  svg('rect', { x, y: sy(ey), width: 48, height: Math.max(2, 180 - sy(ey)), rx: 3, fill: ey >= 18 && ey <= 22 ? COL.teal : COL.terra }, g);
+  text(g, x + 24, 198, b.name.split(' ')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(ey) - 5, `${ey.toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Method</th><th class="n">Dose (g)</th><th class="n">Yield (g)</th><th class="n">TDS %</th><th class="n">Ratio</th><th class="n">EY %</th></tr></thead><tbody>` + data.brews.map(b => `<tr><td>${b.name}</td><td class="n">${b.doseG}</td><td class="n">${b.bevG}</td><td class="n">${b.tdsPct.toFixed(2)}%</td><td class="n">1:${brewRatio(b.doseG, b.bevG).toFixed(1)}</td><td class="n">${extractionYieldPct(b.doseG, b.bevG, b.tdsPct).toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

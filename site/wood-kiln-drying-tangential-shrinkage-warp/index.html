@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Wood Shrinkage: Why Boards Cup &amp; Doors Stick in Summer</title>
+<meta name="description" content="Why does a wide solid-oak tabletop grow 6 millimeters wider every humid summer — while barely changing length at all?">
+<meta property="og:title" content="Wood Shrinkage: Why Boards Cup &amp; Doors Stick in Summer">
+<meta property="og:description" content="Why does a wide solid-oak tabletop grow 6 millimeters wider every humid summer — while barely changing length at all?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #876 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics · ManufacturingAtlas · CA · US · EU · GLOBAL</div>
+  <h1>Why does a wide solid-oak tabletop grow 6 millimeters wider every humid summer — while barely changing length at all?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cross-grain movement (mm) on a 1,000 mm wide board across a 6% seasonal moisture swing</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Why wide tabletops must use slotted Z-clips or figure-8 fasteners — gluing cross-grain cracks them clean in half!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Seasonal movement (ΔMC = 6% on 1 m) and kiln shrinkage (28% → 8% MC)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why do flat-sawn boards <strong>cup</strong> like a smile as they dry? Because the side closer to the bark shrinks tangentially (8%) while the side near the pith shrinks radially (4%) — pulling the rings straight!</p><p>That exact physics is why plywood alternates grain 90° per veneer, locking movement down by 10×.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Tangential shrinks ~2× more than radial</strong> (and ~40× more than lengthwise!) — causing cupping.</li><li>Teak’s low shrinkage (0.00186) explains why shipbuilders prized it for salty outdoor decks!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { woodMoveMm, totalShrinkPct } from './js/model.js';
+renderChrome({"brandMain": "Δw = w · k · ΔMC", "brandSub": "Wood Shrinkage", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const oakT = woodMoveMm(1000, 0.00365, 6), oakR = woodMoveMm(1000, 0.00180, 6);
+document.getElementById('thesis').innerHTML = `A <strong>1-meter white-oak tabletop</strong> swings <strong>${fmt.n(oakT, 1)} mm</strong> tangentially across a 6% winter-to-summer moisture shift — <strong>${fmt.n(oakT / oakR, 1)}× more</strong> than quartersawn radial grain (<strong>${fmt.n(oakR, 1)} mm</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(oakT, 1)} mm</b><span>Oak tang. (1 m, 6% ΔMC)</span></div><div class="kpi good"><b>${fmt.n(woodMoveMm(1000, 0.00186, 6), 1)} mm</b><span>Teak stability</span></div><div class="kpi warn"><b>${fmt.n(totalShrinkPct(0.00365, 28, 8), 1)}%</b><span>Green → 8% shrink</span></div><div class="kpi"><b>~28%</b><span>Fiber saturation pt</span></div>`;
+const W = 680, H = 220, sy = scale(0, 26, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.species.forEach((sp, i) => {
+  const mv = woodMoveMm(1000, sp.ct, 6), x = 58 + i * 100;
+  svg('rect', { x, y: sy(mv), width: 48, height: Math.max(2, 180 - sy(mv)), rx: 3, fill: mv > 15 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, sp.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(mv) - 5, `${mv.toFixed(1)}mm`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Species / Cut</th><th class="n">Coeff / 1% MC</th><th class="n">ΔMC 6% (1 m)</th><th class="n">Green→8% %</th></tr></thead><tbody>` + data.species.map(sp => `<tr><td>${sp.name}</td><td class="n">${sp.ct.toFixed(5)}</td><td class="n">${woodMoveMm(1000, sp.ct, 6).toFixed(1)} mm</td><td class="n">${totalShrinkPct(sp.ct, 28, 8).toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

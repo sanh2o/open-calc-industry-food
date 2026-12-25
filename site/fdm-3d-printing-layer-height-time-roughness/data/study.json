@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 872,
+    "slug": "fdm-3d-printing-layer-height-time-roughness",
+    "title": "3D Printing Layer Height: Why Fine Prints Take 4× Longer",
+    "question": "If you drop FDM layer height from 0.28 mm to 0.08 mm for smoother curves, how badly does print time explode?",
+    "parent": "ManufacturingAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "layers": [
+    {
+      "name": "Ultra-fine (0.08 mm)",
+      "h": 0.08
+    },
+    {
+      "name": "Fine detail (0.12 mm)",
+      "h": 0.12
+    },
+    {
+      "name": "Quality (0.16 mm)",
+      "h": 0.16
+    },
+    {
+      "name": "Standard (0.20 mm)",
+      "h": 0.2
+    },
+    {
+      "name": "Draft (0.28 mm)",
+      "h": 0.28
+    },
+    {
+      "name": "Big nozzle (0.40 mm)",
+      "h": 0.4
+    }
+  ]
+}

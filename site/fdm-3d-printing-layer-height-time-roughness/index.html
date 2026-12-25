@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>3D Printing Layer Height: Why Fine Prints Take 4× Longer</title>
+<meta name="description" content="If you drop FDM layer height from 0.28 mm to 0.08 mm for smoother curves, how badly does print time explode?">
+<meta property="og:title" content="3D Printing Layer Height: Why Fine Prints Take 4× Longer">
+<meta property="og:description" content="If you drop FDM layer height from 0.28 mm to 0.08 mm for smoother curves, how badly does print time explode?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #872 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics · ManufacturingAtlas · GLOBAL · US · EU</div>
+  <h1>If you drop FDM layer height from 0.28 mm to 0.08 mm for smoother curves, how badly does print time explode?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Print time (hours, teal) for a 100 mm part vs. 45° cusp roughness (µm, ochre)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard 0.4 mm nozzle caps practical layer height near 0.08–0.32 mm (20%–80% of nozzle diameter).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Layer counts, print duration (100 mm tall), and surface roughness</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Modern slicers solve this exact trade-off using <strong>adaptive layer height</strong>: print flat vertical walls fast at 0.28 mm, then automatically pinch down to 0.08 mm only across shallow dome tops!</p><p>That trims 40–60% off print time with almost identical visual smoothness.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Adaptive layers</strong> beat uniform 0.08 mm: thick on vertical walls, thin on shallow domes!</li><li>Steep 90° walls look smooth even at 0.28 mm — stair-stepping hurts shallow slopes most.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { layerCount, printTimeMin, stairRoughnessUm } from './js/model.js';
+renderChrome({"brandMain": "t ∝ 1 / h_layer", "brandSub": "3D Print Time", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const t08 = printTimeMin(100, 0.08) / 60, t28 = printTimeMin(100, 0.28) / 60;
+document.getElementById('thesis').innerHTML = `Dropping from <strong>0.28 → 0.08 mm</strong> stretches a 100 mm print from <strong>${fmt.n(t28, 1)} h → ${fmt.n(t08, 1)} h (${fmt.n(t08 / t28, 1)}× slower!)</strong> — cutting 45° stair-step roughness from <strong>${Math.round(stairRoughnessUm(0.28, 45))} µm → ${Math.round(stairRoughnessUm(0.08, 45))} µm!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(t08, 1)} hr</b><span>0.08 mm (1,250 layers)</span></div><div class="kpi"><b>${fmt.n(printTimeMin(100, 0.20) / 60, 1)} hr</b><span>0.20 mm (500 layers)</span></div><div class="kpi good"><b>${fmt.n(t28, 1)} hr</b><span>0.28 mm (358 layers)</span></div><div class="kpi warn"><b>57 µm</b><span>0.08 mm @ 45° cusp</span></div>`;
+const W = 680, H = 220, sy = scale(0, 11, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.layers.forEach((ly, i) => {
+  const hr = printTimeMin(100, ly.h) / 60, x = 58 + i * 100;
+  svg('rect', { x, y: sy(hr), width: 48, height: Math.max(2, 180 - sy(hr)), rx: 3, fill: hr > 5 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `${ly.h}mm`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(hr) - 5, `${hr.toFixed(1)}h`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Preset</th><th class="n">Layer (mm)</th><th class="n">Layers (100 mm)</th><th class="n">Time (hr)</th><th class="n">45° Cusp (µm)</th></tr></thead><tbody>` + data.layers.map(ly => `<tr><td>${ly.name}</td><td class="n">${ly.h.toFixed(2)}</td><td class="n">${layerCount(100, ly.h)}</td><td class="n">${(printTimeMin(100, ly.h) / 60).toFixed(2)}</td><td class="n">${Math.round(stairRoughnessUm(ly.h, 45))}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

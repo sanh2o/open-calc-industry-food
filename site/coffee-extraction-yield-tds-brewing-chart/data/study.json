@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 875,
+    "slug": "coffee-extraction-yield-tds-brewing-chart",
+    "title": "Coffee Brewing Math: Extraction Yield vs. TDS Strength",
+    "question": "What separates a sour under-extracted cup from a bitter over-extracted cup on the exact SCA Brewing Control Chart?",
+    "parent": "FarmToTableAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "brews": [
+    {
+      "name": "Pourover V60",
+      "doseG": 18,
+      "bevG": 270,
+      "tdsPct": 1.35
+    },
+    {
+      "name": "Golden filter",
+      "doseG": 18,
+      "bevG": 300,
+      "tdsPct": 1.25
+    },
+    {
+      "name": "Batch drip",
+      "doseG": 60,
+      "bevG": 1000,
+      "tdsPct": 1.28
+    },
+    {
+      "name": "French press",
+      "doseG": 30,
+      "bevG": 460,
+      "tdsPct": 1.32
+    },
+    {
+      "name": "AeroPress",
+      "doseG": 15,
+      "bevG": 220,
+      "tdsPct": 1.4
+    },
+    {
+      "name": "Espresso shot",
+      "doseG": 18,
+      "bevG": 36,
+      "tdsPct": 10.0
+    }
+  ]
+}

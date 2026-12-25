@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Gear Ratio Trade-Off: Power Never Changes, Speed Swaps</title>
+<meta name="description" content="If a tiny robot servo spins at 6,000 RPM with weak torque, how does a 100:1 harmonic drive turn it into a steel-crushing arm?">
+<meta property="og:title" content="Gear Ratio Trade-Off: Power Never Changes, Speed Swaps">
+<meta property="og:description" content="If a tiny robot servo spins at 6,000 RPM with weak torque, how does a 100:1 harmonic drive turn it into a steel-crushing arm?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #880 · Paper, Packaging, 3D Printing, Metallurgy, Baking &amp; Craft Physics · RobotAtlas · GLOBAL · JP · DE · US</div>
+  <h1>If a tiny robot servo spins at 6,000 RPM with weak torque, how does a 100:1 harmonic drive turn it into a steel-crushing arm?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Output torque (N·m) from a 6,000 RPM, 1.0 N·m motor across 6 gearbox types</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Notice worm gear (50:1, η=55%) wastes nearly HALF its motor power directly as sliding-tooth heat!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Output RPM, torque, efficiency, and heat loss (6,000 RPM, 1.0 N·m input = 628 W)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why do EVs and robots pair <strong>tiny high-RPM motors with reduction gears</strong>? Because motor torque scales with <em>copper + magnet volume</em> (heavy!), while RPM is practically free! Spinning 10× faster and gearing down 10:1 shrinks motor mass by ~8×!</p><p>That's the exact secret behind nimble humanoid joints and 1-speed EV drivetrains.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>High RPM × Gear Reduction = Tiny, Light Actuators</strong> (why EVs skip big heavy motors!).</li><li>Every spur/planetary stage compounds efficiency as <strong>ηˢ</strong> — worm gears trade safety for heat.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gearOutput } from './js/model.js';
+renderChrome({"brandMain": "τ_out = τ_in · GR · η", "brandSub": "Gear Torque Law", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const harm = gearOutput(6000, 1.0, 100, 1, 0.85), worm = gearOutput(6000, 1.0, 50, 1, 0.55);
+document.getElementById('thesis').innerHTML = `From a <strong>6,000 RPM, 1 N·m motor</strong> (628 W): a <strong>100:1 harmonic drive</strong> hits <strong>${fmt.n(harm.outTorqueNm, 0)} N·m @ ${Math.round(harm.outRpm)} RPM</strong>. A <strong>50:1 worm gear</strong> burns <strong>${Math.round(worm.heatWatts)} W as heat!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(harm.outTorqueNm, 0)} N·m</b><span>Harmonic 100:1</span></div><div class="kpi bad"><b>${Math.round(worm.heatWatts)} W</b><span>Worm gear heat loss</span></div><div class="kpi"><b>628 W</b><span>Input motor power</span></div><div class="kpi warn"><b>60 RPM</b><span>Harmonic out speed</span></div>`;
+const W = 680, H = 220, sy = scale(0, 120, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.drives.forEach((dr, i) => {
+  const o = gearOutput(6000, 1.0, dr.ratio, dr.stages, dr.effPer), x = 58 + i * 100;
+  svg('rect', { x, y: sy(o.outTorqueNm), width: 48, height: Math.max(2, 180 - sy(o.outTorqueNm)), rx: 3, fill: o.totalEff < 0.7 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, dr.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(o.outTorqueNm) - 5, `${Math.round(o.outTorqueNm)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Gearbox</th><th class="n">Ratio</th><th class="n">Eff %</th><th class="n">Out RPM</th><th class="n">Torque (N·m)</th><th class="n">Heat (W)</th></tr></thead><tbody>` + data.drives.map(dr => {
+  const o = gearOutput(6000, 1.0, dr.ratio, dr.stages, dr.effPer);
+  return `<tr><td>${dr.name}</td><td class="n">${dr.ratio}:1</td><td class="n">${fmt.pct(o.totalEff, 0)}</td><td class="n">${Math.round(o.outRpm)}</td><td class="n">${o.outTorqueNm.toFixed(1)}</td><td class="n">${Math.round(o.heatWatts)} W</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

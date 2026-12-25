@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 877,
+    "slug": "bolt-torque-preload-friction-uncertainty",
+    "title": "Bolt Torque Trap: Why Oil Doubles Clamping Force",
+    "question": "If you torque an oiled wheel lug nut to the EXACT dry factory spec, why can you stretch and snap the steel stud?",
+    "parent": "ManufacturingAtlas",
+    "section": "BP",
+    "section_name": "Paper, Packaging, 3D Printing, Metallurgy, Baking & Craft Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lubes": [
+    {
+      "name": "Dry rusty steel",
+      "k": 0.3
+    },
+    {
+      "name": "Dry bare steel",
+      "k": 0.2
+    },
+    {
+      "name": "Zinc-plated",
+      "k": 0.18
+    },
+    {
+      "name": "Light machine oil",
+      "k": 0.14
+    },
+    {
+      "name": "Moly paste / anti-seize",
+      "k": 0.11
+    },
+    {
+      "name": "PTFE / Waxed",
+      "k": 0.08
+    }
+  ]
+}
