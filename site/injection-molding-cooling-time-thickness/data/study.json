@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 975,
+    "slug": "injection-molding-cooling-time-thickness",
+    "title": "Injection Molding: Why Double Wall Thickness Means 4× Cycle Time",
+    "question": "Why do plastic bottle caps and LEGO bricks obsess over millimeter-thin walls?",
+    "parent": "ManufacturingAtlas",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "walls": [
+    {
+      "name": "Bottle cap (1.2 mm)",
+      "mm": 1.2
+    },
+    {
+      "name": "Phone shell (1.8 mm)",
+      "mm": 1.8
+    },
+    {
+      "name": "Crate rib (2.5 mm)",
+      "mm": 2.5
+    },
+    {
+      "name": "Thick housing (4.0 mm)",
+      "mm": 4.0
+    },
+    {
+      "name": "Chunky handle (6.0 mm)",
+      "mm": 6.0
+    },
+    {
+      "name": "Solid block (10.0 mm)",
+      "mm": 10.0
+    }
+  ]
+}

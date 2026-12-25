@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pasteurization D &amp; z Math: Why 15 Seconds at 72 °C Beats 30 Min</title>
+<meta name="description" content="How can flashing milk to 72 °C for just 15 seconds kill the exact same microbes as simmering at 63 °C for 30 minutes?">
+<meta property="og:title" content="Pasteurization D &amp; z Math: Why 15 Seconds at 72 °C Beats 30 Min">
+<meta property="og:description" content="How can flashing milk to 72 °C for just 15 seconds kill the exact same microbes as simmering at 63 °C for 30 minutes?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #977 · Manufacturing Physics, Materials, Food Science &amp; Reliability · FarmToTableAtlas · GLOBAL · US · EU · IN</div>
+  <h1>How can flashing milk to 72 °C for just 15 seconds kill the exact same microbes as simmering at 63 °C for 30 minutes?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Required hold time (seconds, log₁₀ scale) for a 5-log (99.999%) kill</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Raising temperature just +6.5 °C slices required hold time by exact 10×!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Pasteurization temperatures, D-value, and log₁₀ reduction achieved</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That logarithmic D/z magic lets flash pasteurizers kill bacteria FASTER than heat can denature delicate flavor proteins — which is why HTST milk tastes so much fresher than boiled milk!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>D(T) = D_ref · 10^((T_ref − T)/z)</strong> compresses hours into seconds.</li><li>Illustrative model only — never use for home canning safety.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dValueSec, logReduction, holdTimeForLog } from './js/model.js';
+renderChrome({"brandMain": "D(T) = D_ref·10^((T₀−T)/z)", "brandSub": "Thermal Death", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const h63 = holdTimeForLog(5, 63), h72 = holdTimeForLog(5, 72);
+document.getElementById('thesis').innerHTML = `With illustrative <strong>D₆₃ = 180 s, z = 6.5 °C</strong>, a <strong>5-log (99.999%)</strong> kill takes <strong>${Math.round(h63)} s (15 min)</strong> at 63 °C — yet plunges to just <strong>${h72.toFixed(0)} s</strong> at 72 °C (<strong>${(h63/h72).toFixed(0)}× faster</strong>!), preserving fresh milk flavor!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${Math.round(h63/60)} min</b><span>5-log @ 63 °C</span></div><div class="kpi good"><b>${h72.toFixed(0)} s</b><span>5-log @ 72 °C</span></div><div class="kpi good"><b>${holdTimeForLog(5,78).toFixed(1)} s</b><span>5-log @ 78 °C</span></div><div class="kpi"><b>z = 6.5°C</b><span>10× per step</span></div>`;
+const W = 680, H = 220, sx = scale(58, 90, 52, W - 24), sy = scale(-1, 4, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+let d = ''; for (let t = 58; t <= 90; t += 1) d += `${t===58?'M':'L'}${sx(t)},${sy(Math.max(-1, Math.log10(holdTimeForLog(5, t))))}`;
+svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+[63, 72, 78].forEach(t => svg('circle', { cx: sx(t), cy: sy(Math.log10(holdTimeForLog(5, t))), r: 5, fill: COL.terra }, g));
+text(g, W / 2, 202, 'Temperature (°C, 58 → 90) — log₁₀ hold seconds for 5-log kill', { 'text-anchor': 'middle', 'font-size': 10 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Protocol</th><th class="n">Temp</th><th class="n">Hold (s)</th><th class="n">D(T) s</th><th class="n">Log₁₀ Kill</th></tr></thead><tbody>` + data.processes.map(p => {
+  const lr = logReduction(p.tempC, p.sec);
+  return `<tr><td>${p.name}</td><td class="n">${p.tempC}°C</td><td class="n">${p.sec}</td><td class="n">${dValueSec(p.tempC).toExponential(1)}</td><td class="n">${lr > 100 ? '>100' : lr.toFixed(1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

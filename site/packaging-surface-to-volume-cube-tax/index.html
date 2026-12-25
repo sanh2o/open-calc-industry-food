@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Single-Serve Packaging Tax: The 6/L Surface-to-Volume Law</title>
+<meta name="description" content="Why does a 10 mL hotel shampoo sachet burn 10× more plastic per liter than a 1 L family refill jug?">
+<meta property="og:title" content="Single-Serve Packaging Tax: The 6/L Surface-to-Volume Law">
+<meta property="og:description" content="Why does a 10 mL hotel shampoo sachet burn 10× more plastic per liter than a 1 L family refill jug?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #979 · Manufacturing Physics, Materials, Food Science &amp; Reliability · ManufacturingAtlas · GLOBAL · IN · US</div>
+  <h1>Why does a 10 mL hotel shampoo sachet burn 10× more plastic per liter than a 1 L family refill jug?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Wrapper surface area (cm²) per liter of product delivered (log scale)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Shrinking package size 1,000× multiplies packaging material per liter by 10×!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Surface area per unit, per liter, and penalty vs. 1 L refill jug</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even with infinitely smart recycling, <strong>geometry wins first</strong>: consolidating ten 100 mL bottles into one 1 L refill pouch slashes material before a single truck ever rolls!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Area / Volume ∝ V^(−1/3)</strong> makes single-serve packs inherently wasteful.</li><li>Bulk refill jugs slash wrapper waste immediately by pure geometry.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cubeSurfaceCm2, cm2PerLiter, penaltyVs1L } from './js/model.js';
+renderChrome({"brandMain": "A / V = 6 / L", "brandSub": "Packaging Tax", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const p10 = penaltyVs1L(0.01), p20 = penaltyVs1L(20);
+document.getElementById('thesis').innerHTML = `By pure <strong>V^(−1/3) geometry</strong>, a 10 mL sachet eats <strong>${p10.toFixed(2)}× more wrapper per liter</strong> than a 1 L jug (before seam overlaps!). Switch to a <strong>20 L bulk refill drum</strong> and packaging drops to just <strong>${(p20*100).toFixed(0)}%</strong> per liter!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${p10.toFixed(2)}×</b><span>10 mL sachet tax</span></div><div class="kpi warn"><b>${penaltyVs1L(0.1).toFixed(2)}×</b><span>100 mL bottle</span></div><div class="kpi"><b>1.00×</b><span>1 L jug baseline</span></div><div class="kpi good"><b>${p20.toFixed(2)}×</b><span>20 L refill drum</span></div>`;
+const W = 680, H = 220, sy = scale(2, 3.6, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.packs.forEach((pk, i) => {
+  const cpl = cm2PerLiter(pk.liters), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(Math.log10(cpl))), width: 46, height: Math.max(2, 180 - Math.max(24, sy(Math.log10(cpl)))), rx: 3, fill: pk.liters < 0.5 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, pk.name.split(' ')[0] + ' ' + pk.name.split(' ')[1], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(Math.log10(cpl))) - 5, `${Math.round(cpl)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Package</th><th class="n">Volume (L)</th><th class="n">Area (cm²)</th><th class="n">cm² / L</th><th class="n">vs 1 L</th></tr></thead><tbody>` + data.packs.map(pk => `<tr><td>${pk.name}</td><td class="n">${pk.liters}</td><td class="n">${cubeSurfaceCm2(pk.liters).toFixed(0)}</td><td class="n">${Math.round(cm2PerLiter(pk.liters)).toLocaleString()}</td><td class="n">${penaltyVs1L(pk.liters).toFixed(2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

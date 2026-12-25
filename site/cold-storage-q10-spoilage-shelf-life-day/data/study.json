@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 973,
+    "slug": "cold-storage-q10-spoilage-shelf-life-day",
+    "title": "Cold-Chain Q₁₀ Law: Why +10 °C Cuts Shelf Life in Thirds",
+    "question": "If fresh berries last 12 days at 2 °C, how fast do they turn to mush when left out on a 22 °C kitchen counter?",
+    "parent": "FarmToTableAtlas",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "foods": [
+    {
+      "name": "Fresh strawberries",
+      "lifeRef": 10,
+      "tRef": 1,
+      "q10": 3.0
+    },
+    {
+      "name": "Pasteurized milk",
+      "lifeRef": 14,
+      "tRef": 4,
+      "q10": 2.8
+    },
+    {
+      "name": "Broccoli / leafy greens",
+      "lifeRef": 14,
+      "tRef": 1,
+      "q10": 3.2
+    },
+    {
+      "name": "Fresh chicken",
+      "lifeRef": 6,
+      "tRef": 1,
+      "q10": 3.0
+    },
+    {
+      "name": "Cut roses",
+      "lifeRef": 12,
+      "tRef": 2,
+      "q10": 2.6
+    },
+    {
+      "name": "Fresh apples",
+      "lifeRef": 120,
+      "tRef": 1,
+      "q10": 2.5
+    }
+  ]
+}

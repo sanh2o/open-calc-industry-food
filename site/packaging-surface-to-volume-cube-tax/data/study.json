@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 979,
+    "slug": "packaging-surface-to-volume-cube-tax",
+    "title": "Single-Serve Packaging Tax: The 6/L Surface-to-Volume Law",
+    "question": "Why does a 10 mL hotel shampoo sachet burn 10× more plastic per liter than a 1 L family refill jug?",
+    "parent": "ManufacturingAtlas",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "packs": [
+    {
+      "name": "10 mL sachet",
+      "liters": 0.01
+    },
+    {
+      "name": "100 mL travel bottle",
+      "liters": 0.1
+    },
+    {
+      "name": "330 mL soda can",
+      "liters": 0.33
+    },
+    {
+      "name": "1 L jug",
+      "liters": 1.0
+    },
+    {
+      "name": "5 L bulk can",
+      "liters": 5.0
+    },
+    {
+      "name": "20 L refill drum",
+      "liters": 20.0
+    }
+  ]
+}

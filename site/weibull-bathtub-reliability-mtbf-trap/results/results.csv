@@ -1,0 +1,7 @@
+name,beta,eta
+"Infant mortality (β=0.5)",0.5,10000
+"Early defect (β=0.8)",0.8,10000
+"Random constant (β=1.0)",1,10000
+"Fatigue start (β=1.8)",1.8,10000
+"Bearing wear-out (β=3.5)",3.5,10000
+"Sudden cliff (β=6.0)",6,10000

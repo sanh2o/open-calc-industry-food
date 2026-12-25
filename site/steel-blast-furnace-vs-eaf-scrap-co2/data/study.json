@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 978,
+    "slug": "steel-blast-furnace-vs-eaf-scrap-co2",
+    "title": "Steel Carbon Ladder: Blast Furnace vs. Electric Scrap vs. Green H₂",
+    "question": "How much CO₂ vanishes when you melt recycled scrap in an Electric Arc Furnace instead of burning coal with iron ore?",
+    "parent": "ManufacturingEnergy",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "routes": [
+    {
+      "name": "Coal BF-BOF (global avg)",
+      "process": 2.1,
+      "mwh": 0.15
+    },
+    {
+      "name": "BF-BOF + 30% scrap",
+      "process": 1.6,
+      "mwh": 0.2
+    },
+    {
+      "name": "Natural gas DRI + EAF",
+      "process": 0.9,
+      "mwh": 0.65
+    },
+    {
+      "name": "Scrap EAF (coal grid)",
+      "process": 0.08,
+      "mwh": 0.55
+    },
+    {
+      "name": "Scrap EAF (clean grid)",
+      "process": 0.08,
+      "mwh": 0.55
+    },
+    {
+      "name": "Green H₂-DRI + EAF",
+      "process": 0.06,
+      "mwh": 3.5
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CNC Milling Speeds &amp; Feeds: The Sweet Spot Before Rubbing</title>
+<meta name="description" content="Why does running a spinning CNC end-mill TOO slowly ruin the bit just as fast as slamming it too hard?">
+<meta property="og:title" content="CNC Milling Speeds &amp; Feeds: The Sweet Spot Before Rubbing">
+<meta property="og:description" content="Why does running a spinning CNC end-mill TOO slowly ruin the bit just as fast as slamming it too hard?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #972 · Manufacturing Physics, Materials, Food Science &amp; Reliability · ManufacturingAtlas · GLOBAL · DE · JP · IN</div>
+  <h1>Why does running a spinning CNC end-mill TOO slowly ruin the bit just as fast as slamming it too hard?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Recommended spindle RPM for a 10 mm 3-flute carbide end-mill</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Harder alloys demand slower surface speeds V_c to keep cutting edges below red-hot softening!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">RPM, feed rate (mm/min), and MRR (cm³/min, 2 mm × 5 mm cut)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every good machinist knows the golden surprise: <strong>chips carry the heat away!</strong> Babying a CNC machine at low feed rate makes tiny dust that rubs, glows, and melts the tool edge instantly.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>RPM = 1,000·V_c / (π·D)</strong> keeps cutting-edge speed constant.</li><li>Too-slow feed rubs and fries carbide — proper chip load carries heat away.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { spindleRpm, feedMmMin, mrrCm3Min } from './js/model.js';
+renderChrome({"brandMain": "F = RPM · Z · f_z", "brandSub": "CNC Chip Load", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rAl = spindleRpm(250, 10), rSS = spindleRpm(60, 10);
+document.getElementById('thesis').innerHTML = `With a 10 mm end-mill, <strong>Aluminum 6061</strong> runs at <strong>${Math.round(rAl).toLocaleString()} RPM</strong> — while tough <strong>Stainless 304</strong> drops over <strong>4× slower</strong> to <strong>${Math.round(rSS).toLocaleString()} RPM</strong> to prevent instant work-hardening!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(rAl).toLocaleString()}</b><span>Al 6061 RPM</span></div><div class="kpi warn"><b>${Math.round(spindleRpm(110,10)).toLocaleString()}</b><span>Steel RPM</span></div><div class="kpi bad"><b>${Math.round(rSS).toLocaleString()}</b><span>SS304 RPM</span></div><div class="kpi"><b>${mrrCm3Min(feedMmMin(rAl,3,0.08),2,5).toFixed(1)}</b><span>Al MRR cm³/min</span></div>`;
+const W = 680, H = 220, sy = scale(0, 16000, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.materials.forEach((m, i) => {
+  const rpm = spindleRpm(m.vc, 10), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(rpm)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(rpm))), rx: 3, fill: COL.teal }, g);
+  text(g, x + 23, 198, m.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(rpm)) - 5, `${Math.round(rpm/100)/10}k`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Material</th><th class="n">V_c (m/min)</th><th class="n">RPM (10mm)</th><th class="n">Feed mm/min</th><th class="n">MRR cm³/min</th></tr></thead><tbody>` + data.materials.map(m => {
+  const rpm = spindleRpm(m.vc, 10), f = feedMmMin(rpm, 3, m.fz);
+  return `<tr><td>${m.name}</td><td class="n">${m.vc}</td><td class="n">${Math.round(rpm).toLocaleString()}</td><td class="n">${Math.round(f).toLocaleString()}</td><td class="n">${mrrCm3Min(f,2,5).toFixed(1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "num": 977,
+    "slug": "pasteurization-thermal-death-d-z-value",
+    "title": "Pasteurization D & z Math: Why 15 Seconds at 72 °C Beats 30 Min",
+    "question": "How can flashing milk to 72 °C for just 15 seconds kill the exact same microbes as simmering at 63 °C for 30 minutes?",
+    "parent": "FarmToTableAtlas",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "processes": [
+    {
+      "name": "LTLT Vat (63 °C, 30 min)",
+      "tempC": 63,
+      "sec": 1800
+    },
+    {
+      "name": "HTST Milk (72 °C, 15 s)",
+      "tempC": 72,
+      "sec": 15
+    },
+    {
+      "name": "Higher HTST (78 °C, 2 s)",
+      "tempC": 78,
+      "sec": 2
+    },
+    {
+      "name": "ESL Milk (125 °C, 2 s)",
+      "tempC": 125,
+      "sec": 2
+    },
+    {
+      "name": "UHT Sterile (135 °C, 2 s)",
+      "tempC": 135,
+      "sec": 2
+    }
+  ]
+}

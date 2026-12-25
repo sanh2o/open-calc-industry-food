@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 972,
+    "slug": "cnc-milling-chip-load-spindle-rpm-feed",
+    "title": "CNC Milling Speeds & Feeds: The Sweet Spot Before Rubbing",
+    "question": "Why does running a spinning CNC end-mill TOO slowly ruin the bit just as fast as slamming it too hard?",
+    "parent": "ManufacturingAtlas",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "materials": [
+    {
+      "name": "Aluminum 6061 (HSS/carb)",
+      "vc": 250,
+      "fz": 0.08
+    },
+    {
+      "name": "Hardwood / MDF",
+      "vc": 450,
+      "fz": 0.15
+    },
+    {
+      "name": "Acrylic / HDPE",
+      "vc": 200,
+      "fz": 0.1
+    },
+    {
+      "name": "Brass / Bronze",
+      "vc": 150,
+      "fz": 0.06
+    },
+    {
+      "name": "Mild steel (1018)",
+      "vc": 110,
+      "fz": 0.05
+    },
+    {
+      "name": "Stainless 304",
+      "vc": 60,
+      "fz": 0.04
+    }
+  ]
+}

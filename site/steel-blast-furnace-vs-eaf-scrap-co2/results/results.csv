@@ -1,0 +1,7 @@
+name,process,mwh
+"Coal BF-BOF (global avg)",2.1,0.15
+"BF-BOF + 30% scrap",1.6,0.2
+"Natural gas DRI + EAF",0.9,0.65
+"Scrap EAF (coal grid)",0.08,0.55
+"Scrap EAF (clean grid)",0.08,0.55
+"Green H₂-DRI + EAF",0.06,3.5

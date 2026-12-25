@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Steel Carbon Ladder: Blast Furnace vs. Electric Scrap vs. Green H₂</title>
+<meta name="description" content="How much CO₂ vanishes when you melt recycled scrap in an Electric Arc Furnace instead of burning coal with iron ore?">
+<meta property="og:title" content="Steel Carbon Ladder: Blast Furnace vs. Electric Scrap vs. Green H₂">
+<meta property="og:description" content="How much CO₂ vanishes when you melt recycled scrap in an Electric Arc Furnace instead of burning coal with iron ore?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #978 · Manufacturing Physics, Materials, Food Science &amp; Reliability · ManufacturingEnergy · GLOBAL · IN · CN · US</div>
+  <h1>How much CO₂ vanishes when you melt recycled scrap in an Electric Arc Furnace instead of burning coal with iron ore?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total emissions (t CO₂ per metric ton crude steel) at 0.40 t/MWh grid (except row 4 = 0.80, row 5 = 0.05)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Green H₂-DRI needs ~3.5 MWh/t of clean electricity — so grid carbon intensity flips it from hero to villain!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Process CO₂, power draw (MWh/t), and total intensity</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice the crossover! Because green hydrogen steel needs <strong>~3.5 MWh per ton</strong>, plugging H₂-DRI into an 800 g/kWh coal grid actually emits <strong>MORE CO₂ (2.86 t/t)</strong> than an old-fashioned blast furnace!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Scrap EAF</strong> on clean power cuts CO₂ by <strong>~84%</strong>.</li><li><strong>H₂-DRI</strong> requires clean grids first — coal power makes it worse than BF-BOF!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { steelCo2Tons, blendedSteelCo2 } from './js/model.js';
+renderChrome({"brandMain": "t CO₂ / t steel", "brandSub": "Steel Decarb", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const bof = steelCo2Tons(2.1, 0.15, 0.4), eafClean = steelCo2Tons(0.08, 0.55, 0.05), h2Dirty = steelCo2Tons(0.06, 3.5, 0.6), h2Clean = steelCo2Tons(0.06, 3.5, 0.03);
+document.getElementById('thesis').innerHTML = `Classic <strong>BF-BOF blast furnaces</strong> emit <strong>${bof.toFixed(2)} t CO₂/t</strong>. Recycled <strong>scrap EAF</strong> on clean power crashes to <strong>${eafClean.toFixed(2)} t/t</strong> — while <strong>green H₂-DRI</strong> shines at <strong>${h2Clean.toFixed(2)} t/t</strong> on clean renewables, yet shoots to <strong>${h2Dirty.toFixed(2)} t/t</strong> on a coal-heavy grid!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${bof.toFixed(2)} t</b><span>BF-BOF coal</span></div><div class="kpi warn"><b>${steelCo2Tons(0.90,0.65,0.4).toFixed(2)} t</b><span>Gas DRI+EAF</span></div><div class="kpi good"><b>${eafClean.toFixed(2)} t</b><span>Clean scrap EAF</span></div><div class="kpi good"><b>${h2Clean.toFixed(2)} t</b><span>Clean H₂-DRI</span></div>`;
+const W = 680, H = 220, sy = scale(0, 2.5, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const grids = [0.4, 0.4, 0.4, 0.8, 0.05, 0.03];
+data.routes.forEach((r, i) => {
+  const co2 = steelCo2Tons(r.process, r.mwh, grids[i]), x = 52 + i * 102;
+  svg('rect', { x, y: sy(co2), width: 46, height: Math.max(2, 180 - sy(co2)), rx: 3, fill: co2 > 1.0 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, r.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(co2) - 5, `${co2.toFixed(2)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Route</th><th class="n">Direct CO₂</th><th class="n">MWh/t</th><th class="n">Grid</th><th class="n">Total t/t</th></tr></thead><tbody>` + data.routes.map((r,i) => `<tr><td>${r.name}</td><td class="n">${r.process.toFixed(2)}</td><td class="n">${r.mwh.toFixed(2)}</td><td class="n">${grids[i].toFixed(2)}</td><td class="n">${steelCo2Tons(r.process,r.mwh,grids[i]).toFixed(2)} t</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 974,
+    "slug": "six-sigma-cpk-process-capability-dpmo",
+    "title": "Six Sigma Cpk: Why Off-Center Processes Explode Defects",
+    "question": "If a factory’s variation fits comfortably inside tolerance (±6σ), how catastrophically do defects jump when the mean drifts just 1.5σ?",
+    "parent": "ManufacturingAtlas",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "name": "Cpk = 0.67 (2σ)",
+      "cpk": 0.67
+    },
+    {
+      "name": "Cpk = 1.00 (3σ)",
+      "cpk": 1.0
+    },
+    {
+      "name": "Cpk = 1.33 (4σ)",
+      "cpk": 1.33
+    },
+    {
+      "name": "Cpk = 1.50 (4.5σ)",
+      "cpk": 1.5
+    },
+    {
+      "name": "Cpk = 1.67 (5σ)",
+      "cpk": 1.67
+    },
+    {
+      "name": "Cpk = 2.00 (6σ!)",
+      "cpk": 2.0
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Assembly-Line Balancing: How One Slow Station Taxes Everyone</title>
+<meta name="description" content="Shift work off Station 3 onto Stations 1 &amp; 2 (total work stays 150 s!)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #980 · Manufacturing Physics, Materials, Food Science &amp; Reliability</div>
+  <h1>Shift work off Station 3 onto Stations 1 &amp; 2 (total work stays 150 s!)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Station 3 bottleneck (s) <span class="v" id="l-3"></span></label><input id="r-3" type="range" min="30" max="80" step="2" value="44"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Station cycle times vs. bottleneck line (dashed)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cycleTime, lineBalanceEff, balanceLossPct, unitsPerHour } from './js/model.js';
+renderChrome({"brandMain": "η = Σtᵢ / (N · C)", "brandSub": "Line Balance", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const r3=document.getElementById('r-3');
+function render() {
+  const s3=+r3.value, rem=150-s3, avg=rem/4;
+  const times=[avg, avg, s3, avg, avg];
+  const c=cycleTime(times), ef=lineBalanceEff(times)*100, uph=unitsPerHour(times);
+  document.getElementById('l-3').textContent=`${s3} s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${ef<75?'bad':'good'}"><b>${ef.toFixed(1)}%</b><span>Balance eff.</span></div><div class="kpi warn"><b>${Math.round(uph)} / hr</b><span>Line output</span></div><div class="kpi bad"><b>${(100-ef).toFixed(1)}%</b><span>Idle loss</span></div><div class="kpi"><b>${c} s</b><span>Takt / cycle</span></div>`;
+  document.getElementById('cc-note').textContent = `Moving just 10 s of work off the bottleneck into idle neighbors speeds up ALL 5 workers immediately!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sy=scale(0,85,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:48,y1:sy(c),x2:W-20,y2:sy(c),stroke:COL.terra,'stroke-dasharray':'4 3'},g);
+  times.forEach((t,i)=>{
+    const x=65+i*92;
+    svg('rect',{x,y:sy(t),width:52,height:Math.max(2,145-sy(t)),rx:3,fill:i===2?COL.terra:COL.teal},g);
+    text(g,x+26,165,`Stn ${i+1}`,{'text-anchor':'middle','font-size':10});
+    text(g,x+26,sy(t)-4,`${t.toFixed(0)}s`,{'text-anchor':'middle','font-size':10});
+  });
+}
+[r3].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

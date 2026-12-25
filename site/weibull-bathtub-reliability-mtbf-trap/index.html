@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Weibull Bathtub Curve: Why MTBF Lies About Wear-Out</title>
+<meta name="description" content="Why can two bearings BOTH boast a 10,000-hour average life — yet one dies early while the other drops dead together?">
+<meta property="og:title" content="The Weibull Bathtub Curve: Why MTBF Lies About Wear-Out">
+<meta property="og:description" content="Why can two bearings BOTH boast a 10,000-hour average life — yet one dies early while the other drops dead together?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #971 · Manufacturing Physics, Materials, Food Science &amp; Reliability · ManufacturingAtlas · GLOBAL · US · JP · DE</div>
+  <h1>Why can two bearings BOTH boast a 10,000-hour average life — yet one dies early while the other drops dead together?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>B10 life (hours until 10% fail!) for η = 10,000 hr across β shapes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Same scale η = 10,000 hr, yet B10 leaps from 111 hours (β=0.5) to 6,874 hours (β=6.0) — a 62× jump!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Reliability at 5,000 hr, B10 life, and failure-mode regime</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That single shape parameter β tells maintenance teams EVERYTHING: if β < 1, burn-in screening saves you; if β = 1, run to failure; if β > 2, scheduled replacement right before B10 saves you!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>At <strong>t = η</strong>, exact <strong>63.2%</strong> have failed for ANY shape β.</li><li><strong>B10 life</strong> exposes infant mortality that averages completely hide.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { weibullR, weibullHazard, b10Life } from './js/model.js';
+renderChrome({"brandMain": "R(t) = e^(−(t/η)^β)", "brandSub": "Weibull Hazard", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const b05 = b10Life(10000, 0.5), b35 = b10Life(10000, 3.5), b60 = b10Life(10000, 6.0);
+document.getElementById('thesis').innerHTML = `Hold characteristic life flat at <strong>η = 10,000 hr</strong>! With infant mortality (<strong>β=0.5</strong>), 10% die by just <strong>${Math.round(b05)} hours</strong>! With sharp wear-out (<strong>β=6.0</strong>), B10 leaps <strong>${Math.round(b60/b05)}×</strong> to <strong>${Math.round(b60).toLocaleString()} hours</strong> — then the whole batch crashes together!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${Math.round(b05)} hr</b><span>B10 (β=0.5)</span></div><div class="kpi warn"><b>${Math.round(b10Life(10000,1))} hr</b><span>B10 (β=1.0)</span></div><div class="kpi good"><b>${Math.round(b35).toLocaleString()} hr</b><span>B10 (β=3.5)</span></div><div class="kpi good"><b>${Math.round(b60).toLocaleString()} hr</b><span>B10 (β=6.0)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 8000, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.modes.forEach((m, i) => {
+  const b = b10Life(m.eta, m.beta), x = 52 + i * 102;
+  svg('rect', { x, y: sy(b), width: 46, height: Math.max(2, 180 - sy(b)), rx: 3, fill: m.beta < 1 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `β=${m.beta}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(b) - 5, `${Math.round(b)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Mode</th><th class="n">β</th><th class="n">R(5,000 hr)</th><th class="n">R(10,000 hr)</th><th class="n">B10 Life</th></tr></thead><tbody>` + data.modes.map(m => `<tr><td>${m.name}</td><td class="n">${m.beta}</td><td class="n">${(weibullR(5000,m.eta,m.beta)*100).toFixed(1)}%</td><td class="n">${(weibullR(10000,m.eta,m.beta)*100).toFixed(1)}%</td><td class="n">${Math.round(b10Life(m.eta,m.beta)).toLocaleString()} hr</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

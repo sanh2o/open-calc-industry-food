@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 971,
+    "slug": "weibull-bathtub-reliability-mtbf-trap",
+    "title": "The Weibull Bathtub Curve: Why MTBF Lies About Wear-Out",
+    "question": "Why can two bearings BOTH boast a 10,000-hour average life — yet one dies early while the other drops dead together?",
+    "parent": "ManufacturingAtlas",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "DE"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    {
+      "name": "Infant mortality (β=0.5)",
+      "beta": 0.5,
+      "eta": 10000
+    },
+    {
+      "name": "Early defect (β=0.8)",
+      "beta": 0.8,
+      "eta": 10000
+    },
+    {
+      "name": "Random constant (β=1.0)",
+      "beta": 1.0,
+      "eta": 10000
+    },
+    {
+      "name": "Fatigue start (β=1.8)",
+      "beta": 1.8,
+      "eta": 10000
+    },
+    {
+      "name": "Bearing wear-out (β=3.5)",
+      "beta": 3.5,
+      "eta": 10000
+    },
+    {
+      "name": "Sudden cliff (β=6.0)",
+      "beta": 6.0,
+      "eta": 10000
+    }
+  ]
+}

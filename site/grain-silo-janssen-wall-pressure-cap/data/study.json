@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 976,
+    "slug": "grain-silo-janssen-wall-pressure-cap",
+    "title": "The Janssen Effect: Why Grain Silo Floors Don’t Crush",
+    "question": "If you fill a 40-meter tall grain silo, why doesn’t the floor carry 40 meters of crushing weight like a water tank?",
+    "parent": "FarmToTableAtlas",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "depths": [
+    {
+      "name": "Top (0 m)",
+      "z": 0
+    },
+    {
+      "name": "Shallow (5 m)",
+      "z": 5
+    },
+    {
+      "name": "Mid (10 m)",
+      "z": 10
+    },
+    {
+      "name": "Deep (20 m)",
+      "z": 20
+    },
+    {
+      "name": "Tall (30 m)",
+      "z": 30
+    },
+    {
+      "name": "Very tall (40 m)",
+      "z": 40
+    }
+  ]
+}

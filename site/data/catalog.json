@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (74)",
-  "count": 74,
+  "title": "Manufacturing, Food & Supply Studies (84)",
+  "count": 84,
   "studies": [
     {
       "num": 141,
@@ -1863,6 +1863,274 @@
         "US"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 971,
+      "slug": "weibull-bathtub-reliability-mtbf-trap",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "The Weibull Bathtub Curve: Why MTBF Lies About Wear-Out",
+      "question": "Why can two bearings BOTH boast a 10,000-hour average life — yet one dies early while the other drops dead together?",
+      "hook": "Weibull shape β defines the failure personality! β = 0.5 = infant mortality (hazard falls with",
+      "key_stat": "Weibull shape β defines the failure personality! β = 0.5 = infant mortality (hazard falls with age!); β = 1.0 = random exponential (constant hazard); β = 3.5 = brutal wear-out cliff where survivors fail en masse!",
+      "blurb": "Exact Weibull survival R(t) and hazard-rate h(t) reliability calculator comparing infant mortality, random failure, and wear-out.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "DE"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 972,
+      "slug": "cnc-milling-chip-load-spindle-rpm-feed",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "CNC Milling Speeds & Feeds: The Sweet Spot Before Rubbing",
+      "question": "Why does running a spinning CNC end-mill TOO slowly ruin the bit just as fast as slamming it too hard?",
+      "hook": "Chip load per tooth f_z = Feed / (RPM × Flutes)! Too tiny (<0.015 mm) and the blade rubs &",
+      "key_stat": "Chip load per tooth f_z = Feed / (RPM × Flutes)! Too tiny (<0.015 mm) and the blade rubs & cooks instead of cutting clean chips; too huge and cutting torque snaps the carbide! Optimal RPM = 1,000·V_c / (π·D) matches surface speed to material.",
+      "blurb": "Exact CNC milling speeds-and-feeds calculator computing spindle RPM, chip load, and material removal rate (MRR).",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 973,
+      "slug": "cold-storage-q10-spoilage-shelf-life-day",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "Cold-Chain Q₁₀ Law: Why +10 °C Cuts Shelf Life in Thirds",
+      "question": "If fresh berries last 12 days at 2 °C, how fast do they turn to mush when left out on a 22 °C kitchen counter?",
+      "hook": "Biological spoilage obeys the Q₁₀ temperature coefficient (typically 2.5–3.5× per +10 °C)!",
+      "key_stat": "Biological spoilage obeys the Q₁₀ temperature coefficient (typically 2.5–3.5× per +10 °C)! Warming produce from 2 °C to 22 °C (Q₁₀ = 3.0) multiplies decay speed 9× — shrinking 12-day berries straight to 1.3 days!",
+      "blurb": "Exact Q₁₀ chemical-kinetics shelf-life calculator quantifying cold-chain breaks across fresh produce, milk, meat, and flowers.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 974,
+      "slug": "six-sigma-cpk-process-capability-dpmo",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "Six Sigma Cpk: Why Off-Center Processes Explode Defects",
+      "question": "If a factory’s variation fits comfortably inside tolerance (±6σ), how catastrophically do defects jump when the mean drifts just 1.5σ?",
+      "hook": "Process capability Cpk penalizes centering drift ruthlessly! A centered 6σ process (Cpk = 2.0)",
+      "key_stat": "Process capability Cpk penalizes centering drift ruthlessly! A centered 6σ process (Cpk = 2.0) produces just 2 defects per BILLION parts — drift the mean by 1.5σ (Cpk = 1.5) and defects jump 1,700× to 3.4 DPMO (and 1.0σ → 6,210 DPMO)!",
+      "blurb": "Exact normal-tail Cpk process capability calculator converting mean drift, standard deviation σ, and spec width into PPM defect rates.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "DE",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 975,
+      "slug": "injection-molding-cooling-time-thickness",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "Injection Molding: Why Double Wall Thickness Means 4× Cycle Time",
+      "question": "Why do plastic bottle caps and LEGO bricks obsess over millimeter-thin walls?",
+      "hook": "Thermal diffusion cools a plastic plate as t_cool ∝ s²! Doubling wall thickness from 2 mm → 4",
+      "key_stat": "Thermal diffusion cools a plastic plate as t_cool ∝ s²! Doubling wall thickness from 2 mm → 4 mm quadruples cooling time (4× slower press!) — explaining why thick plastic chunks are cored out with thin stiffening ribs!",
+      "blurb": "Exact 1D Fourier slab-cooling time calculator quantifying how wall thickness squared dominates injection-molding cycle time and cost.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "DE",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 976,
+      "slug": "grain-silo-janssen-wall-pressure-cap",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "The Janssen Effect: Why Grain Silo Floors Don’t Crush",
+      "question": "If you fill a 40-meter tall grain silo, why doesn’t the floor carry 40 meters of crushing weight like a water tank?",
+      "hook": "Unlike water, grain grains jam sideways against walls! Under Janssen’s 1895 equation, friction",
+      "key_stat": "Unlike water, grain grains jam sideways against walls! Under Janssen’s 1895 equation, friction supports almost ALL extra weight above height z ≈ 2·D! Inside a 6 m × 40 m wheat silo, the floor feels only ~27% of the hydrostatic column!",
+      "blurb": "Exact Janssen granular-pressure saturation calculator contrasting hydrostatic fluid weight against friction-supported grain silos.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 977,
+      "slug": "pasteurization-thermal-death-d-z-value",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "Pasteurization D & z Math: Why 15 Seconds at 72 °C Beats 30 Min",
+      "question": "How can flashing milk to 72 °C for just 15 seconds kill the exact same microbes as simmering at 63 °C for 30 minutes?",
+      "hook": "Thermal decimal-reduction time D shrinks 10× for every +z °C (z ≈ 5–7 °C for milk pathogens)!",
+      "key_stat": "Thermal decimal-reduction time D shrinks 10× for every +z °C (z ≈ 5–7 °C for milk pathogens)! Jumping from 63 °C → 72 °C (+9 °C, z=6.5 °C) speeds bacterial kill by 24× — while jumping to 135 °C UHT kills spores in ~2 seconds!",
+      "blurb": "Exact food-safety thermal-death-time (D-value / z-value / F-value) calculator linking temperature, hold seconds, and log₁₀ pathogen kill.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 978,
+      "slug": "steel-blast-furnace-vs-eaf-scrap-co2",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "Steel Carbon Ladder: Blast Furnace vs. Electric Scrap vs. Green H₂",
+      "question": "How much CO₂ vanishes when you melt recycled scrap in an Electric Arc Furnace instead of burning coal with iron ore?",
+      "hook": "Classic coal BF-BOF steelmaking emits ~2.0–2.3 t CO₂ per ton of steel! Melting scrap in an EAF",
+      "key_stat": "Classic coal BF-BOF steelmaking emits ~2.0–2.3 t CO₂ per ton of steel! Melting scrap in an EAF on clean power drops to ~0.35 t CO₂/t (84% lower!), and H₂-DRI ore reduction hits ~0.15 t CO₂/t on zero-carbon electricity!",
+      "blurb": "Process-route steel emissions calculator blending BF-BOF, scrap-EAF, gas-DRI, and green-H₂-DRI shares with grid carbon intensity.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CN",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 979,
+      "slug": "packaging-surface-to-volume-cube-tax",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "Single-Serve Packaging Tax: The 6/L Surface-to-Volume Law",
+      "question": "Why does a 10 mL hotel shampoo sachet burn 10× more plastic per liter than a 1 L family refill jug?",
+      "hook": "Surface area grows as V^(2/3), so packaging per liter shrinks strictly as V^(−1/3)! Cutting a 1",
+      "key_stat": "Surface area grows as V^(2/3), so packaging per liter shrinks strictly as V^(−1/3)! Cutting a 1 L jug down to 10 mL sachets (100× smaller!) multiplies plastic wrapper per liter by 100^(1/3) = 4.64× — and even higher with sealed-seam margins!",
+      "blurb": "Exact geometric cube-square surface-to-volume packaging efficiency calculator comparing sachets, cans, bottles, and bulk drums.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 980,
+      "slug": "assembly-line-takt-time-balancing-loss",
+      "chunk": 88,
+      "section": "BZ",
+      "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+      "title": "Assembly-Line Balancing: How One Slow Station Taxes Everyone",
+      "question": "If 5 factory stations total 150 seconds of work, why does ONE 42-second station force 29% idle waste across the whole line?",
+      "hook": "Line speed locks straight to the slowest station (cycle C = max tᵢ)! Efficiency η = Σtᵢ /",
+      "key_stat": "Line speed locks straight to the slowest station (cycle C = max tᵢ)! Efficiency η = Σtᵢ / (N·C): with [28, 25, 42, 30, 25] s (sum = 150 s), the 42 s bottleneck stretches total paid time to 210 s — wasting 60 s (28.6% idle loss) every single product!",
+      "blurb": "Exact assembly-line takt-time and balancing-loss calculator showing throughput limits and idle waste caused by a single bottleneck.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "DE",
+        "US"
+      ],
+      "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

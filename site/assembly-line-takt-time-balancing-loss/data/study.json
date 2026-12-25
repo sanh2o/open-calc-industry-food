@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "num": 980,
+    "slug": "assembly-line-takt-time-balancing-loss",
+    "title": "Assembly-Line Balancing: How One Slow Station Taxes Everyone",
+    "question": "If 5 factory stations total 150 seconds of work, why does ONE 42-second station force 29% idle waste across the whole line?",
+    "parent": "OperationsStudio",
+    "section": "BZ",
+    "section_name": "Manufacturing Physics, Materials, Food Science & Reliability",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lines": [
+    {
+      "name": "Balanced (30/30/30/30/30)",
+      "times": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "name": "Tight (29/31/30/30/30)",
+      "times": [
+        29,
+        31,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "name": "Moderate (28/25/36/31/30)",
+      "times": [
+        28,
+        25,
+        36,
+        31,
+        30
+      ]
+    },
+    {
+      "name": "Skewed (28/25/42/30/25)",
+      "times": [
+        28,
+        25,
+        42,
+        30,
+        25
+      ]
+    },
+    {
+      "name": "Severe (20/22/55/28/25)",
+      "times": [
+        20,
+        22,
+        55,
+        28,
+        25
+      ]
+    },
+    {
+      "name": "One monster (15/15/90/15/15)",
+      "times": [
+        15,
+        15,
+        90,
+        15,
+        15
+      ]
+    }
+  ]
+}
