@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1075,
+    "slug": "ore-grade-dilution-energy-per-ton-copper",
+    "title": "Copper Ore Dilution: Why 0.5% Ore Moves 200 Tons of Rock per Ton Metal",
+    "question": "As mines dig through lower-grade copper deposits (2% → 0.4%), why does grinding electricity shoot straight to the sky?",
+    "parent": "SubsurfaceQuarry",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "CL",
+      "PE",
+      "AU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "grades": [
+    {
+      "name": "Historic rich (4.0%)",
+      "gradePct": 4.0
+    },
+    {
+      "name": "1950s mine (2.0%)",
+      "gradePct": 2.0
+    },
+    {
+      "name": "Good modern (1.0%)",
+      "gradePct": 1.0
+    },
+    {
+      "name": "Global avg (0.6%)",
+      "gradePct": 0.6
+    },
+    {
+      "name": "Low porphyry (0.4%)",
+      "gradePct": 0.4
+    },
+    {
+      "name": "Marginal future (0.25%)",
+      "gradePct": 0.25
+    }
+  ]
+}

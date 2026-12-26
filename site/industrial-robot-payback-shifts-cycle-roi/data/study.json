@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1076,
+    "slug": "industrial-robot-payback-shifts-cycle-roi",
+    "title": "Industrial Robot Payback: Why 3-Shift Factories Beat 1-Shift by 3×",
+    "question": "If an integrated $180k robot arm replaces one workstation at $25/hr labor, how dramatically does shift count flip payback?",
+    "parent": "RobotAtlas",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "configs": [
+    {
+      "name": "1 shift, $12/hr (low-wage)",
+      "shifts": 1,
+      "wage": 12
+    },
+    {
+      "name": "2 shifts, $12/hr",
+      "shifts": 2,
+      "wage": 12
+    },
+    {
+      "name": "1 shift, $25/hr (mid)",
+      "shifts": 1,
+      "wage": 25
+    },
+    {
+      "name": "2 shifts, $25/hr",
+      "shifts": 2,
+      "wage": 25
+    },
+    {
+      "name": "3 shifts, $25/hr (auto)",
+      "shifts": 3,
+      "wage": 25
+    },
+    {
+      "name": "3 shifts, $45/hr (EU/US)",
+      "shifts": 3,
+      "wage": 45
+    }
+  ]
+}

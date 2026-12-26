@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1074,
+    "slug": "beer-brewing-sugar-fermentation-abv-gravity",
+    "title": "Fermentation Stoichiometry: How Sugar Turns Into Alcohol & CO₂",
+    "question": "Why does turning 100 g of glucose into beer yield ~51 g ethanol and ~49 g CO₂ gas — and how does a floating glass hydrometer read exact ABV?",
+    "parent": "FarmToTableAtlas",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "styles": [
+    {
+      "name": "Session lager",
+      "og": 1.038,
+      "fg": 1.008
+    },
+    {
+      "name": "Classic pale ale",
+      "og": 1.052,
+      "fg": 1.012
+    },
+    {
+      "name": "West Coast IPA",
+      "og": 1.066,
+      "fg": 1.012
+    },
+    {
+      "name": "Belgian Tripel",
+      "og": 1.084,
+      "fg": 1.014
+    },
+    {
+      "name": "Imperial Stout",
+      "og": 1.102,
+      "fg": 1.024
+    },
+    {
+      "name": "Dry wine / cider",
+      "og": 1.095,
+      "fg": 0.996
+    }
+  ]
+}

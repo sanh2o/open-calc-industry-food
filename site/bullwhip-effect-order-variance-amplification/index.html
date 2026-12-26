@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Bullwhip Effect: Why a 5% Retail Wobble Shakes Factories 4×</title>
+<meta name="description" content="If shoppers only swing orders slightly week to week, why do upstream factories whip between idle shutdowns and frantic overtime?">
+<meta property="og:title" content="The Bullwhip Effect: Why a 5% Retail Wobble Shakes Factories 4×">
+<meta property="og:description" content="If shoppers only swing orders slightly week to week, why do upstream factories whip between idle shutdowns and frantic overtime?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1071 · Materials, Stoichiometry, Automation &amp; Food Systems II · BullwhipLedger · GLOBAL · US · CN · IN</div>
+  <h1>If shoppers only swing orders slightly week to week, why do upstream factories whip between idle shutdowns and frantic overtime?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Order-variance amplification across 1 → 4 supply-chain tiers (lower bound!)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because multipliers compound across every echelon, sharing live POS demand cuts whip dramatically!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Tiers, lead time L, window p, variance multiplier, and std-dev multiplier</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Zero panic buying required! Pure rational moving-average forecasting paired with finite shipping lead times mathematically forces upstream swings to amplify!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>1 + 2L/p + 2L²/p²</strong> hits <strong>5.0× per tier</strong> when L = p.</li><li>Cutting lead time <strong>L</strong> beats tweaking forecasts every time.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { tierVarianceMult, chainVarianceMult, chainStdMult } from './js/model.js';
+renderChrome({"brandMain": "Var_ord / Var_dem ≥ 1 + 2L/p + 2L²/p²", "brandSub": "Bullwhip Effect", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const v1 = chainVarianceMult(1, 2, 8), v4 = chainVarianceMult(4, 4, 6), v1Big = tierVarianceMult(4, 4);
+document.getElementById('thesis').innerHTML = `Under moving-average forecasting, every handoff multiplies order variance by at least <strong>1 + 2L/p + 2L²/p²</strong>! A fast direct shop sees just <strong>${v1.toFixed(2)}×</strong> wobble — across <strong>4 slow tiers (L=4, p=6)</strong> variance explodes <strong>${v4.toFixed(0)}×</strong> (<strong>${chainStdMult(4,4,6).toFixed(1)}× wider swings!</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${v1.toFixed(2)}×</b><span>1-tier D2C var</span></div><div class="kpi warn"><b>${v1Big.toFixed(1)}×</b><span>1 tier (L=p=4)</span></div><div class="kpi bad"><b>${v4.toFixed(0)}×</b><span>4-tier global var</span></div><div class="kpi bad"><b>${chainStdMult(4,4,6).toFixed(1)}×</b><span>4-tier swing σ</span></div>`;
+const W = 680, H = 220, sy = scale(0, 120, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.chains.forEach((ch, i) => {
+  const vm = chainVarianceMult(ch.tiers, ch.l, ch.p), x = 60 + i * 120;
+  svg('rect', { x, y: sy(Math.min(120, vm)), width: 52, height: Math.max(2, 180 - sy(Math.min(120, vm))), rx: 3, fill: vm > 10 ? COL.terra : COL.teal }, g);
+  text(g, x + 26, 198, ch.name.split(' (')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 26, sy(Math.min(120, vm)) - 5, `${vm.toFixed(1)}×`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Chain</th><th class="n">Tiers k</th><th class="n">L / p</th><th class="n">Var mult</th><th class="n">Std-dev σ mult</th></tr></thead><tbody>` + data.chains.map(ch => `<tr><td>${ch.name}</td><td class="n">${ch.tiers}</td><td class="n">${ch.l} / ${ch.p}</td><td class="n">${chainVarianceMult(ch.tiers,ch.l,ch.p).toFixed(1)}×</td><td class="n">${chainStdMult(ch.tiers,ch.l,ch.p).toFixed(2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

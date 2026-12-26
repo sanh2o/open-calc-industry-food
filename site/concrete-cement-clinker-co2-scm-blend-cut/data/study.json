@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "num": 1077,
+    "slug": "concrete-cement-clinker-co2-scm-blend-cut",
+    "title": "Cement CO₂ Chemistry: Why 60% Comes From Limestone, Not Fuel",
+    "question": "If you powered a cement kiln with 100% solar electricity tomorrow, why would over HALF of concrete's CO₂ still pour out the chimney?",
+    "parent": "ManufacturingAtlas",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "blends": [
+    {
+      "name": "Pure OPC (95% clinker)",
+      "clinkerFrac": 0.95,
+      "note": "CEM I baseline"
+    },
+    {
+      "name": "PPC fly-ash (70%)",
+      "clinkerFrac": 0.7,
+      "note": "Common India blend"
+    },
+    {
+      "name": "LC3 clay (50%)",
+      "clinkerFrac": 0.5,
+      "note": "Limestone calcined clay"
+    },
+    {
+      "name": "Slag CEM III (35%)",
+      "clinkerFrac": 0.35,
+      "note": "Low-carbon marine"
+    },
+    {
+      "name": "Zero-fuel OPC (95%)",
+      "clinkerFrac": 0.95,
+      "note": "Clean kiln limit"
+    }
+  ]
+}

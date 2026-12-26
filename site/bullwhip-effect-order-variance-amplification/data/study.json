@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1071,
+    "slug": "bullwhip-effect-order-variance-amplification",
+    "title": "The Bullwhip Effect: Why a 5% Retail Wobble Shakes Factories 4×",
+    "question": "If shoppers only swing orders slightly week to week, why do upstream factories whip between idle shutdowns and frantic overtime?",
+    "parent": "BullwhipLedger",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "chains": [
+    {
+      "name": "1 tier (direct D2C)",
+      "tiers": 1,
+      "l": 2,
+      "p": 8
+    },
+    {
+      "name": "2 tiers (fast)",
+      "tiers": 2,
+      "l": 2,
+      "p": 6
+    },
+    {
+      "name": "2 tiers (standard)",
+      "tiers": 2,
+      "l": 4,
+      "p": 6
+    },
+    {
+      "name": "3 tiers (slow)",
+      "tiers": 3,
+      "l": 4,
+      "p": 6
+    },
+    {
+      "name": "4 tiers (global)",
+      "tiers": 4,
+      "l": 4,
+      "p": 6
+    }
+  ]
+}

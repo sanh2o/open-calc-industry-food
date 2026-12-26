@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Industrial Robot Payback: Why 3-Shift Factories Beat 1-Shift by 3×</title>
+<meta name="description" content="If an integrated $180k robot arm replaces one workstation at $25/hr labor, how dramatically does shift count flip payback?">
+<meta property="og:title" content="Industrial Robot Payback: Why 3-Shift Factories Beat 1-Shift by 3×">
+<meta property="og:description" content="If an integrated $180k robot arm replaces one workstation at $25/hr labor, how dramatically does shift count flip payback?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1076 · Materials, Stoichiometry, Automation &amp; Food Systems II · RobotAtlas · GLOBAL · DE · JP · IN</div>
+  <h1>If an integrated $180k robot arm replaces one workstation at $25/hr labor, how dramatically does shift count flip payback?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Simple payback (years, capped 12) for a $180k integrated robot cell ($12k/yr opex)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Dashed line marks typical 2.5-year corporate CFO capex hurdle!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Shift count, hourly wage, net annual savings, and payback years ($180k cell)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Integration — grippers, safety cages, vision, programming — typically costs 3× to 4× the bare robot arm itself, which is why small high-mix shops stay human far longer!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>1 shift → 3 shifts @ $25/hr</strong> slashes $180k payback from <strong>4.7 → 1.3 yrs</strong>.</li><li><strong>Integration + tooling</strong> usually dwarfs bare arm cost.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { annualNetSavings, paybackYears } from './js/model.js';
+renderChrome({"brandMain": "Payback = CapEx / (Shifts·W)", "brandSub": "Robot ROI", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const p1 = paybackYears(180000, 1, 25, 12000), p3 = paybackYears(180000, 3, 25, 12000), pLow = paybackYears(180000, 1, 12, 12000);
+document.getElementById('thesis').innerHTML = `Robot depreciation runs on the calendar — labor runs on the clock! At <strong>$25/hr fully loaded</strong>, a <strong>$180k cell</strong> takes <strong>${p1.toFixed(1)} years</strong> on 1 shift (fails CFO hurdle!), yet snaps down to <strong>${p3.toFixed(2)} years</strong> on 3 shifts!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${pLow.toFixed(1)} yr</b><span>1 shift, $12/hr</span></div><div class="kpi warn"><b>${p1.toFixed(1)} yr</b><span>1 shift, $25/hr</span></div><div class="kpi good"><b>${p3.toFixed(2)} yr</b><span>3 shifts, $25/hr</span></div><div class="kpi good"><b>${paybackYears(180000,3,45,12000).toFixed(2)} yr</b><span>3 shifts, $45/hr</span></div>`;
+const W = 680, H = 220, sy = scale(0, 12, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(2.5), x2: W - 20, y2: sy(2.5), stroke: COL.teal, 'stroke-dasharray': '4 3' }, g);
+data.configs.forEach((cf, i) => {
+  const py = paybackYears(180000, cf.shifts, cf.wage, 12000), x = 52 + i * 102;
+  svg('rect', { x, y: sy(Math.min(12, py)), width: 46, height: Math.max(2, 180 - sy(Math.min(12, py))), rx: 3, fill: py > 2.5 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${cf.shifts}s/$${cf.wage}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(Math.min(12, py)) - 5, `${py.toFixed(1)}y`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Configuration</th><th class="n">Net $/yr</th><th class="n">Payback</th><th class="n">2.5y gate</th></tr></thead><tbody>` + data.configs.map(cf => {
+  const py = paybackYears(180000, cf.shifts, cf.wage, 12000);
+  return `<tr><td>${cf.name}</td><td class="n">$${annualNetSavings(cf.shifts,cf.wage,12000).toLocaleString()}</td><td class="n">${py.toFixed(2)} yr</td><td>${py<=2.5?'PASS':'Slow'}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

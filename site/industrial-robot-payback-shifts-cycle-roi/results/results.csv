@@ -1,0 +1,7 @@
+name,shifts,wage
+"1 shift, $12/hr (low-wage)",1,12
+"2 shifts, $12/hr",2,12
+"1 shift, $25/hr (mid)",1,25
+"2 shifts, $25/hr",2,25
+"3 shifts, $25/hr (auto)",3,25
+"3 shifts, $45/hr (EU/US)",3,45

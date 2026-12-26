@@ -1,0 +1,6 @@
+name,tOut,tIn,cop
+"North Sea chill (15°→2°C)",15,2,2.4
+"Temperate frozen (20°→−20°C)",20,-20,1.7
+"Tropical chill (35°→4°C)",35,4,2.2
+"Red Sea frozen (42°→−20°C)",42,-20,1.4
+"Ultra-cold tuna (35°→−60°C)",35,-60,0.9

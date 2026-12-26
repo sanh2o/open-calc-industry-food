@@ -1,0 +1,6 @@
+name,clinkerFrac,note
+"Pure OPC (95% clinker)",0.95,"CEM I baseline"
+"PPC fly-ash (70%)",0.7,"Common India blend"
+"LC3 clay (50%)",0.5,"Limestone calcined clay"
+"Slag CEM III (35%)",0.35,"Low-carbon marine"
+"Zero-fuel OPC (95%)",0.95,"Clean kiln limit"

@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Reefer Containers: Keeping Ice Cream at −20°C Across a 40°C Ocean</title>
+<meta name="description" content="Vary ambient deck temperature, setpoint, and insulation UA">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1078 · Materials, Stoichiometry, Automation &amp; Food Systems II</div>
+  <h1>Vary ambient deck temperature, setpoint, and insulation UA</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Ambient temp (°C) <span class="v" id="l-o"></span></label><input id="r-o" type="range" min="0" max="50" step="2" value="38"></div>
+<div class="ctl"><label>Cargo setpoint (°C) <span class="v" id="l-i"></span></label><input id="r-i" type="range" min="-40" max="10" step="2" value="-20"></div>
+<div class="ctl"><label>Insulation UA (W/K) <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="30" max="90" step="5" value="56"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Daily electricity (kWh/day) vs. cargo setpoint (−40°C → +10°C)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { heatLeakKw, compressorKw, dailyKwh } from './js/model.js';
+renderChrome({"brandMain": "Q = U·A·ΔT / COP", "brandSub": "Reefer Heat Leak", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ro=document.getElementById('r-o'), ri=document.getElementById('r-i'), ru=document.getElementById('r-u');
+function render() {
+  const o=+ro.value, i=+ri.value, u=+ru.value;
+  const cop=Math.max(0.8, 2.3 + 0.03*i);
+  const lk=heatLeakKw(o,i,u), kw=compressorKw(o,i,cop,u), kwh=kw*24;
+  document.getElementById('l-o').textContent=`${o}°C`; document.getElementById('l-i').textContent=`${i}°C`; document.getElementById('l-u').textContent=`${u} W/K`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${kwh>60?'bad':'good'}"><b>${kwh.toFixed(1)} kWh</b><span>Per 24 hours</span></div><div class="kpi warn"><b>${lk.toFixed(2)} kW</b><span>Heat leak</span></div><div class="kpi"><b>${cop.toFixed(2)}</b><span>Est. COP</span></div><div class="kpi"><b>${Math.round(kwh*20).toLocaleString()} kWh</b><span>20-day voyage</span></div>`;
+  document.getElementById('cc-note').textContent = `A worn door gasket doubles UA quietly — wasting thousands of kWh across a single trans-ocean voyage!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(-40,10,48,W-20), sy=scale(0,Math.max(100,dailyKwh(o,-40,1.1,u)*1.1),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let pt=''; for(let tx=-40;tx<=10;tx+=2){const cx=Math.max(0.8,2.3+0.03*tx); pt+=`${tx===-40?'M':'L'}${sx(tx)},${sy(dailyKwh(o,tx,cx,u))}`;}
+  svg('path',{d:pt,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(i),cy:sy(kwh),r:5.5,fill:COL.teal},g);
+  text(g,W/2,155,'Cargo setpoint temperature (−40°C → +10°C)',{'text-anchor':'middle','font-size':10});
+}
+[ro,ri,ru].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

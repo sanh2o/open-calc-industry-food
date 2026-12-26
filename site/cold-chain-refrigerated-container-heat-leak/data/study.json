@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1078,
+    "slug": "cold-chain-refrigerated-container-heat-leak",
+    "title": "Reefer Containers: Keeping Ice Cream at −20°C Across a 40°C Ocean",
+    "question": "How many kilowatts does a 40-foot refrigerated shipping container burn nonstop just fighting tropical heat leaking through its walls?",
+    "parent": "WarehouseSim",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "NL"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "routes": [
+    {
+      "name": "North Sea chill (15°→2°C)",
+      "tOut": 15,
+      "tIn": 2,
+      "cop": 2.4
+    },
+    {
+      "name": "Temperate frozen (20°→−20°C)",
+      "tOut": 20,
+      "tIn": -20,
+      "cop": 1.7
+    },
+    {
+      "name": "Tropical chill (35°→4°C)",
+      "tOut": 35,
+      "tIn": 4,
+      "cop": 2.2
+    },
+    {
+      "name": "Red Sea frozen (42°→−20°C)",
+      "tOut": 42,
+      "tIn": -20,
+      "cop": 1.4
+    },
+    {
+      "name": "Ultra-cold tuna (35°→−60°C)",
+      "tOut": 35,
+      "tIn": -60,
+      "cop": 0.9
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1073,
+    "slug": "oee-overall-equipment-effectiveness-product",
+    "title": "OEE Multiplication: Why Three '85%' Scores Equal Only 61%",
+    "question": "If a factory line feels 'pretty good' at 85% uptime, 85% speed, and 85% good parts, why is nearly 40% of capacity actually vanished?",
+    "parent": "ManufacturingAtlas",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "plants": [
+    {
+      "name": "Struggling shop",
+      "a": 0.72,
+      "p": 0.75,
+      "q": 0.9
+    },
+    {
+      "name": "Typical plant",
+      "a": 0.85,
+      "p": 0.85,
+      "q": 0.95
+    },
+    {
+      "name": "All-85% illusion",
+      "a": 0.85,
+      "p": 0.85,
+      "q": 0.85
+    },
+    {
+      "name": "Lean improving",
+      "a": 0.9,
+      "p": 0.9,
+      "q": 0.97
+    },
+    {
+      "name": "World-class TPM",
+      "a": 0.9,
+      "p": 0.95,
+      "q": 0.995
+    }
+  ]
+}

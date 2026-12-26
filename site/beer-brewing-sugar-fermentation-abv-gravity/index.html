@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Fermentation Stoichiometry: How Sugar Turns Into Alcohol &amp; CO₂</title>
+<meta name="description" content="Why does turning 100 g of glucose into beer yield ~51 g ethanol and ~49 g CO₂ gas — and how does a floating glass hydrometer read exact ABV?">
+<meta property="og:title" content="Fermentation Stoichiometry: How Sugar Turns Into Alcohol &amp; CO₂">
+<meta property="og:description" content="Why does turning 100 g of glucose into beer yield ~51 g ethanol and ~49 g CO₂ gas — and how does a floating glass hydrometer read exact ABV?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1074 · Materials, Stoichiometry, Automation &amp; Food Systems II · FarmToTableAtlas · GLOBAL · EU · US</div>
+  <h1>Why does turning 100 g of glucose into beer yield ~51 g ethanol and ~49 g CO₂ gas — and how does a floating glass hydrometer read exact ABV?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Resulting alcohol by volume (% ABV) from hydrometer drop (OG − FG) × 131.25</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because ethanol is lighter than water (0.789 g/cm³), dry wine finishes BELOW 1.000 specific gravity!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">OG, FG, ABV %, and apparent yeast attenuation % across 6 styles</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Dry champagne finishes around FG = 0.996 — literally less dense than pure water because ethanol (0.789) pulls density below 1.000!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂</strong> splits sugar <strong>51.1% / 48.9%</strong> by weight.</li><li><strong>(OG − FG) × 131.25</strong> turns two glass readings into exact % ABV.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ETHANOL_MASS_YIELD, abvPct, apparentAttenuationPct, co2GramsFromSugar } from './js/model.js';
+renderChrome({"brandMain": "ABV = (OG − FG) · 131.25", "brandSub": "Fermentation Math", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const aPale = abvPct(1.052, 1.012), aWine = abvPct(1.095, 0.996);
+document.getElementById('thesis').innerHTML = `Yeast splits glucose cleanly: <strong>51.1% ethanol, 48.9% CO₂ bubbles!</strong> A pale ale dropping <strong>1.052 → 1.012</strong> hits <strong>${aPale.toFixed(1)}% ABV</strong>; fermenting wine dry past pure water to <strong>0.996</strong> drives alcohol straight to <strong>${aWine.toFixed(1)}% ABV!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>51.1%</b><span>Ethanol mass yield</span></div><div class="kpi"><b>48.9%</b><span>CO₂ gas mass</span></div><div class="kpi warn"><b>${aPale.toFixed(1)}%</b><span>Pale ale ABV</span></div><div class="kpi bad"><b>${aWine.toFixed(1)}%</b><span>Dry wine ABV</span></div>`;
+const W = 680, H = 220, sy = scale(0, 14, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.styles.forEach((st, i) => {
+  const abv = abvPct(st.og, st.fg), x = 52 + i * 102;
+  svg('rect', { x, y: sy(abv), width: 46, height: Math.max(2, 180 - sy(abv)), rx: 3, fill: abv > 9 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, st.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(abv) - 5, `${abv.toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Style</th><th class="n">OG</th><th class="n">FG</th><th class="n">ABV %</th><th class="n">Attenuation %</th></tr></thead><tbody>` + data.styles.map(st => `<tr><td>${st.name}</td><td class="n">${st.og.toFixed(3)}</td><td class="n">${st.fg.toFixed(3)}</td><td class="n">${abvPct(st.og,st.fg).toFixed(2)}%</td><td class="n">${apparentAttenuationPct(st.og,st.fg).toFixed(0)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

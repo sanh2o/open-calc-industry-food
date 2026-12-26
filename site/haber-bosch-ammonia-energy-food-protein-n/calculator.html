@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Haber–Bosch Stoichiometry: ~50% of Human Protein Runs on Natural Gas</title>
+<meta name="description" content="Scale ammonia production (tons) and farm nitrogen-use efficiency">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1072 · Materials, Stoichiometry, Automation &amp; Food Systems II</div>
+  <h1>Scale ammonia production (tons) and farm nitrogen-use efficiency</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Ammonia output (thousand t) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="10" max="500" step="10" value="100"></div>
+<div class="ctl"><label>Crop N-use efficiency (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="25" max="75" step="5" value="45"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total CO₂ (thousand t) across routes for your ammonia output</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { N_FRAC_NH3, nitrogenFromNh3Tons, kwhPerTonNh3, peopleFedPerTonN } from './js/model.js';
+renderChrome({"brandMain": "N₂ + 3H₂ → 2NH₃", "brandSub": "Haber–Bosch", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra=document.getElementById('r-a'), re=document.getElementById('r-e');
+function render() {
+  const a=+ra.value, e=+re.value/100, nKt=nitrogenFromNh3Tons(a), fedM=peopleFedPerTonN(nKt*1000,60,e)/1e6;
+  document.getElementById('l-a').textContent=`${a}k t NH₃`; document.getElementById('l-e').textContent=`${re.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fedM.toFixed(2)}M</b><span>People protein-yrs</span></div><div class="kpi"><b>${nKt.toFixed(1)}k t</b><span>Pure Nitrogen</span></div><div class="kpi warn"><b>${(a*28/3.6).toFixed(0)} GWh</b><span>Energy @28 GJ/t</span></div><div class="kpi bad"><b>${(a*1.8).toFixed(0)}k t</b><span>SMR CO₂ emitted</span></div>`;
+  document.getElementById('cc-note').textContent = `Boosting crop N-use efficiency from 45% → 65% cuts fertilizer demand and river runoff nitrate pollution simultaneously!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,Math.max(100,a*4.4),110,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['Coal',a*4.2,COL.terra],['SMR gas',a*1.8,COL.ochre],['Blue CCS',a*0.35,COL.indigo],['Green H₂',a*0.08,COL.teal]].forEach(([nm,val,col],i)=>{
+    const y=18+i*32;
+    svg('rect',{x:110,y,width:Math.max(3,sx(val)-110),height:22,rx:3,fill:col},g);
+    text(g,102,y+15,nm,{'text-anchor':'end','font-size':10});
+    text(g,sx(val)+6,y+15,`${val.toFixed(0)}k t`,{'font-size':9.5});
+  });
+}
+[ra,re].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

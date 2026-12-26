@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>OEE Multiplication: Why Three &#x27;85%&#x27; Scores Equal Only 61%</title>
+<meta name="description" content="If a factory line feels &#x27;pretty good&#x27; at 85% uptime, 85% speed, and 85% good parts, why is nearly 40% of capacity actually vanished?">
+<meta property="og:title" content="OEE Multiplication: Why Three &#x27;85%&#x27; Scores Equal Only 61%">
+<meta property="og:description" content="If a factory line feels &#x27;pretty good&#x27; at 85% uptime, 85% speed, and 85% good parts, why is nearly 40% of capacity actually vanished?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1073 · Materials, Stoichiometry, Automation &amp; Food Systems II · ManufacturingAtlas · GLOBAL · JP · DE · IN</div>
+  <h1>If a factory line feels &#x27;pretty good&#x27; at 85% uptime, 85% speed, and 85% good parts, why is nearly 40% of capacity actually vanished?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Net OEE (%) showing how multiplying three &#x27;good&#x27; metrics erodes factory output</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Nakajima TPM world-class benchmark: 90% A × 95% P × 99.5% Q ≈ 85.1% OEE!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Availability, Performance, Quality, Net OEE %, and wasted capacity %</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Seiichi Nakajima designed OEE specifically to puncture factory complacency: three comfortable B-grades (85%, 85%, 85%) silently multiply into a failing D-grade (61.4%)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>85% × 85% × 85% = 61.4%</strong> — nearly <strong>39%</strong> hidden factory loss!</li><li>Boosting <strong>61.4% → 85.1%</strong> delivers <strong>+39% free capacity</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { oeeScore, oeePct, hiddenCapacityGainPct } from './js/model.js';
+renderChrome({"brandMain": "OEE = A × P × Q", "brandSub": "Factory OEE", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const o85 = oeePct(0.85, 0.85, 0.85), oWC = oeePct(0.90, 0.95, 0.995);
+document.getElementById('thesis').innerHTML = `Score <strong>85% on uptime, 85% on speed, and 85% on quality</strong> and your line looks healthy — until you multiply them: <strong>${o85.toFixed(1)}% OEE!</strong> Raising a 61% plant to <strong>World-Class ${oWC.toFixed(1)}%</strong> unlocks <strong>+${hiddenCapacityGainPct(o85, oWC).toFixed(0)}% free output</strong> without buying ONE new machine!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${oeePct(0.72,0.75,0.90).toFixed(1)}%</b><span>Struggling shop</span></div><div class="kpi warn"><b>${o85.toFixed(1)}%</b><span>85×85×85 illusion</span></div><div class="kpi good"><b>${oWC.toFixed(1)}%</b><span>World-class TPM</span></div><div class="kpi good"><b>+${hiddenCapacityGainPct(o85,oWC).toFixed(0)}%</b><span>Free output gain</span></div>`;
+const W = 680, H = 220, sy = scale(0, 100, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(85), x2: W - 20, y2: sy(85), stroke: COL.teal, 'stroke-dasharray': '4 3' }, g);
+data.plants.forEach((pl, i) => {
+  const oe = oeePct(pl.a, pl.p, pl.q), x = 60 + i * 120;
+  svg('rect', { x, y: sy(oe), width: 52, height: Math.max(2, 180 - sy(oe)), rx: 3, fill: oe < 70 ? COL.terra : COL.teal }, g);
+  text(g, x + 26, 198, pl.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 26, sy(oe) - 5, `${oe.toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Plant tier</th><th class="n">Avail %</th><th class="n">Perf %</th><th class="n">Qual %</th><th class="n">OEE %</th><th class="n">Lost %</th></tr></thead><tbody>` + data.plants.map(pl => {
+  const oe = oeePct(pl.a, pl.p, pl.q);
+  return `<tr><td>${pl.name}</td><td class="n">${fmt.pct(pl.a,0)}</td><td class="n">${fmt.pct(pl.p,0)}</td><td class="n">${fmt.pct(pl.q,1)}</td><td class="n">${oe.toFixed(1)}%</td><td class="n">${(100-oe).toFixed(1)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

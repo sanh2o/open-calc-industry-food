@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1079,
+    "slug": "livestock-feed-conversion-ratio-protein-land",
+    "title": "Feed Conversion Ratio: Why Beef Needs 8× More Crops Than Chickens",
+    "question": "To put 1 kg of edible protein on a dinner plate, how many kilograms of dry feed pass through salmon, chicken, pork, dairy, and beef?",
+    "parent": "FarmToTableAtlas",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "BR",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "proteins": [
+    {
+      "name": "Farmed salmon",
+      "fcr": 1.3,
+      "ediblePct": 62,
+      "protPct": 20
+    },
+    {
+      "name": "Chicken (broiler)",
+      "fcr": 1.8,
+      "ediblePct": 58,
+      "protPct": 22
+    },
+    {
+      "name": "Eggs (shell)",
+      "fcr": 2.1,
+      "ediblePct": 88,
+      "protPct": 13
+    },
+    {
+      "name": "Pork",
+      "fcr": 3.2,
+      "ediblePct": 55,
+      "protPct": 20
+    },
+    {
+      "name": "Beef (feedlot)",
+      "fcr": 8.0,
+      "ediblePct": 42,
+      "protPct": 20
+    }
+  ]
+}

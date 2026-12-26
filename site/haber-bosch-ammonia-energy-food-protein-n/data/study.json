@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "num": 1072,
+    "slug": "haber-bosch-ammonia-energy-food-protein-n",
+    "title": "Haber–Bosch Stoichiometry: ~50% of Human Protein Runs on Natural Gas",
+    "question": "How many gigajoules of natural gas does it take to synthesize 1 metric ton of ammonia fertilizer — and how many people does it feed?",
+    "parent": "FarmToTableAtlas",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "routes": [
+    {
+      "name": "Coal-based (China)",
+      "gjPerT": 44,
+      "co2PerT": 4.2
+    },
+    {
+      "name": "Old gas reformer",
+      "gjPerT": 36,
+      "co2PerT": 2.4
+    },
+    {
+      "name": "Modern SMR gas",
+      "gjPerT": 28,
+      "co2PerT": 1.8
+    },
+    {
+      "name": "Blue NH₃ (90% CCS)",
+      "gjPerT": 31,
+      "co2PerT": 0.35
+    },
+    {
+      "name": "Green H₂ (electrolysis)",
+      "gjPerT": 36,
+      "co2PerT": 0.08
+    }
+  ]
+}

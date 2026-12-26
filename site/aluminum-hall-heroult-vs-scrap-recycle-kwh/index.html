@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Aluminum Smelting vs. Recycling: Why One Can Saves 95% Electricity</title>
+<meta name="description" content="Why is aluminum nicknamed &#x27;congealed electricity&#x27; — and how does remelting a crushed soda can skip 95% of the power bill?">
+<meta property="og:title" content="Aluminum Smelting vs. Recycling: Why One Can Saves 95% Electricity">
+<meta property="og:description" content="Why is aluminum nicknamed &#x27;congealed electricity&#x27; — and how does remelting a crushed soda can skip 95% of the power bill?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1080 · Materials, Stoichiometry, Automation &amp; Food Systems II · ManufacturingAtlas · GLOBAL · CN · NO · IN</div>
+  <h1>Why is aluminum nicknamed &#x27;congealed electricity&#x27; — and how does remelting a crushed soda can skip 95% of the power bill?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total CO₂ footprint (kg CO₂ per kg aluminum) across recycling &amp; grid power</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Primary smelting adds ~1.6 kg/kg carbon-anode process CO₂ even on 100% hydro power!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Route, kWh/kg electricity, grid CO₂ g/kWh, anode CO₂, and total kg CO₂/kg Al</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That's why Iceland and Norway — tiny volcanic/hydro islands with zero bauxite mines — export massive quantities of aluminum: shipping ore is cheap; shipping electricity isn't!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>14.5 → 0.7 kWh/kg</strong> = <strong>95.2% energy saved</strong> by remelting scrap!</li><li><strong>Coal-grid primary Al</strong> emits <strong>13.9 kg CO₂/kg</strong> vs. <strong>0.03 kg</strong> hydro scrap.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { aluCo2KgPerKg, energySavedPct } from './js/model.js';
+renderChrome({"brandMain": "14.5 vs 0.7 kWh/kg", "brandSub": "Aluminum Recycling", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const cCoal = aluCo2KgPerKg(14.5, 850), cHyd = aluCo2KgPerKg(14.5, 40), cScr = aluCo2KgPerKg(0.7, 40);
+document.getElementById('thesis').innerHTML = `Breaking aluminum-oxide bonds takes <strong>14.5 kWh/kg</strong>! On a coal grid, 1 kg of primary aluminum blasts <strong>${cCoal.toFixed(1)} kg CO₂</strong> (almost 14× its own weight!). Recycle clean scrap on hydro power and footprint plunges <strong>${((1-cScr/cCoal)*100).toFixed(0)}%</strong> down to <strong>${cScr.toFixed(2)} kg CO₂/kg!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>95.2%</b><span>Scrap kWh savings</span></div><div class="kpi good"><b>${cScr.toFixed(2)} kg</b><span>Scrap + hydro CO₂</span></div><div class="kpi warn"><b>${cHyd.toFixed(2)} kg</b><span>Primary + hydro</span></div><div class="kpi bad"><b>${cCoal.toFixed(1)} kg</b><span>Primary + coal</span></div>`;
+const W = 680, H = 220, sy = scale(0, 15.5, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.routes.forEach((rt, i) => {
+  const co2 = aluCo2KgPerKg(rt.kwhKg, rt.gridG), x = 60 + i * 120;
+  svg('rect', { x, y: sy(co2), width: 52, height: Math.max(2, 180 - sy(co2)), rx: 3, fill: co2 > 5 ? COL.terra : COL.teal }, g);
+  text(g, x + 26, 198, rt.name.split(' ')[0] + (rt.gridG===40?' (H)':rt.gridG===850?' (C)':' (G)'), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 26, sy(co2) - 5, `${co2.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Route</th><th class="n">kWh/kg</th><th class="n">Grid g/kWh</th><th class="n">Total kg CO₂/kg</th></tr></thead><tbody>` + data.routes.map(rt => `<tr><td>${rt.name}</td><td class="n">${rt.kwhKg}</td><td class="n">${rt.gridG}</td><td class="n">${aluCo2KgPerKg(rt.kwhKg,rt.gridG).toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

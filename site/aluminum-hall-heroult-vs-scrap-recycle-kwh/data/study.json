@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "num": 1080,
+    "slug": "aluminum-hall-heroult-vs-scrap-recycle-kwh",
+    "title": "Aluminum Smelting vs. Recycling: Why One Can Saves 95% Electricity",
+    "question": "Why is aluminum nicknamed 'congealed electricity' — and how does remelting a crushed soda can skip 95% of the power bill?",
+    "parent": "ManufacturingAtlas",
+    "section": "CJ",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems II",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "NO",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "routes": [
+    {
+      "name": "Recycled scrap (hydro)",
+      "kwhKg": 0.7,
+      "gridG": 40
+    },
+    {
+      "name": "Recycled scrap (coal)",
+      "kwhKg": 0.7,
+      "gridG": 850
+    },
+    {
+      "name": "Primary smelter (hydro)",
+      "kwhKg": 14.5,
+      "gridG": 40
+    },
+    {
+      "name": "Primary smelter (gas)",
+      "kwhKg": 14.5,
+      "gridG": 400
+    },
+    {
+      "name": "Primary smelter (coal)",
+      "kwhKg": 14.5,
+      "gridG": 850
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+name,tiers,l,p
+"1 tier (direct D2C)",1,2,8
+"2 tiers (fast)",2,2,6
+"2 tiers (standard)",2,4,6
+"3 tiers (slow)",3,4,6
+"4 tiers (global)",4,4,6
