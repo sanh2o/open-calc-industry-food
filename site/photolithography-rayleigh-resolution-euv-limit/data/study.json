@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1263,
+    "slug": "photolithography-rayleigh-resolution-euv-limit",
+    "title": "Semiconductor EUV Lithography: Why Shrinking Transistors Crushed Focus Depth to 22 Nanometers",
+    "question": "Why did chipmakers spend $10+ billion jumping from 193 nm lasers to 13.5 nm Extreme Ultraviolet plasma — and what brutal focus penalty hits High-NA EUV?",
+    "parent": "ManufacturingAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "US",
+      "KR",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "365nm i-line (1990s)",
+      "lambdaNm": 365,
+      "na": 0.5,
+      "k1": 0.5
+    },
+    {
+      "name": "248nm KrF DUV (2000)",
+      "lambdaNm": 248,
+      "na": 0.7,
+      "k1": 0.4
+    },
+    {
+      "name": "193nm Dry ArF (2004)",
+      "lambdaNm": 193,
+      "na": 0.85,
+      "k1": 0.35
+    },
+    {
+      "name": "193nm Water Immersion",
+      "lambdaNm": 193,
+      "na": 1.35,
+      "k1": 0.28
+    },
+    {
+      "name": "13.5nm EUV (0.33 NA)",
+      "lambdaNm": 13.5,
+      "na": 0.33,
+      "k1": 0.3
+    },
+    {
+      "name": "13.5nm High-NA EUV (0.55)",
+      "lambdaNm": 13.5,
+      "na": 0.55,
+      "k1": 0.28
+    }
+  ]
+}

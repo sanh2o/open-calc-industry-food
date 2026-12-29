@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1270,
+    "slug": "grain-drying-equilibrium-moisture-mold-spoilage-clock",
+    "title": "Post-Harvest Grain Spoilage Clock: Why 20% Moisture Paddy Rots in 5 Days While 13% Lasts a Year",
+    "question": "After a wet harvest, how many days do farmers have before mold and aflatoxin destroy stored grain — and how much energy does drying down to 13% actually take?",
+    "parent": "FarmToTableAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "IN",
+      "US",
+      "BR",
+      "VN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry winter wheat (13%, 10°C)",
+      "moistPct": 13.0,
+      "tempC": 10,
+      "targetPct": 13.0,
+      "tonnes": 100
+    },
+    {
+      "name": "Dry tropical rice (13%, 25°C)",
+      "moistPct": 13.0,
+      "tempC": 25,
+      "targetPct": 13.0,
+      "tonnes": 100
+    },
+    {
+      "name": "Damp harvest corn (17%, 20°C)",
+      "moistPct": 17.0,
+      "tempC": 20,
+      "targetPct": 13.0,
+      "tonnes": 100
+    },
+    {
+      "name": "Wet paddy (20%, 25°C)",
+      "moistPct": 20.0,
+      "tempC": 25,
+      "targetPct": 13.0,
+      "tonnes": 100
+    },
+    {
+      "name": "Monsoon paddy (22%, 30°C)",
+      "moistPct": 22.0,
+      "tempC": 30,
+      "targetPct": 13.0,
+      "tonnes": 100
+    },
+    {
+      "name": "Cold wet maize (22%, 8°C)",
+      "moistPct": 22.0,
+      "tempC": 8,
+      "targetPct": 13.0,
+      "tonnes": 100
+    }
+  ]
+}

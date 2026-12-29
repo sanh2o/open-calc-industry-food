@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1264,
+    "slug": "paper-recycling-fiber-shortening-virgin-pulp-cap",
+    "title": "Paper Recycling Limits: Why Cellulose Fibers Need Continuous Virgin Pulp Even at 80% Collection",
+    "question": "If a country collects 80% of all cardboard and paper for recycling, why can't the global paper industry ever run on 100% recycled fiber alone?",
+    "parent": "ManufacturingAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Linear no-recycle (0%)",
+      "collectPct": 0,
+      "retainPct": 82,
+      "maxPasses": 6
+    },
+    {
+      "name": "Low collection (40%)",
+      "collectPct": 40,
+      "retainPct": 82,
+      "maxPasses": 6
+    },
+    {
+      "name": "Global average (60%)",
+      "collectPct": 60,
+      "retainPct": 82,
+      "maxPasses": 6
+    },
+    {
+      "name": "EU/US cardboard (80%)",
+      "collectPct": 80,
+      "retainPct": 82,
+      "maxPasses": 6
+    },
+    {
+      "name": "Max theoretical (90%, 7x)",
+      "collectPct": 90,
+      "retainPct": 85,
+      "maxPasses": 7
+    },
+    {
+      "name": "De-inked office (75%, 72% yld)",
+      "collectPct": 75,
+      "retainPct": 72,
+      "maxPasses": 5
+    }
+  ]
+}

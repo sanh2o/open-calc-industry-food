@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1266,
+    "slug": "cheese-making-curd-yield-van-slyke-milk-ratio",
+    "title": "Cheese Yield Physics: Why Aged Cheddar Takes 10 kg of Cow Milk While Buffalo Paneer Takes 4.2 kg",
+    "question": "When a cheesemaker curdles 100 kg of milk, how much turns into cheese vs. liquid whey — and why do buffalo and sheep milks double dairy yield?",
+    "parent": "FarmToTableAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "FR",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cow Parmesan (30% H₂O)",
+      "fatPct": 3.2,
+      "caseinPct": 2.5,
+      "moistPct": 30
+    },
+    {
+      "name": "Cow Cheddar (37% H₂O)",
+      "fatPct": 3.6,
+      "caseinPct": 2.5,
+      "moistPct": 37
+    },
+    {
+      "name": "Jersey Cheddar (5.0% fat)",
+      "fatPct": 5.0,
+      "caseinPct": 3.1,
+      "moistPct": 37
+    },
+    {
+      "name": "Cow Mozzarella (52% H₂O)",
+      "fatPct": 3.6,
+      "caseinPct": 2.5,
+      "moistPct": 52
+    },
+    {
+      "name": "Sheep Roquefort (42% H₂O)",
+      "fatPct": 7.0,
+      "caseinPct": 4.6,
+      "moistPct": 42
+    },
+    {
+      "name": "Buffalo Paneer (52% H₂O)",
+      "fatPct": 7.5,
+      "caseinPct": 3.7,
+      "moistPct": 52
+    }
+  ]
+}

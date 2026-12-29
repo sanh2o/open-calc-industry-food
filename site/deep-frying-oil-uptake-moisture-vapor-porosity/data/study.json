@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1268,
+    "slug": "deep-frying-oil-uptake-moisture-vapor-porosity",
+    "title": "Deep-Frying Physics: Why Dropping Oil From 180 °C to 140 °C Nearly Doubles Oil Soak-In",
+    "question": "If you fry potatoes in cooler 140 °C oil instead of crisp 180 °C oil — or slice them into thin 1.5 mm chips — how much oil actually enters the food?",
+    "parent": "FarmToTableAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Thick steak fry (12mm, 185°C)",
+      "oilTempC": 185,
+      "fryMin": 5.5,
+      "thickMm": 12.0
+    },
+    {
+      "name": "Standard French fry (10mm, 180°C)",
+      "oilTempC": 180,
+      "fryMin": 5.0,
+      "thickMm": 10.0
+    },
+    {
+      "name": "Cool-oil soggy fry (10mm, 140°C)",
+      "oilTempC": 140,
+      "fryMin": 7.0,
+      "thickMm": 10.0
+    },
+    {
+      "name": "Crisp samosa/pakora (8mm, 175°C)",
+      "oilTempC": 175,
+      "fryMin": 5.0,
+      "thickMm": 8.0
+    },
+    {
+      "name": "Shoestring fry (4mm, 180°C)",
+      "oilTempC": 180,
+      "fryMin": 3.5,
+      "thickMm": 4.0
+    },
+    {
+      "name": "Thin potato chip (1.5mm, 180°C)",
+      "oilTempC": 180,
+      "fryMin": 3.0,
+      "thickMm": 1.5
+    }
+  ]
+}

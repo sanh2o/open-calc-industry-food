@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Semiconductor EUV Lithography: Why Shrinking Transistors Crushed Focus Depth to 22 Nanometers</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1263</div>
+  <h1>How Semiconductor EUV Lithography: Why Shrinking Transistors Crushed Focus Depth to 22 Nanometers is computed</h1>
+  <p class="thesis">Applies Rayleigh&#x27;s optical diffraction resolution and paraxial depth-of-focus formulas referenced against the 193 nm dry ArF node.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">R = k₁ · λ / NA  |  DOF = 0.5 · λ / NA²  |  Density ∝ 1 / R²</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Mack, C. A. (2007):</strong> Fundamental Principles of Optical Lithography, Wiley.</li><li><strong>ASML / IMEC (2024):</strong> High-NA EUV (0.55 NA) Lithography Roadmap.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Marketing node names (&#x27;2 nm&#x27;, &#x27;3 nm&#x27;) no longer equal physical half-pitch R; modern FinFET/GAA transistors have ~20–24 nm metal pitches.</li><li>Multi-patterning (SAQP) can beat single-exposure R by 2×–4× at the cost of extra mask and etch steps.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "R = k\u2081\u00b7\u03bb / NA", "brandSub": "EUV Lithography", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

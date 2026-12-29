@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Hall-Petch Grain Strengthening: How Shrinking Steel Crystals Triples Strength Without Alloying</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1261</div>
+  <h1>How Hall-Petch Grain Strengthening: How Shrinking Steel Crystals Triples Strength Without Alloying is computed</h1>
+  <p class="thesis">Applies the Hall (1951) and Petch (1953) dislocation pile-up relation σ_y = σ₀ + k_y·d^(−1/2) in the polycrystalline micrometer regime.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">σ_y = σ₀ + k_y / √d  |  (k_y ≈ 600 MPa·√µm for ferritic steel, 70 for Al, 110 for Cu)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Hall, E. O. (1951), Proc. Phys. Soc. B 64:</strong> The Deformation and Ageing of Mild Steel.</li><li><strong>Petch, N. J. (1953), J. Iron Steel Inst. 174:</strong> The Cleavage Strength of Polycrystals.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Breaks down below ~15–20 nm (inverse Hall-Petch) where grain-boundary diffusion and Coble creep dominate.</li><li>Ultrafine &lt;1 µm steels lose uniform work-hardening elongation unless bimodal grain distributions are engineered.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u03c3\u2080 + k_y / \u221ad", "brandSub": "Hall-Petch Law", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

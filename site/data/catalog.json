@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (104)",
-  "count": 104,
+  "title": "Manufacturing, Food & Supply Studies (114)",
+  "count": 114,
   "studies": [
     {
       "num": 141,
@@ -2670,6 +2670,285 @@
         "NL"
       ],
       "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1261,
+      "slug": "hall-petch-grain-size-steel-yield-strength-law",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Hall-Petch Grain Strengthening: How Shrinking Steel Crystals Triples Strength Without Alloying",
+      "question": "Why does shrinking a steel bar's microscopic crystal grains from 100 µm down to 4 µm nearly triple its yield strength — using the exact same cheap iron atoms?",
+      "hook": "Every grain boundary blocks sliding crystal dislocations. By the Hall-Petch",
+      "key_stat": "Every grain boundary blocks sliding crystal dislocations. By the Hall-Petch inverse-square-root law (σ_y = σ₀ + k_y/√d), refining mild steel grains from coarse 100 µm (130 MPa) to thermomechanical 4 µm jumps yield strength to 370 MPa (2.85× stronger) — and ultrafine 1 µm ferrite reaches 670 MPa without adding pricey nickel or chromium!",
+      "blurb": "Metallurgical Hall-Petch calculator computing alloy yield strength, grain-boundary stress contribution, and strength multiplication vs. coarse annealed grain size.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "DE",
+        "IN",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1262,
+      "slug": "concrete-abrams-water-cement-ratio-strength-drop",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Abrams' Concrete Law: How One Extra Bucket of Mixing Water Cuts Structural Strength in Half",
+      "question": "Why do structural engineers panic when a site crew adds 'just a little water' to make concrete easier to pour — how fast does compressive strength collapse?",
+      "hook": "Cement chemically binds only ~0.25–0.36 kg of water per kg of cement; every extra drop",
+      "key_stat": "Cement chemically binds only ~0.25–0.36 kg of water per kg of cement; every extra drop evaporates later into empty capillary pores! By Abrams' Law (f_c = 96.5 / 7^(w/c) MPa), raising w/c from 0.40 (44.3 MPa bridge grade) to 0.75 (sloppy soup) slashes 28-day strength 49% to 22.4 MPa (and 57% to 19.1 MPa with trapped air!) while tripling capillary porosity!",
+      "blurb": "Abrams' Law & Powers capillary-porosity concrete calculator modeling water-cement ratio, curing age, entrapped air voids, and 28-day compressive strength.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1263,
+      "slug": "photolithography-rayleigh-resolution-euv-limit",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Semiconductor EUV Lithography: Why Shrinking Transistors Crushed Focus Depth to 22 Nanometers",
+      "question": "Why did chipmakers spend $10+ billion jumping from 193 nm lasers to 13.5 nm Extreme Ultraviolet plasma — and what brutal focus penalty hits High-NA EUV?",
+      "hook": "By Rayleigh's diffraction limit (R = k₁·λ/NA), shrinking light wavelength 14× from 193 nm",
+      "key_stat": "By Rayleigh's diffraction limit (R = k₁·λ/NA), shrinking light wavelength 14× from 193 nm ArF immersion (40 nm single-pass) to 13.5 nm High-NA EUV (0.55 NA) slices minimum pitch to 6.9 nm — boosting areal transistor density 34×, while collapsing depth-of-focus (∝ λ/NA²) to just 22 nanometers (~40 silicon atoms)!",
+      "blurb": "Photolithography Rayleigh resolution and depth-of-focus calculator tracking i-line, KrF, ArF immersion, 0.33-NA EUV, and 0.55-NA High-NA EUV scanners.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "US",
+        "KR",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1264,
+      "slug": "paper-recycling-fiber-shortening-virgin-pulp-cap",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Paper Recycling Limits: Why Cellulose Fibers Need Continuous Virgin Pulp Even at 80% Collection",
+      "question": "If a country collects 80% of all cardboard and paper for recycling, why can't the global paper industry ever run on 100% recycled fiber alone?",
+      "hook": "Every repulping loop slices cellulose fibers ~18% shorter until they wash out as useless",
+      "key_stat": "Every repulping loop slices cellulose fibers ~18% shorter until they wash out as useless fines after ~6 passes. At 80% collection and 82% mill fiber yield (p = 0.656 per loop), 1 tonne of virgin pulp produces 2.76 tonnes of total paper across its life — locking steady-state virgin-pulp demand at ≥36% forever!",
+      "blurb": "Geometric cellulose-fiber cascade model quantifying total paper leverage per virgin tonne, steady-state recycled share, and minimum virgin wood-pulp floor.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "CA",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1265,
+      "slug": "crushing-grinding-bond-work-index-comminution-kwh",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Mining's 3% Global Electricity Secret: Bond's Comminution Law for Crushing Rock to Flour",
+      "question": "Why does grinding copper and gold ore from 12 mm pebbles down to 50 µm talcum-powder dust burn ~3% of all electricity generated on Earth?",
+      "hook": "Creating new rock surface area grows nonlinearly as particles shrink: Bond's Law (W =",
+      "key_stat": "Creating new rock surface area grows nonlinearly as particles shrink: Bond's Law (W = 10·W_i·(1/√P₈₀ − 1/√F₈₀)) shows grinding hard copper ore (W_i = 14.5) to 75 µm burns 15.4 kWh per tonne of rock — and at 0.5% copper grade, that's 3,084 kWh per tonne of copper BEFORE smelting even starts! Fine-grinding to 25 µm nearly doubles it!",
+      "blurb": "Bond Third Theory of Comminution calculator computing ore grinding kWh/tonne, energy per tonne of liberated metal, and grinding electricity cost across rock hardness and grind size.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "CL",
+        "AU",
+        "PE",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1266,
+      "slug": "cheese-making-curd-yield-van-slyke-milk-ratio",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Cheese Yield Physics: Why Aged Cheddar Takes 10 kg of Cow Milk While Buffalo Paneer Takes 4.2 kg",
+      "question": "When a cheesemaker curdles 100 kg of milk, how much turns into cheese vs. liquid whey — and why do buffalo and sheep milks double dairy yield?",
+      "hook": "Only milk fat (~93% recovered) and casein protein build cheese curd; water, lactose, and",
+      "key_stat": "Only milk fat (~93% recovered) and casein protein build cheese curd; water, lactose, and whey proteins drain away! Van Slyke's formula shows Holstein cow milk (3.6% fat, 2.5% casein) yields 9.9 kg of aged cheddar per 100 kg (90 kg liquid whey!), whereas rich Indian buffalo milk (7.5% fat, 3.7% casein) yields 24 kg of paneer — 2.4× more cheese per liter!",
+      "blurb": "Van Slyke dairy mass-balance calculator predicting cheese yield per 100 kg milk, milk-to-cheese ratio, and whey byproduct tonnage across cow, buffalo, goat, and sheep milks.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "FR",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1267,
+      "slug": "metal-fatigue-paris-law-sn-basquin-stress-life",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Metal Fatigue S-N Cliff: Why a 20% Cyclic Stress Overload Cuts Part Lifespan by 6× to 10×",
+      "question": "If a bridge girder, aircraft fuselage, or axle operates well below its static breaking strength, why does a modest +20% stress bump slash its fatigue life by over 80%?",
+      "hook": "Metal fatigue life follows Basquin's steep power law (N ∝ σ^−m, with m ≈ 8–12 for steel and",
+      "key_stat": "Metal fatigue life follows Basquin's steep power law (N ∝ σ^−m, with m ≈ 8–12 for steel and aluminum!). At m = 10, raising cyclic stress by just +20% cuts lifespan by 1.2^10 = 6.2× (burning 84% of fatigue life!), and a +50% overload shrinks a 1,000,000-cycle component down to just 17,300 cycles — a 58× collapse!",
+      "blurb": "Basquin S-N high-cycle metal fatigue calculator computing baseline cycles to failure, overloaded cycle collapse, and remaining life fraction across steels, aluminum, and titanium.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1268,
+      "slug": "deep-frying-oil-uptake-moisture-vapor-porosity",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Deep-Frying Physics: Why Dropping Oil From 180 °C to 140 °C Nearly Doubles Oil Soak-In",
+      "question": "If you fry potatoes in cooler 140 °C oil instead of crisp 180 °C oil — or slice them into thin 1.5 mm chips — how much oil actually enters the food?",
+      "hook": "Oil barely enters food while vigorous 180 °C steam escapes — most oil sucks in during",
+      "key_stat": "Oil barely enters food while vigorous 180 °C steam escapes — most oil sucks in during post-fry cooling as steam condenses! Dropping fryer oil from 180 °C to 140 °C doubles oil viscosity and cuts steam pressure, jumping 10 mm fry oil content from 13.4% to 24.7% — while thin 1.5 mm potato chips soak up 33.5% oil by weight!",
+      "blurb": "Food-physics deep-frying calculator modeling oil temperature, viscosity, steam-barrier evaporation, slice thickness surface-to-volume ratio, oil uptake %, and kcal/100g.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1269,
+      "slug": "cleanroom-iso-class-air-changes-hepa-energy-kwh",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Semiconductor Cleanroom HVAC Tax: Why Pushing Ultra-Pure Air Burns 400+ Watts Per Square Meter",
+      "question": "Why does a chip fab or sterile pharma cleanroom consume 20× to 40× more electricity per square meter than a normal office building — even when the machines are idle?",
+      "hook": "While an office swaps air ~4 times/hour, an ISO Class 5 wafer cleanroom pushes 300 air",
+      "key_stat": "While an office swaps air ~4 times/hour, an ISO Class 5 wafer cleanroom pushes 300 air changes/hour through dense ULPA filters! On a 1,000 m² bay (3.5 m high), airflow hits 292 m³/s — burning 423 kW continuously (3,705 MWh/yr, 423 W/m²) just in blower fans and re-cooling fan heat!",
+      "blurb": "Cleanroom ISO-class airflow, blower static-pressure, fan-heat cooling penalty, and annual megawatt-hour calculator spanning ISO Class 8 to ISO Class 4.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "KR",
+        "JP",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1270,
+      "slug": "grain-drying-equilibrium-moisture-mold-spoilage-clock",
+      "chunk": 117,
+      "section": "DC",
+      "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+      "title": "Post-Harvest Grain Spoilage Clock: Why 20% Moisture Paddy Rots in 5 Days While 13% Lasts a Year",
+      "question": "After a wet harvest, how many days do farmers have before mold and aflatoxin destroy stored grain — and how much energy does drying down to 13% actually take?",
+      "hook": "Fungal growth doubles roughly every +1.6% moisture and +5 °C! Warm 25 °C grain harvested at",
+      "key_stat": "Fungal growth doubles roughly every +1.6% moisture and +5 °C! Warm 25 °C grain harvested at 20% moisture spoils in just 5.0 days (and 22% monsoon paddy at 30 °C spoils in barely 25 hours!), whereas drying 100 tonnes down to 13% removes 8.0 tonnes of water (~10 MWh heat) and stretches safe storage to 109–826 days!",
+      "blurb": "ASABE Saul-Steele grain safe-storage clock and wet-basis evaporative drying energy calculator across moisture content, bin temperature, and batch tonnage.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "IN",
+        "US",
+        "BR",
+        "VN",
+        "GLOBAL"
+      ],
+      "tone": "terra",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

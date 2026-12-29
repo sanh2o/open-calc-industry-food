@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Abrams&#x27; Concrete Law: How One Extra Bucket of Mixing Water Cuts Structural Strength in Half</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1262</div>
+  <h1>How Abrams&#x27; Concrete Law: How One Extra Bucket of Mixing Water Cuts Structural Strength in Half is computed</h1>
+  <p class="thesis">Applies Abrams&#x27; (1918) exponential water-cement strength law, logarithmic curing maturity, air-void knockdown, and Powers&#x27; capillary pore model.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">f_c(28d) = 96.53 / 7^(w/c) MPa  |  φ_cap = (w/c − 0.288) / (w/c + 0.32)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Abrams, D. A. (1918), Structural Materials Research Lab Bulletin 1:</strong> Design of Concrete Mixtures.</li><li><strong>Neville, A. M. (2011):</strong> Properties of Concrete, 5th ed., Pearson.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Below w/c ≈ 0.32, mixtures cannot be compacted without polycarboxylate superplasticizers and silica fume.</li><li>Assumes Ordinary Portland Cement (OPC) moist-cured at ~20 °C; fly ash and slag cure slower initially but gain more strength past 56 days.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "96.5 / 7^(w/c)", "brandSub": "Abrams' Law", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

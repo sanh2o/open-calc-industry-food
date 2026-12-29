@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1261,
+    "slug": "hall-petch-grain-size-steel-yield-strength-law",
+    "title": "Hall-Petch Grain Strengthening: How Shrinking Steel Crystals Triples Strength Without Alloying",
+    "question": "Why does shrinking a steel bar's microscopic crystal grains from 100 µm down to 4 µm nearly triple its yield strength — using the exact same cheap iron atoms?",
+    "parent": "ManufacturingAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "DE",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Annealed coarse steel (100µm)",
+      "sigma0Mpa": 70,
+      "kyMpaUm": 600,
+      "grainUm": 100
+    },
+    {
+      "name": "Hot-rolled mild steel (25µm)",
+      "sigma0Mpa": 70,
+      "kyMpaUm": 600,
+      "grainUm": 25
+    },
+    {
+      "name": "Normalized rail steel (9µm)",
+      "sigma0Mpa": 70,
+      "kyMpaUm": 600,
+      "grainUm": 9
+    },
+    {
+      "name": "HSLA auto steel (4µm)",
+      "sigma0Mpa": 70,
+      "kyMpaUm": 600,
+      "grainUm": 4
+    },
+    {
+      "name": "Ultrafine ferrite (1µm)",
+      "sigma0Mpa": 70,
+      "kyMpaUm": 600,
+      "grainUm": 1
+    },
+    {
+      "name": "Fine aerospace Ti (4µm)",
+      "sigma0Mpa": 80,
+      "kyMpaUm": 400,
+      "grainUm": 4
+    }
+  ]
+}

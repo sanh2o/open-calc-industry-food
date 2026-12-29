@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1269,
+    "slug": "cleanroom-iso-class-air-changes-hepa-energy-kwh",
+    "title": "Semiconductor Cleanroom HVAC Tax: Why Pushing Ultra-Pure Air Burns 400+ Watts Per Square Meter",
+    "question": "Why does a chip fab or sterile pharma cleanroom consume 20× to 40× more electricity per square meter than a normal office building — even when the machines are idle?",
+    "parent": "FacilityAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "KR",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Standard office (4 ACH)",
+      "ach": 4,
+      "areaM2": 1000,
+      "ceilM": 3.5,
+      "pressDropPa": 250
+    },
+    {
+      "name": "ISO Class 8 packaging (20 ACH)",
+      "ach": 20,
+      "areaM2": 1000,
+      "ceilM": 3.5,
+      "pressDropPa": 450
+    },
+    {
+      "name": "ISO Class 7 pharma (60 ACH)",
+      "ach": 60,
+      "areaM2": 1000,
+      "ceilM": 3.5,
+      "pressDropPa": 500
+    },
+    {
+      "name": "ISO Class 6 optics (180 ACH)",
+      "ach": 180,
+      "areaM2": 1000,
+      "ceilM": 3.5,
+      "pressDropPa": 500
+    },
+    {
+      "name": "ISO Class 5 wafer fab (300 ACH)",
+      "ach": 300,
+      "areaM2": 1000,
+      "ceilM": 3.5,
+      "pressDropPa": 500
+    },
+    {
+      "name": "ISO Class 4 lithography (500 ACH)",
+      "ach": 500,
+      "areaM2": 1000,
+      "ceilM": 3.5,
+      "pressDropPa": 550
+    }
+  ]
+}

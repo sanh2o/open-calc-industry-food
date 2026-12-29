@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1265,
+    "slug": "crushing-grinding-bond-work-index-comminution-kwh",
+    "title": "Mining's 3% Global Electricity Secret: Bond's Comminution Law for Crushing Rock to Flour",
+    "question": "Why does grinding copper and gold ore from 12 mm pebbles down to 50 µm talcum-powder dust burn ~3% of all electricity generated on Earth?",
+    "parent": "SubsurfaceQuarry",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "CL",
+      "AU",
+      "PE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cement clinker (45 µm)",
+      "workIndex": 13.5,
+      "feedUm": 15000,
+      "prodUm": 45,
+      "oreGradePct": 100.0
+    },
+    {
+      "name": "Iron ore hematite (150 µm)",
+      "workIndex": 12.8,
+      "feedUm": 12000,
+      "prodUm": 150,
+      "oreGradePct": 60.0
+    },
+    {
+      "name": "Copper porphyry (75 µm, 0.5%)",
+      "workIndex": 14.5,
+      "feedUm": 12000,
+      "prodUm": 75,
+      "oreGradePct": 0.5
+    },
+    {
+      "name": "Fine copper (35 µm, 0.4%)",
+      "workIndex": 14.5,
+      "feedUm": 12000,
+      "prodUm": 35,
+      "oreGradePct": 0.4
+    },
+    {
+      "name": "Hard taconite iron (45 µm)",
+      "workIndex": 21.0,
+      "feedUm": 12000,
+      "prodUm": 45,
+      "oreGradePct": 30.0
+    },
+    {
+      "name": "Low-grade gold (53 µm, 0.0002%)",
+      "workIndex": 16.5,
+      "feedUm": 10000,
+      "prodUm": 53,
+      "oreGradePct": 0.0002
+    }
+  ]
+}

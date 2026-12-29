@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1267,
+    "slug": "metal-fatigue-paris-law-sn-basquin-stress-life",
+    "title": "Metal Fatigue S-N Cliff: Why a 20% Cyclic Stress Overload Cuts Part Lifespan by 6× to 10×",
+    "question": "If a bridge girder, aircraft fuselage, or axle operates well below its static breaking strength, why does a modest +20% stress bump slash its fatigue life by over 80%?",
+    "parent": "ManufacturingAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Nominal steel (0% overload)",
+      "stressMpa": 260,
+      "refStressMpa": 260,
+      "slopeExp": 10,
+      "overloadPct": 0
+    },
+    {
+      "name": "Mild +10% steel overload",
+      "stressMpa": 260,
+      "refStressMpa": 260,
+      "slopeExp": 10,
+      "overloadPct": 10
+    },
+    {
+      "name": "Modest +20% steel overload",
+      "stressMpa": 260,
+      "refStressMpa": 260,
+      "slopeExp": 10,
+      "overloadPct": 20
+    },
+    {
+      "name": "Aluminum +25% (m=8)",
+      "stressMpa": 140,
+      "refStressMpa": 140,
+      "slopeExp": 8,
+      "overloadPct": 25
+    },
+    {
+      "name": "Severe +40% bridge axle",
+      "stressMpa": 260,
+      "refStressMpa": 260,
+      "slopeExp": 10,
+      "overloadPct": 40
+    },
+    {
+      "name": "Notch +50% stress riser",
+      "stressMpa": 260,
+      "refStressMpa": 260,
+      "slopeExp": 10,
+      "overloadPct": 50
+    }
+  ]
+}

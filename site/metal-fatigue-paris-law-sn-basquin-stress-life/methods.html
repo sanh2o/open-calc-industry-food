@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Metal Fatigue S-N Cliff: Why a 20% Cyclic Stress Overload Cuts Part Lifespan by 6× to 10×</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1267</div>
+  <h1>How Metal Fatigue S-N Cliff: Why a 20% Cyclic Stress Overload Cuts Part Lifespan by 6× to 10× is computed</h1>
+  <p class="thesis">Applies Basquin&#x27;s (1910) high-cycle S-N power law N = 10⁶·(σ₆/σ_a)^m across nominal stress, overload ratio, and alloy slope exponent.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">N_f = 10⁶ · (σ₆ / σ_a)^m  |  N_over / N_base = (1 + δ)^(−m)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Basquin, O. H. (1910), Proc. ASTM 10:</strong> The Exponential Law of Endurance Tests.</li><li><strong>Suresh, S. (1998):</strong> Fatigue of Materials, 2nd ed., Cambridge Univ. Press.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Applies to high-cycle elastic fatigue (10⁴–10⁷ cycles); low-cycle plastic yielding follows Coffin-Manson strain-life.</li><li>Corrosive saltwater environments eliminate steel&#x27;s endurance limit and steepen crack-growth rates.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "N \u221d \u03c3^(\u221210)", "brandSub": "Basquin Fatigue", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

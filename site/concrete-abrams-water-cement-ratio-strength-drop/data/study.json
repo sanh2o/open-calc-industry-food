@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1262,
+    "slug": "concrete-abrams-water-cement-ratio-strength-drop",
+    "title": "Abrams' Concrete Law: How One Extra Bucket of Mixing Water Cuts Structural Strength in Half",
+    "question": "Why do structural engineers panic when a site crew adds 'just a little water' to make concrete easier to pour — how fast does compressive strength collapse?",
+    "parent": "FacilityAtlas",
+    "section": "DC",
+    "section_name": "Industry, Materials, Metallurgy & Food Physics IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ultra-dense bridge (w/c=0.35)",
+      "wcRatio": 0.35,
+      "ageDays": 28,
+      "airPct": 2.0
+    },
+    {
+      "name": "Structural M40 (w/c=0.40)",
+      "wcRatio": 0.4,
+      "ageDays": 28,
+      "airPct": 2.0
+    },
+    {
+      "name": "Standard slab (w/c=0.50)",
+      "wcRatio": 0.5,
+      "ageDays": 28,
+      "airPct": 2.0
+    },
+    {
+      "name": "Early 7-day strip (w/c=0.50)",
+      "wcRatio": 0.5,
+      "ageDays": 7,
+      "airPct": 2.0
+    },
+    {
+      "name": "Watered site mix (w/c=0.65)",
+      "wcRatio": 0.65,
+      "ageDays": 28,
+      "airPct": 2.0
+    },
+    {
+      "name": "Soupy unvibrated (w/c=0.75, 5% air)",
+      "wcRatio": 0.75,
+      "ageDays": 28,
+      "airPct": 5.0
+    }
+  ]
+}
