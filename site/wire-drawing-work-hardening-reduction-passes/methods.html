@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Wire Drawing Mechanics: Why You Can&#x27;t Pull Copper From 8 mm to 1 mm in One Pass</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1173</div>
+  <h1>How Wire Drawing Mechanics: Why You Can&#x27;t Pull Copper From 8 mm to 1 mm in One Pass is computed</h1>
+  <p class="thesis">Applies volume-preserving metal plasticity (true strain ε = 2·ln(d₀/d₁)) with a 1.35× friction/redundant-work factor.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">ε_total = 2·ln(d₀ / d₁)  |  Passes = ⌈ε_total / (−ln(1 − r))⌉  |  σ_d / Y ≈ 1.35·(−ln(1 − r))</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Kalpakjian, S. &amp; Schmid, S. (2014):</strong> Manufacturing Engineering and Technology, 7th ed., Ch. 15.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes constant flow stress; severe strain hardening requires intermediate annealing furnaces.</li><li>Specific kWh/ton uses copper density (8.96 g/cm³) as baseline.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u03b5 = ln(A\u2080/A\u2081)", "brandSub": "Wire Drawing", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

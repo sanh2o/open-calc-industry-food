@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1173,
+    "slug": "wire-drawing-work-hardening-reduction-passes",
+    "title": "Wire Drawing Mechanics: Why You Can't Pull Copper From 8 mm to 1 mm in One Pass",
+    "question": "Why must a wire mill thread an 8 mm copper rod through 14 sequential tungsten-carbide dies instead of pulling it straight down to 1 mm wire?",
+    "parent": "ManufacturingAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle 15% pass",
+      "dStartMm": 8.0,
+      "dEndMm": 1.0,
+      "passRedPct": 15,
+      "flowMpa": 240
+    },
+    {
+      "name": "Standard copper (22%/pass)",
+      "dStartMm": 8.0,
+      "dEndMm": 1.0,
+      "passRedPct": 22,
+      "flowMpa": 240
+    },
+    {
+      "name": "Aggressive steel (30%/pass)",
+      "dStartMm": 6.0,
+      "dEndMm": 1.5,
+      "passRedPct": 30,
+      "flowMpa": 550
+    },
+    {
+      "name": "Ultra-fine magnet wire (0.2mm)",
+      "dStartMm": 2.0,
+      "dEndMm": 0.2,
+      "passRedPct": 20,
+      "flowMpa": 240
+    },
+    {
+      "name": "Near frictionless limit (55%)",
+      "dStartMm": 8.0,
+      "dEndMm": 2.0,
+      "passRedPct": 55,
+      "flowMpa": 240
+    },
+    {
+      "name": "Thick rebar rod (12→8 mm)",
+      "dStartMm": 12.0,
+      "dEndMm": 8.0,
+      "passRedPct": 20,
+      "flowMpa": 450
+    }
+  ]
+}

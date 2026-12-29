@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1180,
+    "slug": "spray-drying-milk-powder-droplet-evap-sec",
+    "title": "Spray-Drying Milk Powder: Why Atomizing Into 50 μm Droplets Dries Milk in 0.2 Seconds",
+    "question": "How can a dairy tower blast liquid milk with 190°C scorching hot air without burning it — turning millions of liters into instant powder in mid-air?",
+    "parent": "FarmToTableAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "NZ",
+      "IN",
+      "NL"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pharma inhaler mist (15 μm)",
+      "diamUm": 15,
+      "airTempC": 140
+    },
+    {
+      "name": "Skim milk powder (50 μm)",
+      "diamUm": 50,
+      "airTempC": 185
+    },
+    {
+      "name": "Infant formula (80 μm)",
+      "diamUm": 80,
+      "airTempC": 175
+    },
+    {
+      "name": "Instant coffee (150 μm)",
+      "diamUm": 150,
+      "airTempC": 210
+    },
+    {
+      "name": "Coarse detergent (300 μm)",
+      "diamUm": 300,
+      "airTempC": 220
+    },
+    {
+      "name": "Raindrop-sized (1,000 μm)",
+      "diamUm": 1000,
+      "airTempC": 185
+    }
+  ]
+}

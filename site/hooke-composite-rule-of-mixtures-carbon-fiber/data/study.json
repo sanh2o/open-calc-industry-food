@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1177,
+    "slug": "hooke-composite-rule-of-mixtures-carbon-fiber",
+    "title": "Composite Rule of Mixtures: Why Carbon Fiber Is 20× Stiffer Along the Grain Than Across",
+    "question": "When you embed 60% carbon fibers (230 GPa) in soft epoxy resin (3.5 GPa), why does axial stiffness soar to 139 GPa while sideways stiffness stays stuck at 8.5 GPa?",
+    "parent": "ManufacturingAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pure epoxy resin (0% Vf)",
+      "vfPct": 0,
+      "efGpa": 230,
+      "emGpa": 3.5,
+      "rhoF": 1.78,
+      "rhoM": 1.2
+    },
+    {
+      "name": "Fiberglass boat (50% E-gl)",
+      "vfPct": 50,
+      "efGpa": 72,
+      "emGpa": 3.5,
+      "rhoF": 2.55,
+      "rhoM": 1.2
+    },
+    {
+      "name": "Std Carbon/Epoxy (60% Vf)",
+      "vfPct": 60,
+      "efGpa": 230,
+      "emGpa": 3.5,
+      "rhoF": 1.78,
+      "rhoM": 1.2
+    },
+    {
+      "name": "Aerospace HM Carbon (65%)",
+      "vfPct": 65,
+      "efGpa": 390,
+      "emGpa": 3.5,
+      "rhoF": 1.85,
+      "rhoM": 1.2
+    },
+    {
+      "name": "Kevlar/Epoxy (60% Vf)",
+      "vfPct": 60,
+      "efGpa": 130,
+      "emGpa": 3.5,
+      "rhoF": 1.44,
+      "rhoM": 1.2
+    },
+    {
+      "name": "Chopped short-fiber (30%)",
+      "vfPct": 30,
+      "efGpa": 230,
+      "emGpa": 3.5,
+      "rhoF": 1.78,
+      "rhoM": 1.2
+    }
+  ]
+}

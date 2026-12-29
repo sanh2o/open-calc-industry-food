@@ -1,0 +1,7 @@
+name,transpLKg,soilLossMult,vaporRecovPct,elecKwhKg,netWaterLKg,savedVsFloodPct,litersSavedPerKwh
+"Open flood field",18,13,0,0.3,252.95,0,0
+"Drip-irrigated field",18,3.5,0,0.5,81.95,0.6760229294326943,342
+"Sunlit hydro greenhouse",18,0.15,0,2.5,21.65,0.9144099624431706,92.52
+"Dutch semi-closed GH",18,0.1,65,5,9.05,0.9642221782961059,48.779999999999994
+"Vertical LED farm (recov)",16,0.05,80,22,4.949999999999999,0.9804309152006325,11.272727272727273
+"Desert desal greenhouse",22,0.1,70,7.5,9.750000000000002,0.9614548329709429,32.42666666666666

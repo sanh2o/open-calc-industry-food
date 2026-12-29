@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1178,
+    "slug": "rotary-kiln-cement-residence-time-slope-rpm",
+    "title": "Cement Rotary Kiln Physics: Balancing Slope, Diameter & RPM for 1,450°C Clinker",
+    "question": "How long does crushed limestone spend tumbling through a 60-meter fiery steel cylinder tilted at just 2 degrees — and why does changing RPM by 0.5 rewrite the entire cement chemistry?",
+    "parent": "ManufacturingAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Modern dry precalciner",
+      "lenM": 60,
+      "diamM": 4.5,
+      "slopeDeg": 2.0,
+      "rpm": 3.5,
+      "reposeDeg": 35
+    },
+    {
+      "name": "Slow high-soak burn",
+      "lenM": 60,
+      "diamM": 4.5,
+      "slopeDeg": 2.0,
+      "rpm": 2.0,
+      "reposeDeg": 35
+    },
+    {
+      "name": "Legacy 150 m wet kiln",
+      "lenM": 150,
+      "diamM": 4.2,
+      "slopeDeg": 1.8,
+      "rpm": 1.2,
+      "reposeDeg": 35
+    },
+    {
+      "name": "Lime calciner kiln",
+      "lenM": 80,
+      "diamM": 3.6,
+      "slopeDeg": 2.2,
+      "rpm": 1.8,
+      "reposeDeg": 38
+    },
+    {
+      "name": "Fast 5 RPM push",
+      "lenM": 60,
+      "diamM": 4.5,
+      "slopeDeg": 2.0,
+      "rpm": 5.0,
+      "reposeDeg": 35
+    },
+    {
+      "name": "Pilot lab kiln (12 m)",
+      "lenM": 12,
+      "diamM": 1.2,
+      "slopeDeg": 2.5,
+      "rpm": 2.5,
+      "reposeDeg": 35
+    }
+  ]
+}

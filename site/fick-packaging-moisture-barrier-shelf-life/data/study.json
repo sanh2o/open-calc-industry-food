@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1172,
+    "slug": "fick-packaging-moisture-barrier-shelf-life",
+    "title": "Packaging Moisture Barriers (WVTR): Why Foil Pouches Keep Snacks Crisp 100× Longer",
+    "question": "Why do potato chips go soggy inside a thin polyethylene bag in 5 days of monsoon humidity yet stay crunchy for a full year inside a metallized foil pouch?",
+    "parent": "FarmToTableAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Plain paper / kraft",
+      "wvtr": 400,
+      "bagM2": 0.08,
+      "foodG": 100,
+      "maxGainPct": 2.0,
+      "rhScale": 1.0
+    },
+    {
+      "name": "LDPE thin bag (25 μm)",
+      "wvtr": 18,
+      "bagM2": 0.08,
+      "foodG": 100,
+      "maxGainPct": 2.0,
+      "rhScale": 1.0
+    },
+    {
+      "name": "HDPE liner (40 μm)",
+      "wvtr": 5.0,
+      "bagM2": 0.08,
+      "foodG": 100,
+      "maxGainPct": 2.0,
+      "rhScale": 1.0
+    },
+    {
+      "name": "Metallized BOPP",
+      "wvtr": 0.5,
+      "bagM2": 0.08,
+      "foodG": 100,
+      "maxGainPct": 2.0,
+      "rhScale": 1.0
+    },
+    {
+      "name": "Al-foil 9μm laminate",
+      "wvtr": 0.05,
+      "bagM2": 0.08,
+      "foodG": 100,
+      "maxGainPct": 2.0,
+      "rhScale": 1.0
+    },
+    {
+      "name": "Single-serve 20g Met-BOPP",
+      "wvtr": 0.5,
+      "bagM2": 0.04,
+      "foodG": 20,
+      "maxGainPct": 2.0,
+      "rhScale": 1.0
+    }
+  ]
+}

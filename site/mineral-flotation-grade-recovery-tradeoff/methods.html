@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Mineral Flotation Grade–Recovery Curve: Why Mines Stop at 88% Copper Recovery</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1176</div>
+  <h1>How Mineral Flotation Grade–Recovery Curve: Why Mines Stop at 88% Copper Recovery is computed</h1>
+  <p class="thesis">Stylized chalcopyrite liberation grade–recovery frontier coupled with standard Net Smelter Return (NSR) payable and treatment-charge accounting.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Mass Pull = (Feed · Rec) / Grade(Rec)  |  NSR = 0.96·P_Cu·Feed·Rec − Mass Pull·TC</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Wills, B. A. &amp; Finch, J. A. (2016):</strong> Wills&#x27; Mineral Processing Technology, 8th ed., Ch. 12: Froth Flotation.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Uses stylized liberation exponent; real ore bodies require locked-cycle flotation lab curves.</li><li>Omits precious-metal by-product credits (Au/Ag/Mo) and arsenic penalty clauses.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Grade vs Recov.", "brandSub": "Ore Flotation", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

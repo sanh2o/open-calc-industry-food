@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1175,
+    "slug": "centrifugal-pump-affinity-laws-speed-cube",
+    "title": "Pump & Fan Affinity Laws: Why Slowing a Motor 20% Cuts Electricity in HALF",
+    "question": "Why does installing a Variable Frequency Drive (VFD) to slow an HVAC fan or water pump from 100% to 80% speed slash power consumption by 49% — while throttling with a valve wastes almost all of it?",
+    "parent": "ManufacturingAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Full load (100% flow)",
+      "ratedKw": 100,
+      "flowPct": 100,
+      "staticHeadPct": 0
+    },
+    {
+      "name": "Mild trim (80% · friction)",
+      "ratedKw": 100,
+      "flowPct": 80,
+      "staticHeadPct": 0
+    },
+    {
+      "name": "Night setback (60% · fric.)",
+      "ratedKw": 100,
+      "flowPct": 60,
+      "staticHeadPct": 0
+    },
+    {
+      "name": "Half load (50% · friction)",
+      "ratedKw": 100,
+      "flowPct": 50,
+      "staticHeadPct": 0
+    },
+    {
+      "name": "80% flow · 30% static lift",
+      "ratedKw": 100,
+      "flowPct": 80,
+      "staticHeadPct": 30
+    },
+    {
+      "name": "50% flow · 50% static lift",
+      "ratedKw": 100,
+      "flowPct": 50,
+      "staticHeadPct": 50
+    }
+  ]
+}

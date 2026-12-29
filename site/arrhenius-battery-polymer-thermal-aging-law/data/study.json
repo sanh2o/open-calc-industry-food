@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1171,
+    "slug": "arrhenius-battery-polymer-thermal-aging-law",
+    "title": "Arrhenius Thermal Aging: Why +10°C Halves Battery & Capacitor Calendar Life",
+    "question": "If an electrolytic capacitor or Li-ion battery lasts 10 years in a cool 25°C room, how fast does a hot 55°C car dashboard or rooftop inverter kill it?",
+    "parent": "ManufacturingAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cool cellar (15°C)",
+      "tempC": 15,
+      "refC": 25,
+      "eaEv": 0.65,
+      "baseYrs": 10
+    },
+    {
+      "name": "Room baseline (25°C)",
+      "tempC": 25,
+      "refC": 25,
+      "eaEv": 0.65,
+      "baseYrs": 10
+    },
+    {
+      "name": "Warm attic (35°C)",
+      "tempC": 35,
+      "refC": 25,
+      "eaEv": 0.65,
+      "baseYrs": 10
+    },
+    {
+      "name": "Hot rooftop inverter (45°C)",
+      "tempC": 45,
+      "refC": 25,
+      "eaEv": 0.65,
+      "baseYrs": 10
+    },
+    {
+      "name": "Parked car dash (55°C)",
+      "tempC": 55,
+      "refC": 25,
+      "eaEv": 0.65,
+      "baseYrs": 10
+    },
+    {
+      "name": "85°C HALT test oven",
+      "tempC": 85,
+      "refC": 25,
+      "eaEv": 0.65,
+      "baseYrs": 10
+    }
+  ]
+}

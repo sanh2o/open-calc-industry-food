@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1174,
+    "slug": "hydroponic-transpiration-water-use-vs-field",
+    "title": "Hydroponic vs. Open-Field Water Math: Where the 90% Water Savings Actually Come From",
+    "question": "Do hydroponic lettuce plants drink less water — or does a closed greenhouse simply stop soil seepage, wind evaporation, and condensation loss?",
+    "parent": "FarmToTableAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "AE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Open flood field",
+      "transpLKg": 18,
+      "soilLossMult": 13.0,
+      "vaporRecovPct": 0,
+      "elecKwhKg": 0.3
+    },
+    {
+      "name": "Drip-irrigated field",
+      "transpLKg": 18,
+      "soilLossMult": 3.5,
+      "vaporRecovPct": 0,
+      "elecKwhKg": 0.5
+    },
+    {
+      "name": "Sunlit hydro greenhouse",
+      "transpLKg": 18,
+      "soilLossMult": 0.15,
+      "vaporRecovPct": 0,
+      "elecKwhKg": 2.5
+    },
+    {
+      "name": "Dutch semi-closed GH",
+      "transpLKg": 18,
+      "soilLossMult": 0.1,
+      "vaporRecovPct": 65,
+      "elecKwhKg": 5.0
+    },
+    {
+      "name": "Vertical LED farm (recov)",
+      "transpLKg": 16,
+      "soilLossMult": 0.05,
+      "vaporRecovPct": 80,
+      "elecKwhKg": 22.0
+    },
+    {
+      "name": "Desert desal greenhouse",
+      "transpLKg": 22,
+      "soilLossMult": 0.1,
+      "vaporRecovPct": 70,
+      "elecKwhKg": 7.5
+    }
+  ]
+}

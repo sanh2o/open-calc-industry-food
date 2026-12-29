@@ -1,0 +1,7 @@
+name,thIn,thOut,tcIn,tcOut,counterLmtd,parallelLmtd,parallelPossible,areaSavedPct
+"Gentle oil cooler (no cross)",120,70,20,45,61.657586559410795,54.10106403333613,1,0.12255624891826578
+"Tight parallel pinch",120,60,20,50,53.6082087867433,39.08650337129266,1,0.27088585394111686
+"Near-pinch (58°C vs 55°C)",120,58,20,55,50.29795857070229,27.662454988732936,1,0.4500282760015265
+"Temperature cross (80°C!)",120,50,20,80,34.76059496782208,0,0,1
+"HRV home vent (90% rec)",22,4,2,20,2,0,0,1
+"Pasteurizer regen (85%)",72,14,4,62,10,0,0,1

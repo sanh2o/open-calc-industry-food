@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1176,
+    "slug": "mineral-flotation-grade-recovery-tradeoff",
+    "title": "Mineral Flotation Grade–Recovery Curve: Why Mines Stop at 88% Copper Recovery",
+    "question": "If a copper concentrator can physically squeeze 96% of the metal out of crushed rock, why do engineers deliberately throw 12% of the copper into the tailings pond?",
+    "parent": "SubsurfaceQuarry",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "CL",
+      "PE",
+      "AU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ultra-clean conc (75% rec)",
+      "feedPct": 0.8,
+      "recPct": 75,
+      "cuPrice": 9000,
+      "smeltFee": 180
+    },
+    {
+      "name": "Economic optimum (88% rec)",
+      "feedPct": 0.8,
+      "recPct": 88,
+      "cuPrice": 9000,
+      "smeltFee": 180
+    },
+    {
+      "name": "Pushed recovery (93% rec)",
+      "feedPct": 0.8,
+      "recPct": 93,
+      "cuPrice": 9000,
+      "smeltFee": 180
+    },
+    {
+      "name": "Over-pulled (97% rec)",
+      "feedPct": 0.8,
+      "recPct": 97,
+      "cuPrice": 9000,
+      "smeltFee": 180
+    },
+    {
+      "name": "Low-grade 0.4% ore (88%)",
+      "feedPct": 0.4,
+      "recPct": 88,
+      "cuPrice": 9000,
+      "smeltFee": 180
+    },
+    {
+      "name": "High-grade 1.5% ore (88%)",
+      "feedPct": 1.5,
+      "recPct": 88,
+      "cuPrice": 9000,
+      "smeltFee": 180
+    }
+  ]
+}

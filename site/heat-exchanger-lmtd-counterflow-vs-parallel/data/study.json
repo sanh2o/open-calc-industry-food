@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1179,
+    "slug": "heat-exchanger-lmtd-counterflow-vs-parallel",
+    "title": "Heat Exchanger LMTD: Why Counterflow Beats Parallel Flow Every Single Time",
+    "question": "Why can a counterflow heat exchanger warm cold water ABOVE the hot stream's exit temperature — an impossible feat for parallel-flow pipes?",
+    "parent": "ManufacturingAtlas",
+    "section": "CT",
+    "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle oil cooler (no cross)",
+      "thIn": 120,
+      "thOut": 70,
+      "tcIn": 20,
+      "tcOut": 45
+    },
+    {
+      "name": "Tight parallel pinch",
+      "thIn": 120,
+      "thOut": 60,
+      "tcIn": 20,
+      "tcOut": 50
+    },
+    {
+      "name": "Near-pinch (58°C vs 55°C)",
+      "thIn": 120,
+      "thOut": 58,
+      "tcIn": 20,
+      "tcOut": 55
+    },
+    {
+      "name": "Temperature cross (80°C!)",
+      "thIn": 120,
+      "thOut": 50,
+      "tcIn": 20,
+      "tcOut": 80
+    },
+    {
+      "name": "HRV home vent (90% rec)",
+      "thIn": 22,
+      "thOut": 4,
+      "tcIn": 2,
+      "tcOut": 20
+    },
+    {
+      "name": "Pasteurizer regen (85%)",
+      "thIn": 72,
+      "thOut": 14,
+      "tcIn": 4,
+      "tcOut": 62
+    }
+  ]
+}

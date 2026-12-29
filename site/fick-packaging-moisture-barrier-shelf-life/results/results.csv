@@ -1,0 +1,7 @@
+name,wvtr,bagM2,foodG,maxGainPct,rhScale,maxWaterG,ingressGDay,shelfDays,shelfMonths
+"Plain paper / kraft",400,0.08,100,2,1,2,32,0.0625,0.0020532194480946124
+"LDPE thin bag (25 μm)",18,0.08,100,2,1,2,1.44,1.3888888888888888,0.045627098846546935
+"HDPE liner (40 μm)",5,0.08,100,2,1,2,0.4,5,0.164257555847569
+"Metallized BOPP",0.5,0.08,100,2,1,2,0.04,50,1.6425755584756898
+"Al-foil 9μm laminate",0.05,0.08,100,2,1,2,0.004,500,16.4257555847569
+"Single-serve 20g Met-BOPP",0.5,0.04,20,2,1,0.4,0.02,20,0.657030223390276

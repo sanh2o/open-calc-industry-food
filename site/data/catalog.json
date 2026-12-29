@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (94)",
-  "count": 94,
+  "title": "Manufacturing, Food & Supply Studies (104)",
+  "count": 104,
   "studies": [
     {
       "num": 141,
@@ -2402,6 +2402,276 @@
       "tone": "teal",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1171,
+      "slug": "arrhenius-battery-polymer-thermal-aging-law",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Arrhenius Thermal Aging: Why +10°C Halves Battery & Capacitor Calendar Life",
+      "question": "If an electrolytic capacitor or Li-ion battery lasts 10 years in a cool 25°C room, how fast does a hot 55°C car dashboard or rooftop inverter kill it?",
+      "hook": "Arrhenius reaction kinetics k ∝ exp(−E_a / R·T) accelerates chemical degradation",
+      "key_stat": "Arrhenius reaction kinetics k ∝ exp(−E_a / R·T) accelerates chemical degradation exponentially: at typical polymer/SEI activation energy E_a = 0.65 eV (~63 kJ/mol), heating from 25°C to 55°C speeds aging 10.1× — collapsing a 10-year lifetime into less than 12 months!",
+      "blurb": "Exact Arrhenius thermal acceleration-factor (AF) calculator for electronics, Li-ion batteries, transformer insulation, and accelerated life testing.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1172,
+      "slug": "fick-packaging-moisture-barrier-shelf-life",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Packaging Moisture Barriers (WVTR): Why Foil Pouches Keep Snacks Crisp 100× Longer",
+      "question": "Why do potato chips go soggy inside a thin polyethylene bag in 5 days of monsoon humidity yet stay crunchy for a full year inside a metallized foil pouch?",
+      "hook": "Crisp snacks lose crunch after absorbing just ~2% water by weight (~2 g per 100 g bag)",
+      "key_stat": "Crisp snacks lose crunch after absorbing just ~2% water by weight (~2 g per 100 g bag). Low-density PE leaks moisture at WVTR ≈ 18 g/(m²·day) — hitting 2 g in just 1.4 days in a humid monsoon! Metallized BOPP drops WVTR to 0.5 (50 days) and aluminum foil laminate hits 0.05 (>1 year)!",
+      "blurb": "Fickian packaging water-vapor transmission rate (WVTR) shelf-life calculator comparing LDPE, HDPE, PET, metallized BOPP, and aluminum foil.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1173,
+      "slug": "wire-drawing-work-hardening-reduction-passes",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Wire Drawing Mechanics: Why You Can't Pull Copper From 8 mm to 1 mm in One Pass",
+      "question": "Why must a wire mill thread an 8 mm copper rod through 14 sequential tungsten-carbide dies instead of pulling it straight down to 1 mm wire?",
+      "hook": "Even with ZERO friction, ideal tensile yield snaps the exiting wire once area reduction",
+      "key_stat": "Even with ZERO friction, ideal tensile yield snaps the exiting wire once area reduction exceeds 1 − 1/e = 63.2% (true strain ε = 1.0)! With real die friction, safe pass reductions cap near ~20–25% — meaning shrinking 8 mm rod to 1 mm wire (98.4% total area cut) takes exact 15–18 consecutive dies!",
+      "blurb": "Plasticity wire-drawing mechanics calculator computing true strain, area reduction, ideal 63.2% tensile snap ceiling, and multi-pass die counts.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "CN",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1174,
+      "slug": "hydroponic-transpiration-water-use-vs-field",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Hydroponic vs. Open-Field Water Math: Where the 90% Water Savings Actually Come From",
+      "question": "Do hydroponic lettuce plants drink less water — or does a closed greenhouse simply stop soil seepage, wind evaporation, and condensation loss?",
+      "hook": "Open-field lettuce burns ~250 L of irrigation water per kg harvested (only ~18 L is actual",
+      "key_stat": "Open-field lettuce burns ~250 L of irrigation water per kg harvested (only ~18 L is actual plant transpiration; >90% evaporates from soil or drains past roots!). Standard hydroponics cuts that to ~20 L/kg (−92%), and Dutch dehumidified closed greenhouses recover transpired vapor down to ~4 L/kg — while trading water for ~5–25 kWh/kg of LED/climate power!",
+      "blurb": "Mass-balance water & energy calculator comparing flood-irrigated fields, drip fields, sunlit hydroponic greenhouses, and indoor vertical farms.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "AE",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1175,
+      "slug": "centrifugal-pump-affinity-laws-speed-cube",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Pump & Fan Affinity Laws: Why Slowing a Motor 20% Cuts Electricity in HALF",
+      "question": "Why does installing a Variable Frequency Drive (VFD) to slow an HVAC fan or water pump from 100% to 80% speed slash power consumption by 49% — while throttling with a valve wastes almost all of it?",
+      "hook": "Fluid affinity laws lock Flow ∝ N, Pressure Head ∝ N², and Shaft Power ∝ N³! Slowing a 100",
+      "key_stat": "Fluid affinity laws lock Flow ∝ N, Pressure Head ∝ N², and Shaft Power ∝ N³! Slowing a 100 kW pump to 80% flow via a VFD cuts electricity to 0.80³ = 51.2 kW (saving 48.8 kW nonstop — paying back the VFD in months!), whereas pinching a discharge valve still burns ~88 kW!",
+      "blurb": "Exact centrifugal pump and fan Affinity Laws calculator comparing VFD speed control (N³) against mechanical valve/damper throttling.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1176,
+      "slug": "mineral-flotation-grade-recovery-tradeoff",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Mineral Flotation Grade–Recovery Curve: Why Mines Stop at 88% Copper Recovery",
+      "question": "If a copper concentrator can physically squeeze 96% of the metal out of crushed rock, why do engineers deliberately throw 12% of the copper into the tailings pond?",
+      "hook": "Froth flotation faces an unforgiving hyperbolic trade-off: pushing copper recovery from 88%",
+      "key_stat": "Froth flotation faces an unforgiving hyperbolic trade-off: pushing copper recovery from 88% to 96% pulls in 2.6× more barren gangue rock — crashing concentrate grade from 28% Cu down to 13% Cu and triggering brutal smelter treatment penalties that destroy net mine profit!",
+      "blurb": "Metallurgical froth-flotation grade-recovery calculator optimizing concentrate mass pull, smelter charges, and net smelter return (NSR) per ton of ore.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "CL",
+        "PE",
+        "AU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1177,
+      "slug": "hooke-composite-rule-of-mixtures-carbon-fiber",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Composite Rule of Mixtures: Why Carbon Fiber Is 20× Stiffer Along the Grain Than Across",
+      "question": "When you embed 60% carbon fibers (230 GPa) in soft epoxy resin (3.5 GPa), why does axial stiffness soar to 139 GPa while sideways stiffness stays stuck at 8.5 GPa?",
+      "hook": "Parallel fibers act like parallel springs (Voigt E_L = V_f·E_f + (1−V_f)·E_m = 139.4 GPa!)",
+      "key_stat": "Parallel fibers act like parallel springs (Voigt E_L = V_f·E_f + (1−V_f)·E_m = 139.4 GPa!), whereas transverse loads squeeze fibers and soft glue in SERIES (Reuss 1/E_T = V_f/E_f + (1−V_f)/E_m = 8.5 GPa!) — a massive 16.4× directional anisotropy!",
+      "blurb": "Voigt–Reuss composite micromechanics calculator computing longitudinal stiffness, transverse stiffness, density, and specific stiffness vs. aluminum and steel.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "EU"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1178,
+      "slug": "rotary-kiln-cement-residence-time-slope-rpm",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Cement Rotary Kiln Physics: Balancing Slope, Diameter & RPM for 1,450°C Clinker",
+      "question": "How long does crushed limestone spend tumbling through a 60-meter fiery steel cylinder tilted at just 2 degrees — and why does changing RPM by 0.5 rewrite the entire cement chemistry?",
+      "hook": "Under the US Bureau of Mines Sullivan equation t = 1.77·L·√θ / (S·D·N), a modern 60 m × 4.5",
+      "key_stat": "Under the US Bureau of Mines Sullivan equation t = 1.77·L·√θ / (S·D·N), a modern 60 m × 4.5 m cement kiln tilted 2° at 3.5 RPM keeps raw meal inside for exact 20.5 minutes — long enough to sinter alite crystals at 1,450°C without overheating the refractory bricks!",
+      "blurb": "Exact Sullivan rotary-kiln solids residence-time calculator modeling kiln length, diameter, slope angle, RPM, and angle of repose.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1179,
+      "slug": "heat-exchanger-lmtd-counterflow-vs-parallel",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Heat Exchanger LMTD: Why Counterflow Beats Parallel Flow Every Single Time",
+      "question": "Why can a counterflow heat exchanger warm cold water ABOVE the hot stream's exit temperature — an impossible feat for parallel-flow pipes?",
+      "hook": "When hot oil cools from 120°C → 60°C while warming water from 20°C → 50°C, parallel flow",
+      "key_stat": "When hot oil cools from 120°C → 60°C while warming water from 20°C → 50°C, parallel flow hits a pinch wall (LMTD = 39.1°C) and physically CANNOT ever heat water past 60°C! Flip one pipe into counterflow and LMTD jumps to 53.6°C — cutting required steel area by 27% AND allowing temperature cross!",
+      "blurb": "Exact Log-Mean Temperature Difference (LMTD) heat exchanger calculator comparing parallel vs. counterflow area savings and temperature cross.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1180,
+      "slug": "spray-drying-milk-powder-droplet-evap-sec",
+      "chunk": 108,
+      "section": "CT",
+      "section_name": "Materials, Stoichiometry, Automation & Food Systems III",
+      "title": "Spray-Drying Milk Powder: Why Atomizing Into 50 μm Droplets Dries Milk in 0.2 Seconds",
+      "question": "How can a dairy tower blast liquid milk with 190°C scorching hot air without burning it — turning millions of liters into instant powder in mid-air?",
+      "hook": "Under the d² droplet-evaporation law t_evap = d₀² / K, shrinking droplet diameter 10× cuts",
+      "key_stat": "Under the d² droplet-evaporation law t_evap = d₀² / K, shrinking droplet diameter 10× cuts drying time 100×! Spinning milk off a 15,000 RPM atomizer into 50 μm mist explodes 1 liter into 120 m² of surface area — flash-drying in ~0.18 seconds while evaporative cooling shields milk proteins at ~45°C!",
+      "blurb": "d²-law droplet evaporation and surface-area explosion calculator for dairy spray dryers, instant coffee, and pharmaceutical powders.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "NZ",
+        "IN",
+        "NL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",
