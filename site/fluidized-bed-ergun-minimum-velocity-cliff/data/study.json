@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1366,
+    "slug": "fluidized-bed-ergun-minimum-velocity-cliff",
+    "title": "Fluidized Bed Physics: How Upward Air Turns Sand & Coffee Beans into a Boiling Liquid",
+    "question": "How fast must air blow upward through a bed of sand, pharmaceutical granules, or coffee beans to make solid particles float like boiling water — without blowing them out the chimney?",
+    "parent": "FacilityAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "FCC refinery catalyst (80µm)",
+      "diamMm": 0.08,
+      "rhoP": 1500,
+      "voidage": 0.44,
+      "tempC": 500
+    },
+    {
+      "name": "Fine silica sand (300µm)",
+      "diamMm": 0.3,
+      "rhoP": 2650,
+      "voidage": 0.42,
+      "tempC": 20
+    },
+    {
+      "name": "Pharma tablet granulator",
+      "diamMm": 0.5,
+      "rhoP": 1300,
+      "voidage": 0.43,
+      "tempC": 60
+    },
+    {
+      "name": "Coarse boiler sand (1.0mm)",
+      "diamMm": 1.0,
+      "rhoP": 2650,
+      "voidage": 0.42,
+      "tempC": 850
+    },
+    {
+      "name": "Polymer resin dryer (2.5mm)",
+      "diamMm": 2.5,
+      "rhoP": 950,
+      "voidage": 0.42,
+      "tempC": 90
+    },
+    {
+      "name": "Fluid-bed coffee roaster (6mm)",
+      "diamMm": 6.0,
+      "rhoP": 1150,
+      "voidage": 0.45,
+      "tempC": 200
+    }
+  ]
+}

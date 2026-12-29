@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1368,
+    "slug": "metal-casting-chvorinov-solidification-time",
+    "title": "Foundry Casting Physics: Why Doubling Wall Thickness Quadruples Metal Freezing Time",
+    "question": "Why do thick metal castings develop hollow shrinkage voids unless fed by oversized molten risers — and why does die casting freeze 5× faster than sand casting?",
+    "parent": "ManufacturingAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Die-cast Al housing (1cm)",
+      "thickCm": 1.0,
+      "widthCm": 20,
+      "moldConst": 0.7
+    },
+    {
+      "name": "Sand-cast Al plate (1cm)",
+      "thickCm": 1.0,
+      "widthCm": 20,
+      "moldConst": 3.5
+    },
+    {
+      "name": "Sand-cast bronze plaque (2cm)",
+      "thickCm": 2.0,
+      "widthCm": 20,
+      "moldConst": 3.5
+    },
+    {
+      "name": "Sand-cast flange (4cm)",
+      "thickCm": 4.0,
+      "widthCm": 20,
+      "moldConst": 3.5
+    },
+    {
+      "name": "Iron machine base (8cm)",
+      "thickCm": 8.0,
+      "widthCm": 24,
+      "moldConst": 4.0
+    },
+    {
+      "name": "Heavy iron block (12cm)",
+      "thickCm": 12.0,
+      "widthCm": 24,
+      "moldConst": 4.0
+    }
+  ]
+}

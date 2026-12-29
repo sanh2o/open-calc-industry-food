@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1369,
+    "slug": "compressed-air-factory-leak-orifice-kwh-tax",
+    "title": "Factory Compressed-Air Leaks: How One 3 mm Hissing Pin-Hole Wastes 27,000 kWh a Year",
+    "question": "Why do industrial energy auditors walk silent factory floors on Sunday mornings with ultrasonic leak detectors — and how much electricity escapes one tiny 3 mm air leak?",
+    "parent": "FacilityAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 mm weeping thread (7 bar)",
+      "holeMm": 1.0,
+      "pressBarG": 7,
+      "elecUsdKwh": 0.12,
+      "hoursYr": 8760
+    },
+    {
+      "name": "2 mm worn quick-coupler",
+      "holeMm": 2.0,
+      "pressBarG": 7,
+      "elecUsdKwh": 0.12,
+      "hoursYr": 8760
+    },
+    {
+      "name": "3 mm pinhole (1-shift plant)",
+      "holeMm": 3.0,
+      "pressBarG": 7,
+      "elecUsdKwh": 0.12,
+      "hoursYr": 2500
+    },
+    {
+      "name": "3 mm pinhole (24/7 plant)",
+      "holeMm": 3.0,
+      "pressBarG": 7,
+      "elecUsdKwh": 0.12,
+      "hoursYr": 8760
+    },
+    {
+      "name": "3 mm pinhole at 10 bar (high)",
+      "holeMm": 3.0,
+      "pressBarG": 10,
+      "elecUsdKwh": 0.12,
+      "hoursYr": 8760
+    },
+    {
+      "name": "6 mm open blow-off hose",
+      "holeMm": 6.0,
+      "pressBarG": 7,
+      "elecUsdKwh": 0.12,
+      "hoursYr": 8760
+    }
+  ]
+}

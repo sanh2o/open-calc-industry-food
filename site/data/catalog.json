@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (114)",
-  "count": 114,
+  "title": "Manufacturing, Food & Supply Studies (124)",
+  "count": 124,
   "studies": [
     {
       "num": 141,
@@ -2949,6 +2949,286 @@
         "GLOBAL"
       ],
       "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1361,
+      "slug": "galvanic-corrosion-cathode-anode-area-ratio",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Galvanic Corrosion Area Trap: Why One Steel Bolt in a Copper Plate Dissolves in 90 Days",
+      "question": "Why does a copper rivet in a huge steel ship hull survive 25 years, while a steel rivet in a copper hull gets chewed through in a single season?",
+      "hook": "When dissimilar metals touch in salt water, oxygen reduction across the entire noble",
+      "key_stat": "When dissimilar metals touch in salt water, oxygen reduction across the entire noble cathode concentrates onto the less-noble anode: corrosion rate jumps by (1 + A_c / A_a). At 0.12 mm/yr baseline seawater corrosion, a copper bolt in a steel plate (A_c/A_a = 0.02) corrodes the hull at 0.12 mm/yr (24.5-year life for 3 mm), whereas flipping the metals (A_c/A_a = 100) accelerates steel-bolt loss 101× to 12.1 mm/yr — failing in 90 days!",
+      "blurb": "Electrochemical mixed-potential galvanic corrosion calculator quantifying cathode-to-anode area-ratio acceleration, metal thinning rate, and fastener failure time.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "DE",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1362,
+      "slug": "turbine-blade-larson-miller-creep-life",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Jet Turbine Creep Cliff: Why +50 °C Overheat Cuts Superalloy Blade Life by 91%",
+      "question": "Why do jet engine makers spend billions growing single-crystal blades and drilling microscopic cooling holes just to save 25 °C of metal temperature?",
+      "hook": "Under extreme centrifugal stress at red heat, metal atoms slowly crawl past each other",
+      "key_stat": "Under extreme centrifugal stress at red heat, metal atoms slowly crawl past each other (creep) until the blade snaps. By the Larson-Miller law (P = T_K·(20 + log₁₀ t)), a nickel superalloy rated for 85,100 hours (9.7 yr) at 850 °C drops 91% to just 7,368 hours at 900 °C — and collapses to 779 hours (32 days) at 950 °C! Every +15 °C cuts turbine life in half!",
+      "blurb": "High-temperature metallurgy Larson-Miller creep-rupture calculator computing remaining rupture hours, service years, and the exact temperature-halving margin.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "FR",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1363,
+      "slug": "rice-cooking-starch-gelatinization-diffusion",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Rice Cooking Physics: Why Brown Rice Takes 3× Longer & Pre-Soaking Saves Fuel",
+      "question": "Why does white rice cook in 14 minutes while brown rice takes 40 minutes, why does soaking slash boiling time, and why does mountain rice stay crunchy?",
+      "hook": "Cooking rice is a race for hot water to diffuse radially to the starchy core (t ∝ R²/D(T))",
+      "key_stat": "Cooking rice is a race for hot water to diffuse radially to the starchy core (t ∝ R²/D(T)). At 100 °C, polished white rice (R = 1.0 mm) hydrates in 13.9 minutes — and pre-soaking basmati cuts boiling to 7.0 minutes! Leave the waxy brown bran layer intact (permeability 0.38×) and cook time jumps to 40.3 min; boil at 3,500 m altitude (88 °C) and Arrhenius drag stretches white rice to 21.3 min!",
+      "blurb": "Food-engineering radial moisture-diffusion calculator linking rice grain radius, waxy bran barrier, cooking water temperature (altitude or pressure cooker), and pre-soak hydration.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "JP",
+        "CN",
+        "TH"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1364,
+      "slug": "glass-thermal-shock-borosilicate-vs-soda",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Thermal Shock Glass Shatter: Why Borosilicate Survives Boiling Quenches That Explode Soda-Lime",
+      "question": "Why does pouring 100 °C tea into a cold jam jar crack it instantly, while lab borosilicate shrugs off 200 °C oven-to-counter drops and fused quartz survives red-hot ice baths?",
+      "hook": "When hot glass chills on one face, constrained shrinkage builds tensile stress σ =",
+      "key_stat": "When hot glass chills on one face, constrained shrinkage builds tensile stress σ = E·α·ΔT/(1−ν). Annealed soda-lime glass (α = 9.0 ppm/K) shatters at ΔT_c = 62 °C — failing an 80 °C boiling-water pour (FS = 0.77)! Borosilicate lab glass cuts expansion 2.7× (α = 3.3 ppm/K), lifting ΔT_c to 244 °C, while ultra-low-expansion fused quartz (α = 0.55 ppm/K) survives a 1,083 °C quench!",
+      "blurb": "Materials-science Hasselman thermal-shock calculator comparing soda-lime, tempered bakeware, borosilicate, aluminosilicate, and fused quartz shatter thresholds.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "FR",
+        "JP"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1365,
+      "slug": "milk-homogenization-stokes-creaming-radius",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Milk Homogenization Physics: Why Crushing Fat Globules 8× Smaller Slows Creaming 64×",
+      "question": "Why does raw milk separate a thick cream plug overnight while homogenized supermarket milk stays perfectly uniform for months in a UHT carton?",
+      "hook": "Buoyant fat droplets rise at Stokes velocity v = Δρ·g·d²/(18η) — scaling with diameter",
+      "key_stat": "Buoyant fat droplets rise at Stokes velocity v = Δρ·g·d²/(18η) — scaling with diameter SQUARED! Raw milk fat clusters (8 µm in cold milk) rise at 4.8 mm/hr, building a cream plug across a 20 cm bottle in under 1 day. Blasting milk through a 200-bar homogenizer valve shatters globules to 0.5 µm (16× smaller), slowing creaming 256× to 0.019 mm/hr — taking 221 days to separate!",
+      "blurb": "Dairy emulsion Stokes-creaming calculator linking fat globule diameter, serum viscosity, bottle height, rise speed, and shelf stability days.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "NL",
+        "NZ"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1366,
+      "slug": "fluidized-bed-ergun-minimum-velocity-cliff",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Fluidized Bed Physics: How Upward Air Turns Sand & Coffee Beans into a Boiling Liquid",
+      "question": "How fast must air blow upward through a bed of sand, pharmaceutical granules, or coffee beans to make solid particles float like boiling water — without blowing them out the chimney?",
+      "hook": "Below Ergun's minimum fluidization velocity U_mf, particles sit as a static packed bed",
+      "key_stat": "Below Ergun's minimum fluidization velocity U_mf, particles sit as a static packed bed; above terminal velocity U_t, they blow out the exhaust! For 300 µm silica sand, Ergun balance locks U_mf at 0.106 m/s and blowout U_t at 2.74 m/s (a forgiving 26× operating window). Scale up to 6 mm coffee beans at 200 °C and U_mf leaps to 2.04 m/s with a tight 8.0× window before beans fly up the flue!",
+      "blurb": "Chemical-engineering Ergun fluidized-bed calculator computing Archimedes number, minimum fluidization speed U_mf, terminal blowout speed U_t, and safe operating window.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "CN",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1367,
+      "slug": "brine-curing-fick-salt-diffusion-slab-hours",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Brine Curing & Pickling Clock: Why Doubling Meat or Cheese Thickness Quadruples Cure Days",
+      "question": "Why does dry-brining a 2.5 cm steak season it to the core overnight, while curing a 6 cm pork belly or 10 cm cheddar wheel takes weeks?",
+      "hook": "Salt ions crawl through solid muscle and curd by slow Fickian diffusion (D ≈ 4.5×10⁻¹⁰ m²/s",
+      "key_stat": "Salt ions crawl through solid muscle and curd by slow Fickian diffusion (D ≈ 4.5×10⁻¹⁰ m²/s in lean meat), advancing barely 1.25 cm in 24 hours! Because two-sided slab diffusion scales as thickness SQUARED (t ∝ L²), reaching 85% center equilibrium takes 3.5 days for a 2.5 cm steak, 5.0 days for a 3 cm bacon slab, 20.1 days for a 6 cm belly, and 100 days for a 10 cm cheese wheel!",
+      "blurb": "Fick's second law food-curing calculator computing two-sided salt equilibration hours/days and 24-hour brine penetration depth across meats, pickles, and cheeses.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "ES",
+        "FR",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1368,
+      "slug": "metal-casting-chvorinov-solidification-time",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Foundry Casting Physics: Why Doubling Wall Thickness Quadruples Metal Freezing Time",
+      "question": "Why do thick metal castings develop hollow shrinkage voids unless fed by oversized molten risers — and why does die casting freeze 5× faster than sand casting?",
+      "hook": "Molten metal shrinks 3%–7% as it freezes. By Chvorinov's Rule (t_s = B·(V/A)²), a thin 1 cm",
+      "key_stat": "Molten metal shrinks 3%–7% as it freezes. By Chvorinov's Rule (t_s = B·(V/A)²), a thin 1 cm aluminum plate in green sand (modulus 0.45 cm) freezes in 43 seconds, whereas a 12 cm iron engine block (modulus 3.0 cm) stays liquid for 36 minutes! To prevent hollow shrinkage pores, the foundry riser's modulus must exceed 1.25× the casting's — freezing 56% later!",
+      "blurb": "Foundry metallurgy Chvorinov solidification calculator computing volume-to-surface modulus V/A, total freeze time, and minimum shrinkage-proof riser diameter.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "CN",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1369,
+      "slug": "compressed-air-factory-leak-orifice-kwh-tax",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Factory Compressed-Air Leaks: How One 3 mm Hissing Pin-Hole Wastes 27,000 kWh a Year",
+      "question": "Why do industrial energy auditors walk silent factory floors on Sunday mornings with ultrasonic leak detectors — and how much electricity escapes one tiny 3 mm air leak?",
+      "hook": "Compressed air is the priciest utility in any plant because ~85% of compressor electricity",
+      "key_stat": "Compressed air is the priciest utility in any plant because ~85% of compressor electricity turns into waste heat. Through choked sonic orifice flow at 7 bar gauge, ONE 3 mm fitting leak bleeds 7.22 L/s (15.3 CFM) non-stop — demanding 3.08 kW of continuous compressor power, burning 26,974 kWh and $3,237 every single year! A 6 mm broken coupling wastes $12,948/yr!",
+      "blurb": "Isentropic choked-orifice compressed-air leak calculator quantifying free-air flow loss (L/s), polytropic compressor power (kW), annual kWh, and dollar waste.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "CN",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1370,
+      "slug": "heap-leaching-shrinking-core-copper-gold",
+      "chunk": 127,
+      "section": "DM",
+      "section_name": "Industry, Materials, Chemistry & Food Physics V",
+      "title": "Heap-Leach Shrinking Core: Why Extracting the Last 15% of Copper Takes Longer Than the First 80%",
+      "question": "Why do Chilean copper and Nevada gold heap-leach pads extract half the metal in 50 days yet spend another 260 days chasing the final 15% — and why does crushing rocks smaller speed recovery quadratically?",
+      "hook": "Acid or cyanide trickles into crushed ore boulders from the outside in, leaving a",
+      "key_stat": "Acid or cyanide trickles into crushed ore boulders from the outside in, leaving a thickening leached rock shell that chokes pore diffusion. By Levenspiel's Shrinking-Core law, 12 mm copper oxide ore (τ = 450 d) hits 50% recovery in 50 days and 80% in 168 days — yet squeezing 80% → 95% costs another 143 days! Crushing ore to 6 mm (HPGR) slashes 80% leach time 4× down to 42 days!",
+      "blurb": "Hydrometallurgical Levenspiel shrinking-core pore-diffusion calculator linking ore crush diameter, rock porosity, target recovery X, and leach-pad cycle days.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "CL",
+        "PE",
+        "AU",
+        "US"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Thermal Shock Glass Shatter: Why Borosilicate Survives Boiling Quenches That Explode Soda-Lime</title>
+<meta name="description" content="Why does pouring 100 °C tea into a cold jam jar crack it instantly, while lab borosilicate shrugs off 200 °C oven-to-counter drops and fused quartz survives red-hot ice baths?">
+<meta property="og:title" content="Thermal Shock Glass Shatter: Why Borosilicate Survives Boiling Quenches That Explode Soda-Lime">
+<meta property="og:description" content="Why does pouring 100 °C tea into a cold jam jar crack it instantly, while lab borosilicate shrugs off 200 °C oven-to-counter drops and fused quartz survives red-hot ice baths?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1364 · Industry, Materials, Chemistry &amp; Food Physics V · ManufacturingAtlas · GLOBAL · US · DE · FR · JP</div>
+  <h1>Why does pouring 100 °C tea into a cold jam jar crack it instantly, while lab borosilicate shrugs off 200 °C oven-to-counter drops and fused quartz survives red-hot ice baths?</h1>
+  <p class="thesis" id="thesis">When hot glass chills on one face, constrained shrinkage builds tensile stress σ = E·α·ΔT/(1−ν). Annealed soda-lime glass (α = 9.0 ppm/K) shatters at ΔT_c = 62 °C — failing an 80 °C boiling-water pour (FS = 0.77)! Borosilicate lab glass cuts expansion 2.7× (α = 3.3 ppm/K), lifting ΔT_c to 244 °C, while ultra-low-expansion fused quartz (α = 0.55 ppm/K) survives a 1,083 °C quench!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Critical thermal-shock survival jump ΔT_c (°C) across 6 glass chemistries</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Cutting thermal expansion α from 9.0 to 3.3 ppm/K lifts shatter tolerance from 62 °C (jam jar) to 244 °C (borosilicate).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expansion α, strength σ_f, critical ΔT_c, induced stress, and safety factor across 6 glasses</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>This equation explains the famous &#x27;PYREX vs. pyrex&#x27; kitchen controversy: classic uppercase borosilicate survives 244 °C thermal shocks (oven to wet granite), whereas modern tempered soda-lime is tougher against drops yet shatters violently above ~170 °C thermal shock!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Avoid micro-scratches:</strong> a single knife scratch drops glass surface strength σ_f by 30%–50%, slashing shatter tolerance proportionally.</li><li><strong>Cool slowly, heat safely:</strong> glass is 10× stronger in compression than tension, so sudden COLD quenching on hot glass cracks far more easily than sudden heating.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "\u0394T_c = \u03c3(1\u2212\u03bd)/E\u03b1", "brandSub": "Thermal Shock", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "critDeltaTC", "label": "Soda-lime jar \u0394T_c", "fmt": "n0", "suffix": " \u00b0C", "cls": "bad"}, {"idx": 2, "key": "critDeltaTC", "label": "Tempered soda-lime", "fmt": "n0", "suffix": " \u00b0C", "cls": "warn"}, {"idx": 4, "key": "critDeltaTC", "label": "Borosilicate \u0394T_c", "fmt": "n0", "suffix": " \u00b0C", "cls": "good"}, {"idx": 5, "key": "critDeltaTC", "label": "Fused quartz \u0394T_c", "fmt": "n0", "suffix": " \u00b0C", "cls": "good"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "critDeltaTC";
+const chartFmt = "n0";
+const chartSuffix = " \u00b0C";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Glass Type", "name", "str", false, ""], ["\u03b1 (ppm/K)", "alphaPpmK", "n2", true, ""], ["\u03c3_f", "strengthMpa", "n0", true, " MPa"], ["Crit \u0394T_c", "critDeltaTC", "n0", true, " \u00b0C"], ["Stress", "inducedMpa", "n0", true, " MPa"], ["Safety FS", "safetyFactor", "n2", true, "\u00d7"]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

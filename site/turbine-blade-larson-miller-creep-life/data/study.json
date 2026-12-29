@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1362,
+    "slug": "turbine-blade-larson-miller-creep-life",
+    "title": "Jet Turbine Creep Cliff: Why +50 °C Overheat Cuts Superalloy Blade Life by 91%",
+    "question": "Why do jet engine makers spend billions growing single-crystal blades and drilling microscopic cooling holes just to save 25 °C of metal temperature?",
+    "parent": "ManufacturingAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "FR",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "P91 boiler tube (580°C)",
+      "tempC": 580,
+      "lmpK": 21.0,
+      "cConst": 20
+    },
+    {
+      "name": "Overheated P91 (620°C)",
+      "tempC": 620,
+      "lmpK": 21.0,
+      "cConst": 20
+    },
+    {
+      "name": "Superalloy cruise (850°C)",
+      "tempC": 850,
+      "lmpK": 28.0,
+      "cConst": 20
+    },
+    {
+      "name": "Superalloy hot (880°C)",
+      "tempC": 880,
+      "lmpK": 28.0,
+      "cConst": 20
+    },
+    {
+      "name": "Superalloy +50°C (900°C)",
+      "tempC": 900,
+      "lmpK": 28.0,
+      "cConst": 20
+    },
+    {
+      "name": "Severe overheat (950°C)",
+      "tempC": 950,
+      "lmpK": 28.0,
+      "cConst": 20
+    }
+  ]
+}

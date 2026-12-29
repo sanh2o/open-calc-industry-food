@@ -1,0 +1,7 @@
+name,areaRatio,baseRateMmYr,thicknessMm,accelFactor,galvRateMmYr,lifeYears,lifeDays
+"Copper rivet in steel hull",0.02,0.12,3,1.02,0.1224,24.50980392156863,8952.205882352942
+"Uncoupled bare steel",0,0.12,3,1,0.12,25,9131.25
+"Equal 1:1 flange joint",1,0.12,3,2,0.24,12.5,4565.625
+"Steel clamp on brass pipe",10,0.12,3,11,1.3199999999999998,2.272727272727273,830.1136363636365
+"Steel rivet in copper hull",50,0.12,3,51,6.12,0.49019607843137253,179.0441176470588
+"1% paint scratch (100:1)",100,0.12,3,101,12.12,0.24752475247524755,90.40841584158417

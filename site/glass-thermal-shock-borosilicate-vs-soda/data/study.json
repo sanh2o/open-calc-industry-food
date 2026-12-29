@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1364,
+    "slug": "glass-thermal-shock-borosilicate-vs-soda",
+    "title": "Thermal Shock Glass Shatter: Why Borosilicate Survives Boiling Quenches That Explode Soda-Lime",
+    "question": "Why does pouring 100 °C tea into a cold jam jar crack it instantly, while lab borosilicate shrugs off 200 °C oven-to-counter drops and fused quartz survives red-hot ice baths?",
+    "parent": "ManufacturingAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "FR",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Annealed soda-lime jar",
+      "alphaPpmK": 9.0,
+      "strengthMpa": 50,
+      "modulusGpa": 70,
+      "deltaTC": 80
+    },
+    {
+      "name": "Thick wine bottle (scratched)",
+      "alphaPpmK": 9.0,
+      "strengthMpa": 38,
+      "modulusGpa": 70,
+      "deltaTC": 80
+    },
+    {
+      "name": "Tempered soda-lime dish",
+      "alphaPpmK": 9.0,
+      "strengthMpa": 140,
+      "modulusGpa": 70,
+      "deltaTC": 180
+    },
+    {
+      "name": "Aluminosilicate phone glass",
+      "alphaPpmK": 7.5,
+      "strengthMpa": 180,
+      "modulusGpa": 72,
+      "deltaTC": 180
+    },
+    {
+      "name": "Borosilicate (lab / EU Pyrex)",
+      "alphaPpmK": 3.3,
+      "strengthMpa": 65,
+      "modulusGpa": 63,
+      "deltaTC": 180
+    },
+    {
+      "name": "Fused quartz (SiO₂)",
+      "alphaPpmK": 0.55,
+      "strengthMpa": 55,
+      "modulusGpa": 72,
+      "deltaTC": 500
+    }
+  ]
+}

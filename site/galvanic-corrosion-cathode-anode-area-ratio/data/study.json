@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1361,
+    "slug": "galvanic-corrosion-cathode-anode-area-ratio",
+    "title": "Galvanic Corrosion Area Trap: Why One Steel Bolt in a Copper Plate Dissolves in 90 Days",
+    "question": "Why does a copper rivet in a huge steel ship hull survive 25 years, while a steel rivet in a copper hull gets chewed through in a single season?",
+    "parent": "ManufacturingAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Copper rivet in steel hull",
+      "areaRatio": 0.02,
+      "baseRateMmYr": 0.12,
+      "thicknessMm": 3.0
+    },
+    {
+      "name": "Uncoupled bare steel",
+      "areaRatio": 0.0,
+      "baseRateMmYr": 0.12,
+      "thicknessMm": 3.0
+    },
+    {
+      "name": "Equal 1:1 flange joint",
+      "areaRatio": 1.0,
+      "baseRateMmYr": 0.12,
+      "thicknessMm": 3.0
+    },
+    {
+      "name": "Steel clamp on brass pipe",
+      "areaRatio": 10.0,
+      "baseRateMmYr": 0.12,
+      "thicknessMm": 3.0
+    },
+    {
+      "name": "Steel rivet in copper hull",
+      "areaRatio": 50.0,
+      "baseRateMmYr": 0.12,
+      "thicknessMm": 3.0
+    },
+    {
+      "name": "1% paint scratch (100:1)",
+      "areaRatio": 100.0,
+      "baseRateMmYr": 0.12,
+      "thicknessMm": 3.0
+    }
+  ]
+}

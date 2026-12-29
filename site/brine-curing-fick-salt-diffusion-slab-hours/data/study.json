@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1367,
+    "slug": "brine-curing-fick-salt-diffusion-slab-hours",
+    "title": "Brine Curing & Pickling Clock: Why Doubling Meat or Cheese Thickness Quadruples Cure Days",
+    "question": "Why does dry-brining a 2.5 cm steak season it to the core overnight, while curing a 6 cm pork belly or 10 cm cheddar wheel takes weeks?",
+    "parent": "FarmToTableAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "ES",
+      "FR",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cucumber pickle slice (1.5cm)",
+      "thickCm": 1.5,
+      "diffE10": 6.5,
+      "targetFrac": 0.85
+    },
+    {
+      "name": "Salmon gravlax fillet (2.0cm)",
+      "thickCm": 2.0,
+      "diffE10": 5.0,
+      "targetFrac": 0.85
+    },
+    {
+      "name": "Thick ribeye steak (2.5cm)",
+      "thickCm": 2.5,
+      "diffE10": 4.5,
+      "targetFrac": 0.85
+    },
+    {
+      "name": "Pork belly bacon (3.0cm)",
+      "thickCm": 3.0,
+      "diffE10": 4.5,
+      "targetFrac": 0.85
+    },
+    {
+      "name": "Double-thick belly (6.0cm)",
+      "thickCm": 6.0,
+      "diffE10": 4.5,
+      "targetFrac": 0.85
+    },
+    {
+      "name": "Cheddar cheese wheel (10cm)",
+      "thickCm": 10.0,
+      "diffE10": 2.5,
+      "targetFrac": 0.85
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1365,
+    "slug": "milk-homogenization-stokes-creaming-radius",
+    "title": "Milk Homogenization Physics: Why Crushing Fat Globules 8× Smaller Slows Creaming 64×",
+    "question": "Why does raw milk separate a thick cream plug overnight while homogenized supermarket milk stays perfectly uniform for months in a UHT carton?",
+    "parent": "FarmToTableAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "NL",
+      "NZ"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Raw milk cold clusters (8µm)",
+      "diamUm": 8.0,
+      "viscMpaS": 3.0,
+      "bottleCm": 20
+    },
+    {
+      "name": "Raw buffalo milk (5.5µm)",
+      "diamUm": 5.5,
+      "viscMpaS": 2.2,
+      "bottleCm": 20
+    },
+    {
+      "name": "Raw cow milk warm (4.0µm)",
+      "diamUm": 4.0,
+      "viscMpaS": 1.8,
+      "bottleCm": 20
+    },
+    {
+      "name": "Lightly homogenized (1.5µm)",
+      "diamUm": 1.5,
+      "viscMpaS": 3.0,
+      "bottleCm": 20
+    },
+    {
+      "name": "Commercial UHT milk (0.5µm)",
+      "diamUm": 0.5,
+      "viscMpaS": 3.0,
+      "bottleCm": 20
+    },
+    {
+      "name": "Nano-emulsion creamer (0.2µm)",
+      "diamUm": 0.2,
+      "viscMpaS": 3.0,
+      "bottleCm": 20
+    }
+  ]
+}

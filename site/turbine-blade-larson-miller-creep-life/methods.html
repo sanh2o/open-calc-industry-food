@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Jet Turbine Creep Cliff: Why +50 °C Overheat Cuts Superalloy Blade Life by 91%</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1362</div>
+  <h1>How Jet Turbine Creep Cliff: Why +50 °C Overheat Cuts Superalloy Blade Life by 91% is computed</h1>
+  <p class="thesis">Evaluates the Larson &amp; Miller (1952) Arrhenius time-temperature creep-rupture relation P_LM = T_K·(C + log₁₀ t_r) with exact local temperature sensitivity d(log₁₀ t_r)/dT.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">P_LM = T_K · (C + log₁₀ t_r)  |  t_r = 10^(P_LM / T_K − C)  |  ΔT_half = (0.301 · T_K²) / P_LM</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Larson, F. R. &amp; Miller, J. (1952), Trans. ASME 74:</strong> A Time-Temperature Relationship for Rupture and Creep Stresses.</li><li><strong>Reed, R. C. (2006):</strong> The Superalloys: Fundamentals and Applications, Cambridge Univ. Press.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Holds applied stress fixed via P_LM; real turbine cycles combine creep with thermal-mechanical fatigue (TMF) during takeoff/landing transients.</li><li>Very long extrapolations (&gt;100,000 hr) can deviate if precipitates coarsen or oxidation thins the blade wall.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "T\u00b7(20 + log t)", "brandSub": "Larson-Miller Creep", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

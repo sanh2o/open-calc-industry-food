@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1370,
+    "slug": "heap-leaching-shrinking-core-copper-gold",
+    "title": "Heap-Leach Shrinking Core: Why Extracting the Last 15% of Copper Takes Longer Than the First 80%",
+    "question": "Why do Chilean copper and Nevada gold heap-leach pads extract half the metal in 50 days yet spend another 260 days chasing the final 15% — and why does crushing rocks smaller speed recovery quadratically?",
+    "parent": "SubsurfaceQuarry",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "CL",
+      "PE",
+      "AU",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "HPGR fine ore (6mm, 80%)",
+      "rockMm": 6,
+      "targetRec": 0.8,
+      "porosity": 1.0
+    },
+    {
+      "name": "Standard Cu heap (12mm, 50%)",
+      "rockMm": 12,
+      "targetRec": 0.5,
+      "porosity": 1.0
+    },
+    {
+      "name": "Standard Cu heap (12mm, 80%)",
+      "rockMm": 12,
+      "targetRec": 0.8,
+      "porosity": 1.0
+    },
+    {
+      "name": "Deep chase (12mm, 95%)",
+      "rockMm": 12,
+      "targetRec": 0.95,
+      "porosity": 1.0
+    },
+    {
+      "name": "Fractured oxide (12mm, 80%)",
+      "rockMm": 12,
+      "targetRec": 0.8,
+      "porosity": 1.8
+    },
+    {
+      "name": "Coarse run-of-mine (24mm, 80%)",
+      "rockMm": 24,
+      "targetRec": 0.8,
+      "porosity": 1.0
+    }
+  ]
+}

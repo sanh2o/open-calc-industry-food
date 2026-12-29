@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1363,
+    "slug": "rice-cooking-starch-gelatinization-diffusion",
+    "title": "Rice Cooking Physics: Why Brown Rice Takes 3× Longer & Pre-Soaking Saves Fuel",
+    "question": "Why does white rice cook in 14 minutes while brown rice takes 40 minutes, why does soaking slash boiling time, and why does mountain rice stay crunchy?",
+    "parent": "FarmToTableAtlas",
+    "section": "DM",
+    "section_name": "Industry, Materials, Chemistry & Food Physics V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "JP",
+      "CN",
+      "TH"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Soaked basmati (100°C)",
+      "radiusMm": 0.85,
+      "branFactor": 1.0,
+      "tempC": 100,
+      "soakFrac": 0.3
+    },
+    {
+      "name": "White rice sea-level",
+      "radiusMm": 1.0,
+      "branFactor": 1.0,
+      "tempC": 100,
+      "soakFrac": 0.0
+    },
+    {
+      "name": "Plump Arborio risotto",
+      "radiusMm": 1.25,
+      "branFactor": 1.0,
+      "tempC": 100,
+      "soakFrac": 0.0
+    },
+    {
+      "name": "High-altitude 3500m (88°C)",
+      "radiusMm": 1.0,
+      "branFactor": 1.0,
+      "tempC": 88,
+      "soakFrac": 0.0
+    },
+    {
+      "name": "Pressure-cooked brown (115°C)",
+      "radiusMm": 1.05,
+      "branFactor": 0.38,
+      "tempC": 115,
+      "soakFrac": 0.0
+    },
+    {
+      "name": "Unsoaked brown rice (100°C)",
+      "radiusMm": 1.05,
+      "branFactor": 0.38,
+      "tempC": 100,
+      "soakFrac": 0.0
+    }
+  ]
+}

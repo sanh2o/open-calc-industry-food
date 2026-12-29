@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Fluidized Bed Physics: How Upward Air Turns Sand &amp; Coffee Beans into a Boiling Liquid</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1366</div>
+  <h1>How Fluidized Bed Physics: How Upward Air Turns Sand &amp; Coffee Beans into a Boiling Liquid is computed</h1>
+  <p class="thesis">Solves the Ergun (1952) packed-bed pressure-drop balance ΔP/L = (1−ε)(ρ_p−ρ_g)g exactly for Re_mf alongside Stokes-Newton terminal drag velocity U_t.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">150·(1−ε)/ε³ · Re_mf + (1.75/ε³) · Re_mf² = Ar  |  U_mf = Re_mf · μ_g / (ρ_g · d_p)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Ergun, S. (1952), Chem. Eng. Prog. 48:</strong> Fluid Flow through Packed Columns.</li><li><strong>Kunii, D. &amp; Levenspiel, O. (1991):</strong> Fluidization Engineering, 2nd ed., Butterworth-Heinemann.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes spherical monodisperse Geldart Group B/D particles; very cohesive micron powders (Group C) channel rather than fluidize cleanly.</li><li>Non-spherical flakes or coffee beans increase drag and lower both U_mf and U_t via sphericity ψ &lt; 1.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "U_mf < U < U_t", "brandSub": "Fluidized Bed", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>
