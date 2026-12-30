@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1661,
+    "slug": "raoult-ebullioscopic-pasta-salt-boil-temp-c",
+    "title": "Salting Pasta Water: Why a Spoonful Barely Moves the Boiling Point by 0.1 °C",
+    "question": "Everyone says salting pasta water makes it boil 'way hotter' — how many grams of table salt does it actually take to raise boiling by just 1 °C?",
+    "parent": "FarmToTableAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pinch (2 g/L)",
+      "gramsPerL": 2,
+      "molarMass": 58.44,
+      "vantHoff": 2
+    },
+    {
+      "name": "Chef Pasta (10 g/L)",
+      "gramsPerL": 10,
+      "molarMass": 58.44,
+      "vantHoff": 2
+    },
+    {
+      "name": "Seawater (35 g/L)",
+      "gramsPerL": 35,
+      "molarMass": 58.44,
+      "vantHoff": 2
+    },
+    {
+      "name": "+1 °C Salt (57 g/L)",
+      "gramsPerL": 57,
+      "molarMass": 58.44,
+      "vantHoff": 2
+    },
+    {
+      "name": "Sat Brine (350 g/L)",
+      "gramsPerL": 350,
+      "molarMass": 58.44,
+      "vantHoff": 2
+    },
+    {
+      "name": "Sugar Syrup (500 g)",
+      "gramsPerL": 500,
+      "molarMass": 342.3,
+      "vantHoff": 1
+    }
+  ]
+}

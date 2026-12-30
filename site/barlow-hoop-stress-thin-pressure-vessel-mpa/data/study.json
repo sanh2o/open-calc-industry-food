@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1663,
+    "slug": "barlow-hoop-stress-thin-pressure-vessel-mpa",
+    "title": "Barlow Hoop Stress: Why Hot Dogs & Pressure Pipes Always Split Lengthwise!",
+    "question": "If you over-inflate a steel gas pipe or boil a sausage too hard, why does the crack ALWAYS rip lengthwise instead of snapping straight across?",
+    "parent": "ManufacturingAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Water Main (10 bar)",
+      "pressBar": 10,
+      "diamMm": 500,
+      "wallMm": 10
+    },
+    {
+      "name": "Gas Pipe (80 bar)",
+      "pressBar": 80,
+      "diamMm": 500,
+      "wallMm": 10
+    },
+    {
+      "name": "Thin Can (6 bar)",
+      "pressBar": 6,
+      "diamMm": 66,
+      "wallMm": 0.1
+    },
+    {
+      "name": "SCUBA (200 bar)",
+      "pressBar": 200,
+      "diamMm": 180,
+      "wallMm": 6
+    },
+    {
+      "name": "Double Wall (20 mm)",
+      "pressBar": 80,
+      "diamMm": 500,
+      "wallMm": 20
+    },
+    {
+      "name": "Huge Penstock (2 m)",
+      "pressBar": 30,
+      "diamMm": 2000,
+      "wallMm": 20
+    }
+  ]
+}

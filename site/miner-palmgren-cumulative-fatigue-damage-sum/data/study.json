@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1664,
+    "slug": "miner-palmgren-cumulative-fatigue-damage-sum",
+    "title": "Palmgren–Miner Fatigue Rule: Adding Mixed Bumps Until Metal Snaps at D = 1.0",
+    "question": "If an airplane wing endures 30% of its life at high load and 40% at medium load, how much remaining life is left before D = 1.0 failure?",
+    "parent": "ManufacturingAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fresh (10% + 10%)",
+      "frac1Pct": 10,
+      "frac2Pct": 10,
+      "frac3Pct": 0
+    },
+    {
+      "name": "Mid-Life (25+25%)",
+      "frac1Pct": 25,
+      "frac2Pct": 25,
+      "frac3Pct": 0
+    },
+    {
+      "name": "Used (30+40%)",
+      "frac1Pct": 30,
+      "frac2Pct": 40,
+      "frac3Pct": 0
+    },
+    {
+      "name": "Near Cliff (40+45%)",
+      "frac1Pct": 40,
+      "frac2Pct": 45,
+      "frac3Pct": 5
+    },
+    {
+      "name": "At Failure (100%)",
+      "frac1Pct": 50,
+      "frac2Pct": 30,
+      "frac3Pct": 20
+    },
+    {
+      "name": "Overload (120%)",
+      "frac1Pct": 60,
+      "frac2Pct": 40,
+      "frac3Pct": 20
+    }
+  ]
+}

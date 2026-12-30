@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1665,
+    "slug": "henderson-sorptive-grain-storage-mold-aw-rh",
+    "title": "Grain Storage Water Activity: Why 14% Moisture Wheat Stays Safe While 17% Molds",
+    "question": "If dry stored grain goes from 13% to 17% moisture, why does equilibrium silo humidity suddenly jump past the 70% mold danger line?",
+    "parent": "FarmToTableAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry Safe (11%)",
+      "moistPct": 11,
+      "tempC": 25
+    },
+    {
+      "name": "Standard (13%)",
+      "moistPct": 13,
+      "tempC": 25
+    },
+    {
+      "name": "Threshold (14.5%)",
+      "moistPct": 14.5,
+      "tempC": 25
+    },
+    {
+      "name": "Mold Risk (17%)",
+      "moistPct": 17,
+      "tempC": 25
+    },
+    {
+      "name": "Spoilage (20%)",
+      "moistPct": 20,
+      "tempC": 25
+    },
+    {
+      "name": "Warm Silo (14.5%, 38°C)",
+      "moistPct": 14.5,
+      "tempC": 38
+    }
+  ]
+}

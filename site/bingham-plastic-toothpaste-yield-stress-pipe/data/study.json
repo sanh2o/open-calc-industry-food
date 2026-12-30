@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1668,
+    "slug": "bingham-plastic-toothpaste-yield-stress-pipe",
+    "title": "Bingham Plastic Physics: Why Toothpaste Won't Ooze Until You Squeeze Past τ_y",
+    "question": "Why does toothpaste sit rock-solid on your brush like a solid — then suddenly squirt smoothly through a nozzle like honey?",
+    "parent": "ManufacturingAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ketchup (τ=15 Pa)",
+      "tauY": 15,
+      "lenCm": 8,
+      "diamMm": 6
+    },
+    {
+      "name": "Toothpaste (200 Pa)",
+      "tauY": 200,
+      "lenCm": 8,
+      "diamMm": 6
+    },
+    {
+      "name": "Thin Tip (3 mm)",
+      "tauY": 200,
+      "lenCm": 8,
+      "diamMm": 3
+    },
+    {
+      "name": "Wide Cap (12 mm)",
+      "tauY": 200,
+      "lenCm": 8,
+      "diamMm": 12
+    },
+    {
+      "name": "Concrete (400 Pa, 2m)",
+      "tauY": 400,
+      "lenCm": 200,
+      "diamMm": 100
+    },
+    {
+      "name": "Drill Mud (20 Pa, 50m)",
+      "tauY": 20,
+      "lenCm": 5000,
+      "diamMm": 150
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (144)",
-  "count": 144,
+  "title": "Manufacturing, Food & Supply Studies (154)",
+  "count": 154,
   "studies": [
     {
       "num": 141,
@@ -3769,6 +3769,276 @@
         "IN"
       ],
       "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1661,
+      "slug": "raoult-ebullioscopic-pasta-salt-boil-temp-c",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Salting Pasta Water: Why a Spoonful Barely Moves the Boiling Point by 0.1 °C",
+      "question": "Everyone says salting pasta water makes it boil 'way hotter' — how many grams of table salt does it actually take to raise boiling by just 1 °C?",
+      "hook": "ΔT_b = i · K_b · m hits just +0.18 °C for normal pasta —",
+      "key_stat": "Adding 10 g/L table salt (0.17 mol/kg, i = 2, K_b = 0.512 °C·kg/mol) lifts boiling point just +0.18 °C (100.18 °C)! You need 57 grams per liter (sea water is 35 g/L!) to gain even +1.0 °C!",
+      "blurb": "Exact Raoult / van't Hoff boiling-point elevation calculator debunking the salted-pasta-water myth across salt, sugar, and brine.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1662,
+      "slug": "fick-carburizing-steel-case-hardening-depth",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Steel Case-Hardening Diffusion: Why Doubling Hardened Depth Takes 4× Furnace Time",
+      "question": "If baking steel gears at 925 °C yields a 0.5 mm carbon-hardened skin in 2 hours, how long does a 1.0 mm skin require?",
+      "hook": "Case depth grows strictly as x ∝ √(D · t) —",
+      "key_stat": "Under exact Fick's 2nd-law diffusion (D = 1.58×10⁻¹¹ m²/s @ 925 °C), 2 hours hardens just 0.67 mm — doubling depth to 1.35 mm demands 8 FULL HOURS (4× furnace gas bill)!",
+      "blurb": "Exact Fick's second-law diffusion depth calculator showing the ruthless t ∝ x² time cost of steel carburizing and wafer doping.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1663,
+      "slug": "barlow-hoop-stress-thin-pressure-vessel-mpa",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Barlow Hoop Stress: Why Hot Dogs & Pressure Pipes Always Split Lengthwise!",
+      "question": "If you over-inflate a steel gas pipe or boil a sausage too hard, why does the crack ALWAYS rip lengthwise instead of snapping straight across?",
+      "hook": "Hoop stress σ_h = P·D / (2t) is EXACTLY 2× axial stress —",
+      "key_stat": "Inside a 500 mm steel gas pipeline (wall 10 mm) at 80 bar (8 MPa), longitudinal stress is 100 MPa — yet circumferential hoop stress doubles straight to 200 MPa, explaining why every burst splits lengthwise!",
+      "blurb": "Exact thin-wall pressure-vessel Barlow hoop vs. longitudinal stress calculator with steel safety factor.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1664,
+      "slug": "miner-palmgren-cumulative-fatigue-damage-sum",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Palmgren–Miner Fatigue Rule: Adding Mixed Bumps Until Metal Snaps at D = 1.0",
+      "question": "If an airplane wing endures 30% of its life at high load and 40% at medium load, how much remaining life is left before D = 1.0 failure?",
+      "hook": "Linear damage sum D = Σ (n_i / N_i) —",
+      "key_stat": "Under exact Palmgren–Miner summation, 300k cycles of a 1M-cycle load (0.30) plus 400k of a 1M-cycle load (0.40) consumes 70% of fatigue budget — leaving only 30% reserve margin!",
+      "blurb": "Interactive Palmgren–Miner cumulative fatigue damage calculator tracking consumed life fraction and remaining cycles.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1665,
+      "slug": "henderson-sorptive-grain-storage-mold-aw-rh",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Grain Storage Water Activity: Why 14% Moisture Wheat Stays Safe While 17% Molds",
+      "question": "If dry stored grain goes from 13% to 17% moisture, why does equilibrium silo humidity suddenly jump past the 70% mold danger line?",
+      "hook": "Henderson's isotherm bends steeply into mold territory —",
+      "key_stat": "At 25 °C grain storage, 13% moisture sits at safe 58% RH (zero mold!) — yet just +4 percentage points of moisture (17%) rockets silo humidity straight to 83% RH, kicking off rapid aflatoxin mold growth!",
+      "blurb": "Interactive Henderson (1952) grain sorption isotherm calculator linking wheat/rice moisture % to equilibrium water activity and mold risk.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1666,
+      "slug": "kremser-countercurrent-extraction-stage-yield",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Kremser Extraction Cascade: Why 5 Stages Beat 1 Giant Mixer by 10×",
+      "question": "If one washing tank extracts 50% of a valuable dye or lithium salt, how much more gets captured by splitting into 5 countercurrent stages?",
+      "hook": "Residual slip shrinks exponentially as 1 / (E^(N+1) − 1) —",
+      "key_stat": "At extraction factor E = 1.8, a single equilibrium stage misses 35.7% of product — running 5 countercurrent stages slashes waste straight down to 2.42% (97.6% captured!), a 14.7× cleaner recovery!",
+      "blurb": "Exact Kremser (1930) countercurrent absorption/extraction cascade calculator showing fraction unrecovered across stage count N.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "CN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1667,
+      "slug": "cooper-eaton-powder-metallurgy-compaction-pct",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Powder Compaction Curve: Why Squeezing the Last 5% of Air Takes 10× More Press Force",
+      "question": "When pressing metal powder or pharma pills into solid pellets, why does going from 85% to 95% density cost absurd hydraulic tonnage?",
+      "hook": "Cooper–Eaton double-exponential pore closure —",
+      "key_stat": "Under Cooper–Eaton compaction (a₁=0.55, k₁=80 MPa; a₂=0.45, k₂=500 MPa), pressing loose 60% powder up to 71.6% takes just 120 MPa — yet chasing 95.2% crushes straight past 2,000 MPa (91.2% at 1,000 MPa)!",
+      "blurb": "Interactive Cooper–Eaton (1962) powder-compaction density calculator for pharmaceutical tablets and sintered metal gears.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1668,
+      "slug": "bingham-plastic-toothpaste-yield-stress-pipe",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Bingham Plastic Physics: Why Toothpaste Won't Ooze Until You Squeeze Past τ_y",
+      "question": "Why does toothpaste sit rock-solid on your brush like a solid — then suddenly squirt smoothly through a nozzle like honey?",
+      "hook": "Minimum start pressure P_min = 4·τ_y·L / D —",
+      "key_stat": "Squeezing toothpaste (yield stress τ_y = 200 Pa) through an 8 cm × 6 mm tube nozzle won't move a single millimeter until pressure clears exact P_min = 10.7 kPa — shrink the tip to 3 mm and start pressure doubles to 21.3 kPa!",
+      "blurb": "Exact Bingham plastic yield-stress threshold calculator for toothpaste, wet concrete pumps, ketchup, and drilling mud.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1669,
+      "slug": "henry-law-carbonated-soda-co2-pressure-fizz",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Soda Fizz & Henry's Law: Why Warm Cans Go Flat Twice as Fast",
+      "question": "A sealed soda can holds 3.5 bar of CO₂ — why does popping the tab lose 72% of its dissolved fizz, and why does warm soda erupt twice as wildly?",
+      "hook": "C = k_H(T) · P links bubbles directly to pressure —",
+      "key_stat": "At 4 °C (k_H = 2.67 g/L/bar), a sealed 2.5 bar soda holds 6.67 g/L CO₂ — warm it to 25 °C (k_H = 1.45 g/L/bar) and holding 7 g/L fizz requires 4.83 bar equilibrium pressure, ready to foam straight onto your shirt!",
+      "blurb": "Interactive Henry's law CO₂ solubility & equilibrium headspace-pressure calculator for sodas, beer, and sparkling water.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1670,
+      "slug": "stokes-law-centrifuge-rcf-gforce-sediment-min",
+      "chunk": 157,
+      "section": "EQ",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+      "title": "Centrifuge RCF Math: Turning a 14-Hour Gravity Wait Into a 50-Second Spin",
+      "question": "If red blood cells settle lazily under 1 g gravity, how fast does a 3,000 RPM benchtop centrifuge multiply g-force to crush settling time 1,000×?",
+      "hook": "RCF = 1.118×10⁻⁵ · r(cm) · RPM² —",
+      "key_stat": "Spinning a 10 cm rotor at 3,000 RPM creates 1,006× Earth's gravity (RCF) — slashing a 14-hour settling wait down to just 50 seconds! Leap to 10,000 RPM and RCF rockets past 11,180 g!",
+      "blurb": "Exact centrifuge Relative Centrifugal Force (RCF / g-force) and settling-speedup calculator across rotor radius and RPM.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

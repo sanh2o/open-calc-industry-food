@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1666,
+    "slug": "kremser-countercurrent-extraction-stage-yield",
+    "title": "Kremser Extraction Cascade: Why 5 Stages Beat 1 Giant Mixer by 10×",
+    "question": "If one washing tank extracts 50% of a valuable dye or lithium salt, how much more gets captured by splitting into 5 countercurrent stages?",
+    "parent": "ManufacturingAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "CN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Stage (E=1.8)",
+      "stages": 1,
+      "eFactor": 1.8
+    },
+    {
+      "name": "2 Stages (E=1.8)",
+      "stages": 2,
+      "eFactor": 1.8
+    },
+    {
+      "name": "5 Stages (E=1.8)",
+      "stages": 5,
+      "eFactor": 1.8
+    },
+    {
+      "name": "8 Stages (E=1.8)",
+      "stages": 8,
+      "eFactor": 1.8
+    },
+    {
+      "name": "Weak Solvent (E=1.0)",
+      "stages": 5,
+      "eFactor": 1.0
+    },
+    {
+      "name": "Strong (E=3.0, N=4)",
+      "stages": 4,
+      "eFactor": 3.0
+    }
+  ]
+}

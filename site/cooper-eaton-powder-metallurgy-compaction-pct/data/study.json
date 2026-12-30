@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1667,
+    "slug": "cooper-eaton-powder-metallurgy-compaction-pct",
+    "title": "Powder Compaction Curve: Why Squeezing the Last 5% of Air Takes 10× More Press Force",
+    "question": "When pressing metal powder or pharma pills into solid pellets, why does going from 85% to 95% density cost absurd hydraulic tonnage?",
+    "parent": "ManufacturingAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle (50 MPa)",
+      "pressMpa": 50
+    },
+    {
+      "name": "Tablet (120 MPa)",
+      "pressMpa": 120
+    },
+    {
+      "name": "Sinter (300 MPa)",
+      "pressMpa": 300
+    },
+    {
+      "name": "Heavy (600 MPa)",
+      "pressMpa": 600
+    },
+    {
+      "name": "Extreme (1,000 MPa)",
+      "pressMpa": 1000
+    },
+    {
+      "name": "Diamond (2,000 MPa)",
+      "pressMpa": 2000
+    }
+  ]
+}

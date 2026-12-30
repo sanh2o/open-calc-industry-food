@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1670,
+    "slug": "stokes-law-centrifuge-rcf-gforce-sediment-min",
+    "title": "Centrifuge RCF Math: Turning a 14-Hour Gravity Wait Into a 50-Second Spin",
+    "question": "If red blood cells settle lazily under 1 g gravity, how fast does a 3,000 RPM benchtop centrifuge multiply g-force to crush settling time 1,000×?",
+    "parent": "ManufacturingAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Lab (1,000 RPM)",
+      "rpm": 1000,
+      "radiusCm": 10
+    },
+    {
+      "name": "Blood Spin (3,000)",
+      "rpm": 3000,
+      "radiusCm": 10
+    },
+    {
+      "name": "High Spin (6,000)",
+      "rpm": 6000,
+      "radiusCm": 10
+    },
+    {
+      "name": "Microfuge (10,000)",
+      "rpm": 10000,
+      "radiusCm": 10
+    },
+    {
+      "name": "Short Rotor (5 cm)",
+      "rpm": 3000,
+      "radiusCm": 5
+    },
+    {
+      "name": "Big Rotor (20 cm)",
+      "rpm": 3000,
+      "radiusCm": 20
+    }
+  ]
+}

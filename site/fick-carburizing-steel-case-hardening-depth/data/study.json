@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1662,
+    "slug": "fick-carburizing-steel-case-hardening-depth",
+    "title": "Steel Case-Hardening Diffusion: Why Doubling Hardened Depth Takes 4× Furnace Time",
+    "question": "If baking steel gears at 925 °C yields a 0.5 mm carbon-hardened skin in 2 hours, how long does a 1.0 mm skin require?",
+    "parent": "ManufacturingAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Hr @ 925 °C",
+      "hours": 1,
+      "tempC": 925
+    },
+    {
+      "name": "2 Hr @ 925 °C",
+      "hours": 2,
+      "tempC": 925
+    },
+    {
+      "name": "8 Hr @ 925 °C",
+      "hours": 8,
+      "tempC": 925
+    },
+    {
+      "name": "24 Hr Heavy Gear",
+      "hours": 24,
+      "tempC": 925
+    },
+    {
+      "name": "Cooler 850 °C (8h)",
+      "hours": 8,
+      "tempC": 850
+    },
+    {
+      "name": "Hotter 1000 °C (8h)",
+      "hours": 8,
+      "tempC": 1000
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1669,
+    "slug": "henry-law-carbonated-soda-co2-pressure-fizz",
+    "title": "Soda Fizz & Henry's Law: Why Warm Cans Go Flat Twice as Fast",
+    "question": "A sealed soda can holds 3.5 bar of CO₂ — why does popping the tab lose 72% of its dissolved fizz, and why does warm soda erupt twice as wildly?",
+    "parent": "FarmToTableAtlas",
+    "section": "EQ",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fridge 4 °C (2.5 bar)",
+      "tempC": 4,
+      "pressBar": 2.5
+    },
+    {
+      "name": "Cool 12 °C (2.5 bar)",
+      "tempC": 12,
+      "pressBar": 2.5
+    },
+    {
+      "name": "Room 25 °C (2.5 bar)",
+      "tempC": 25,
+      "pressBar": 2.5
+    },
+    {
+      "name": "Hot Car 40 °C (2.5 bar)",
+      "tempC": 40,
+      "pressBar": 2.5
+    },
+    {
+      "name": "Opened @ 4 °C (0.0004)",
+      "tempC": 4,
+      "pressBar": 0.0004
+    },
+    {
+      "name": "High Fizz (4 bar, 4°C)",
+      "tempC": 4,
+      "pressBar": 4.0
+    }
+  ]
+}
