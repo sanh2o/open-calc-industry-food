@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1765,
+    "slug": "hollomon-strain-hardening-necking-instab",
+    "title": "Hollomon Necking Law: Exact Moment a Stretched Metal Bar Starts Tearing",
+    "question": "When you pull a copper wire or steel strip in a tensile machine, what exact strain triggers sudden local necking?",
+    "parent": "ManufacturingAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Hard Al (n=0.10)",
+      "expN": 0.1,
+      "kMpa": 450
+    },
+    {
+      "name": "Mild Steel (n=0.22)",
+      "expN": 0.22,
+      "kMpa": 530
+    },
+    {
+      "name": "Copper (n=0.35)",
+      "expN": 0.35,
+      "kMpa": 320
+    },
+    {
+      "name": "Stainless 304 (0.45)",
+      "expN": 0.45,
+      "kMpa": 1275
+    },
+    {
+      "name": "Anneal Brass (0.49)",
+      "expN": 0.49,
+      "kMpa": 895
+    },
+    {
+      "name": "High-Mn Steel (0.60)",
+      "expN": 0.6,
+      "kMpa": 1500
+    }
+  ]
+}

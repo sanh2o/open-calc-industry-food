@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1762,
+    "slug": "griffith-brittle-fracture-crack-length-mpa",
+    "title": "Griffith Crack Law: Why One Microscopic Scratch Shatters Window Glass",
+    "question": "Pure defect-free glass resists ~10 GPa — how does a tiny 10 μm invisible scratch drop its snapping strength 100×?",
+    "parent": "ManufacturingAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Nano Flaw (0.1 μm)",
+      "crackUm": 0.1,
+      "eGpa": 70,
+      "gamma": 0.5
+    },
+    {
+      "name": "Tiny Scratch (1 μm)",
+      "crackUm": 1.0,
+      "eGpa": 70,
+      "gamma": 0.5
+    },
+    {
+      "name": "Dust Nick (10 μm)",
+      "crackUm": 10,
+      "eGpa": 70,
+      "gamma": 0.5
+    },
+    {
+      "name": "Hairline (100 μm)",
+      "crackUm": 100,
+      "eGpa": 70,
+      "gamma": 0.5
+    },
+    {
+      "name": "Visible (1 mm)",
+      "crackUm": 1000,
+      "eGpa": 70,
+      "gamma": 0.5
+    },
+    {
+      "name": "Toughened Al₂O₃",
+      "crackUm": 10,
+      "eGpa": 380,
+      "gamma": 1.0
+    }
+  ]
+}

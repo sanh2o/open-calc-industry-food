@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (154)",
-  "count": 154,
+  "title": "Manufacturing, Food & Supply Studies (164)",
+  "count": 164,
   "studies": [
     {
       "num": 141,
@@ -4039,6 +4039,276 @@
         "IN"
       ],
       "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1761,
+      "slug": "euler-column-buckling-critical-slender-kn",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Euler Column Buckling: Why Doubling Pillar Length Cuts Strength by 4×",
+      "question": "If a slim steel column holds 100 kN before snapping sideways, what happens when you build it twice as tall out of the exact same bar?",
+      "hook": "P_cr = π² · E · I / (K · L)² drops with 1 / L² —",
+      "key_stat": "For a 3.0 m pinned steel bar (E = 200 GPa, I = 10⁻⁶ m⁴), Euler buckling triggers at exact 219.3 kN — doubling height to 6.0 m crashes capacity 4× down to 54.8 kN! Fixed ends (K = 0.5) boost it 4× to 877 kN!",
+      "blurb": "Exact Euler (1757) slender-column buckling calculator showing 1/L² height penalty and end-fixity multiplier K.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1762,
+      "slug": "griffith-brittle-fracture-crack-length-mpa",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Griffith Crack Law: Why One Microscopic Scratch Shatters Window Glass",
+      "question": "Pure defect-free glass resists ~10 GPa — how does a tiny 10 μm invisible scratch drop its snapping strength 100×?",
+      "hook": "σ_f = √(2 · E · γ / (π · a)) shrinks as 1 / √a —",
+      "key_stat": "For soda-lime glass (E = 70 GPa, γ = 0.5 J/m²), a 1 μm flaw breaks at 149 MPa — widen that crack 100× to 0.1 mm (barely visible!) and snapping strength plunges 10× straight down to 14.9 MPa!",
+      "blurb": "Exact Griffith (1921) brittle-fracture strength calculator linking surface crack length to sudden glass/ceramic failure stress.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1763,
+      "slug": "goodman-fatigue-mean-stress-safety-margin",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Goodman Fatigue Line: Why Constant Tension Kills Vibrating Bolts Early",
+      "question": "A steel bolt survives ±250 MPa vibration forever at zero mean pull — how much vibration can it take once tightened to 400 MPa static load?",
+      "hook": "σ_a / S_e + σ_m / S_ut ≤ 1.0 sets the safe triangle —",
+      "key_stat": "When endurance limit S_e = 250 MPa and ultimate strength S_ut = 600 MPa, tightening a bolt to 300 MPa static tension cuts allowable alternating vibration straight in HALF down to ±125 MPa!",
+      "blurb": "Exact Modified Goodman fatigue safety-factor calculator mapping mean + alternating stress to infinite-life margins.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "JP"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1764,
+      "slug": "coffin-manson-low-cycle-plastic-fatigue-n",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Coffin–Manson Fatigue: Why Bending a Paperclip Twice as Hard Snaps It 4× Sooner",
+      "question": "When jet-engine blades or solder joints flex plastically every flight/charge, how brutally does doubling strain slash cycle life?",
+      "hook": "Δε_p / 2 = ε'_f · (2 N_f)^c with c ≈ −0.5 —",
+      "key_stat": "Under exact Coffin–Manson scaling (ε'_f = 0.50, c = −0.50), a 1.0% plastic strain amplitude lasts 1,250 cycles — doubling strain straight to 2.0% crushes life 4× down to 313 cycles!",
+      "blurb": "Exact Coffin–Manson (1954) low-cycle plastic-fatigue calculator predicting cycles-to-failure for solder joints and turbine disks.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1765,
+      "slug": "hollomon-strain-hardening-necking-instab",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Hollomon Necking Law: Exact Moment a Stretched Metal Bar Starts Tearing",
+      "question": "When you pull a copper wire or steel strip in a tensile machine, what exact strain triggers sudden local necking?",
+      "hook": "Considère criterion proves true strain ε_u = n —",
+      "key_stat": "Under Hollomon's law σ = K·ε^n, true uniform elongation ALWAYS equals exact hardening exponent n! Mild steel (n = 0.22) necks at 22% strain (+24.6% length!) — annealed brass (n = 0.49) stretches +63% before tearing!",
+      "blurb": "Exact Hollomon–Considère tensile instability calculator predicting necking strain, engineering elongation, and peak stress.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1766,
+      "slug": "merchant-metal-cutting-shear-plane-force",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Merchant Metal Cutting: Exact Optimal Shear Angle Inside a Lathe Chip",
+      "question": "When a steel lathe peels a curly ribbon off a shaft, what exact angle minimizes cutting force?",
+      "hook": "φ = 45° + α/2 − β/2 (Merchant's 1945 rule) —",
+      "key_stat": "Under exact Merchant minimum-energy cutting (rake α = 10°, friction β = 30°), the chip shears cleanly at φ = 35.0°! Lubing friction down to β = 15° lifts φ to 42.5° — slashing cutting force by 23.6%!",
+      "blurb": "Exact Merchant (1945) orthogonal metal-cutting shear-angle and chip-compression calculator.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1767,
+      "slug": "langmuir-adsorption-isotherm-catalyst-site",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Langmuir Adsorption Curve: Why Catalysts Saturate at High Gas Pressure",
+      "question": "If doubling gas pressure doubles reaction speed at low pressure, why does it completely stall flat once the catalyst fills up?",
+      "hook": "θ = (K · P) / (1 + K · P) saturates smoothly to 1.0 —",
+      "key_stat": "When equilibrium constant K = 0.50 bar⁻¹, 0.2 bar covers just 9.1% of sites, exact 2.0 bar fills 50.0% (half-saturated!), and 20 bar fills 90.9% — past there, extra pressure barely adds output!",
+      "blurb": "Exact Langmuir (1916) surface-coverage isotherm calculator linking gas pressure to catalyst saturation.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "CN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1768,
+      "slug": "eyring-transition-state-reaction-rate-temp",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Eyring Reaction Rate: How +10 °C Doubles Chemical Speed via Barrier ΔG‡",
+      "question": "Why does raising a chemical reactor or oven by just 10 °C suddenly double reaction speed without adding catalysts?",
+      "hook": "k = (k_B T / h) · exp(−ΔG‡ / RT) —",
+      "key_stat": "For an activation barrier ΔG‡ = 75 kJ/mol, reaction speed jumps 2.76× from 25 °C → 35 °C — and rockets straight to 548× at 100 °C!",
+      "blurb": "Exact Eyring (1935) transition-state-theory rate-constant calculator comparing reaction speed multipliers across temperature & barrier ΔG‡.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1769,
+      "slug": "q10-food-spoilage-cold-chain-shelf-life-d",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Q₁₀ Cold-Chain Clock: How Leaving Milk at 24 °C Costs 4 Days of Fridge Life",
+      "question": "If fresh milk spoils in 10 days inside a 4 °C fridge, how many hours does it last sitting on a warm 24 °C counter?",
+      "hook": "Shelf life = L₀ · Q₁₀^(−ΔT / 10) —",
+      "key_stat": "At classic biological Q₁₀ = 2.5, milk lasting 10.0 days at 4 °C drops to just 4.0 days at 14 °C — and only 1.6 days (38 hours!) sitting at 24 °C room temperature!",
+      "blurb": "Exact Q₁₀ cold-chain food-spoilage shelf-life calculator quantifying temperature-abuse losses for milk, produce, and vaccines.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1770,
+      "slug": "f0-autoclave-botulinum-12d-sterilization-m",
+      "chunk": 167,
+      "section": "FA",
+      "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+      "title": "Autoclave F₀ Math: Why 131 °C Sterilizes Cans 10× Faster Than 121 °C",
+      "question": "Every 10 °C above 121.1 °C crushes bacteria 10× faster (z = 10 °C) — how short is the exact steam hold time for botulinum 12D safety?",
+      "hook": "F₀ = t · 10^((T − 121.1) / 10) —",
+      "key_stat": "Standard 12D canning safety targets F₀ = 3.0 minutes at 121.1 °C (10⁻¹² survival!). Drop to 111.1 °C and safe cook time explodes 10× to 30 min — jump to 131.1 °C and it finishes in just 18 seconds!",
+      "blurb": "Exact thermal-sterilization F₀ equivalence calculator showing how z = 10 °C compresses canning and autoclave hold times.",
+      "parent": "FarmToTableAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

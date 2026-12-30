@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1768,
+    "slug": "eyring-transition-state-reaction-rate-temp",
+    "title": "Eyring Reaction Rate: How +10 °C Doubles Chemical Speed via Barrier ΔG‡",
+    "question": "Why does raising a chemical reactor or oven by just 10 °C suddenly double reaction speed without adding catalysts?",
+    "parent": "ManufacturingAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cold 5 °C (75 kJ)",
+      "tempC": 5,
+      "dgKj": 75
+    },
+    {
+      "name": "Room 25 °C (75 kJ)",
+      "tempC": 25,
+      "dgKj": 75
+    },
+    {
+      "name": "Warm 35 °C (75 kJ)",
+      "tempC": 35,
+      "dgKj": 75
+    },
+    {
+      "name": "Hot 60 °C (75 kJ)",
+      "tempC": 60,
+      "dgKj": 75
+    },
+    {
+      "name": "Boil 100 °C (75 kJ)",
+      "tempC": 100,
+      "dgKj": 75
+    },
+    {
+      "name": "Catalyzed (60 kJ, 25°)",
+      "tempC": 25,
+      "dgKj": 60
+    }
+  ]
+}

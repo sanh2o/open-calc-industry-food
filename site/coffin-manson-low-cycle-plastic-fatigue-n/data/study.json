@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1764,
+    "slug": "coffin-manson-low-cycle-plastic-fatigue-n",
+    "title": "Coffin–Manson Fatigue: Why Bending a Paperclip Twice as Hard Snaps It 4× Sooner",
+    "question": "When jet-engine blades or solder joints flex plastically every flight/charge, how brutally does doubling strain slash cycle life?",
+    "parent": "ManufacturingAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle (0.5%)",
+      "strainPct": 0.5,
+      "ductility": 0.5,
+      "expC": -0.5
+    },
+    {
+      "name": "Moderate (1.0%)",
+      "strainPct": 1.0,
+      "ductility": 0.5,
+      "expC": -0.5
+    },
+    {
+      "name": "Double (2.0%)",
+      "strainPct": 2.0,
+      "ductility": 0.5,
+      "expC": -0.5
+    },
+    {
+      "name": "Severe (4.0%)",
+      "strainPct": 4.0,
+      "ductility": 0.5,
+      "expC": -0.5
+    },
+    {
+      "name": "Ductile Cu (0.80)",
+      "strainPct": 1.0,
+      "ductility": 0.8,
+      "expC": -0.5
+    },
+    {
+      "name": "Steep c = −0.60",
+      "strainPct": 1.0,
+      "ductility": 0.5,
+      "expC": -0.6
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1763,
+    "slug": "goodman-fatigue-mean-stress-safety-margin",
+    "title": "Goodman Fatigue Line: Why Constant Tension Kills Vibrating Bolts Early",
+    "question": "A steel bolt survives ±250 MPa vibration forever at zero mean pull — how much vibration can it take once tightened to 400 MPa static load?",
+    "parent": "ManufacturingAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Zero Mean (0, 200)",
+      "sigAlt": 200,
+      "sigMean": 0,
+      "se": 250,
+      "sut": 600
+    },
+    {
+      "name": "Safe Preload (100, 200)",
+      "sigAlt": 100,
+      "sigMean": 200,
+      "se": 250,
+      "sut": 600
+    },
+    {
+      "name": "Exact Line (125, 300)",
+      "sigAlt": 125,
+      "sigMean": 300,
+      "se": 250,
+      "sut": 600
+    },
+    {
+      "name": "Over-Loaded (180, 300)",
+      "sigAlt": 180,
+      "sigMean": 300,
+      "se": 250,
+      "sut": 600
+    },
+    {
+      "name": "High Static (50, 500)",
+      "sigAlt": 50,
+      "sigMean": 500,
+      "se": 250,
+      "sut": 600
+    },
+    {
+      "name": "Strong Alloy (S_ut=900)",
+      "sigAlt": 125,
+      "sigMean": 300,
+      "se": 380,
+      "sut": 900
+    }
+  ]
+}

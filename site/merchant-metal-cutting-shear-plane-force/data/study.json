@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1766,
+    "slug": "merchant-metal-cutting-shear-plane-force",
+    "title": "Merchant Metal Cutting: Exact Optimal Shear Angle Inside a Lathe Chip",
+    "question": "When a steel lathe peels a curly ribbon off a shaft, what exact angle minimizes cutting force?",
+    "parent": "ManufacturingAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry Heavy (α=0°, β=35°)",
+      "rakeDeg": 0,
+      "fricDeg": 35
+    },
+    {
+      "name": "Standard (α=10°, β=30°)",
+      "rakeDeg": 10,
+      "fricDeg": 30
+    },
+    {
+      "name": "Lubed (α=10°, β=15°)",
+      "rakeDeg": 10,
+      "fricDeg": 15
+    },
+    {
+      "name": "Sharp Tool (α=25°, 20°)",
+      "rakeDeg": 25,
+      "fricDeg": 20
+    },
+    {
+      "name": "Neg Rake (−5°, β=25°)",
+      "rakeDeg": -5,
+      "fricDeg": 25
+    },
+    {
+      "name": "Low-Fric DLC (15°, 10°)",
+      "rakeDeg": 15,
+      "fricDeg": 10
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1769,
+    "slug": "q10-food-spoilage-cold-chain-shelf-life-d",
+    "title": "Q₁₀ Cold-Chain Clock: How Leaving Milk at 24 °C Costs 4 Days of Fridge Life",
+    "question": "If fresh milk spoils in 10 days inside a 4 °C fridge, how many hours does it last sitting on a warm 24 °C counter?",
+    "parent": "FarmToTableAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Chilled 0 °C",
+      "tempC": 0,
+      "baseDays": 10,
+      "q10": 2.5
+    },
+    {
+      "name": "Fridge 4 °C (Ref)",
+      "tempC": 4,
+      "baseDays": 10,
+      "q10": 2.5
+    },
+    {
+      "name": "Weak Cool 10 °C",
+      "tempC": 10,
+      "baseDays": 10,
+      "q10": 2.5
+    },
+    {
+      "name": "Cool Room 14 °C",
+      "tempC": 14,
+      "baseDays": 10,
+      "q10": 2.5
+    },
+    {
+      "name": "Room 24 °C",
+      "tempC": 24,
+      "baseDays": 10,
+      "q10": 2.5
+    },
+    {
+      "name": "Summer Truck 34 °C",
+      "tempC": 34,
+      "baseDays": 10,
+      "q10": 2.5
+    }
+  ]
+}

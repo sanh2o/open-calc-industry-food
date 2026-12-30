@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1767,
+    "slug": "langmuir-adsorption-isotherm-catalyst-site",
+    "title": "Langmuir Adsorption Curve: Why Catalysts Saturate at High Gas Pressure",
+    "question": "If doubling gas pressure doubles reaction speed at low pressure, why does it completely stall flat once the catalyst fills up?",
+    "parent": "ManufacturingAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sparse (0.2 bar)",
+      "pressBar": 0.2,
+      "kPerBar": 0.5
+    },
+    {
+      "name": "Low (1.0 bar)",
+      "pressBar": 1.0,
+      "kPerBar": 0.5
+    },
+    {
+      "name": "Half-Full (2.0 bar)",
+      "pressBar": 2.0,
+      "kPerBar": 0.5
+    },
+    {
+      "name": "High (10 bar)",
+      "pressBar": 10.0,
+      "kPerBar": 0.5
+    },
+    {
+      "name": "Saturated (20 bar)",
+      "pressBar": 20.0,
+      "kPerBar": 0.5
+    },
+    {
+      "name": "Strong Bind (K=2.0)",
+      "pressBar": 2.0,
+      "kPerBar": 2.0
+    }
+  ]
+}

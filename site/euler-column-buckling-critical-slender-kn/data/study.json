@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1761,
+    "slug": "euler-column-buckling-critical-slender-kn",
+    "title": "Euler Column Buckling: Why Doubling Pillar Length Cuts Strength by 4×",
+    "question": "If a slim steel column holds 100 kN before snapping sideways, what happens when you build it twice as tall out of the exact same bar?",
+    "parent": "ManufacturingAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Short (1.5 m, Pinned)",
+      "lenM": 1.5,
+      "kEnd": 1.0,
+      "iCm4": 100
+    },
+    {
+      "name": "Base (3.0 m, Pinned)",
+      "lenM": 3.0,
+      "kEnd": 1.0,
+      "iCm4": 100
+    },
+    {
+      "name": "Double (6.0 m, Pinned)",
+      "lenM": 6.0,
+      "kEnd": 1.0,
+      "iCm4": 100
+    },
+    {
+      "name": "Fixed Both (K=0.5)",
+      "lenM": 3.0,
+      "kEnd": 0.5,
+      "iCm4": 100
+    },
+    {
+      "name": "Cantilever (K=2.0)",
+      "lenM": 3.0,
+      "kEnd": 2.0,
+      "iCm4": 100
+    },
+    {
+      "name": "Stiffer Beam (300 cm⁴)",
+      "lenM": 3.0,
+      "kEnd": 1.0,
+      "iCm4": 300
+    }
+  ]
+}

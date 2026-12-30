@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1770,
+    "slug": "f0-autoclave-botulinum-12d-sterilization-m",
+    "title": "Autoclave F₀ Math: Why 131 °C Sterilizes Cans 10× Faster Than 121 °C",
+    "question": "Every 10 °C above 121.1 °C crushes bacteria 10× faster (z = 10 °C) — how short is the exact steam hold time for botulinum 12D safety?",
+    "parent": "FarmToTableAtlas",
+    "section": "FA",
+    "section_name": "Industry, Food, Materials & Supply-Chain Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow 111.1 °C (30 m)",
+      "tempC": 111.1,
+      "holdMin": 30
+    },
+    {
+      "name": "Classic 121.1 °C (3 m)",
+      "tempC": 121.1,
+      "holdMin": 3
+    },
+    {
+      "name": "Medical 121.1 °C (15 m)",
+      "tempC": 121.1,
+      "holdMin": 15
+    },
+    {
+      "name": "Fast 131.1 °C (0.3 m)",
+      "tempC": 131.1,
+      "holdMin": 0.3
+    },
+    {
+      "name": "UHT 141.1 °C (0.03 m)",
+      "tempC": 141.1,
+      "holdMin": 0.03
+    },
+    {
+      "name": "Too Cool 101.1 °C (3m)",
+      "tempC": 101.1,
+      "holdMin": 3
+    }
+  ]
+}
