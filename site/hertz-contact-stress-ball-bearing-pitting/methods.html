@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Ball-Bearing L10 Fatigue Life: Why +25% Overload Slashes Bearing Lifespan in Half</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1469</div>
+  <h1>How Ball-Bearing L10 Fatigue Life: Why +25% Overload Slashes Bearing Lifespan in Half is computed</h1>
+  <p class="thesis">Exact ISO 281 L₁₀ rolling-bearing fatigue scaling normalized to 20,000 hr at rated load and 1,500 RPM.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">L₁₀ = L_ref · (1500 / n) · (P₀ / P)^p   (p = 3 ball, 10/3 roller)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>ISO 281:2007 / Lundberg &amp; Palmgren (1947):</strong> Rolling bearings — Dynamic load ratings and rating life.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes clean full-film elastohydrodynamic lubrication; dust ingress or moisture drastically shortens actual life.</li><li>Ignores fatigue-load limit below which ultra-lightly loaded clean bearings may run indefinitely.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Bearing L10", "brandSub": "Cubic Overload Cliff", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

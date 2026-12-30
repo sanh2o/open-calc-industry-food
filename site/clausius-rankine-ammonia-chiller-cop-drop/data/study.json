@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1468,
+    "slug": "clausius-rankine-ammonia-chiller-cop-drop",
+    "title": "Cold-Storage Chiller COP Cliff: Why −25 °C Freezers Burn 2.8× More Power Than +2 °C Coolers",
+    "question": "If a cold-chain warehouse cools produce to +2 °C vs. deep-freezing shrimp at −25 °C on a 35 °C summer afternoon, how sharply does chiller COP collapse?",
+    "parent": "FacilityAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "AC Chiller (+7 °C)",
+      "evapC": 7,
+      "condC": 40,
+      "carnotFrac": 0.55
+    },
+    {
+      "name": "Milk Cooler (+2 °C)",
+      "evapC": 2,
+      "condC": 40,
+      "carnotFrac": 0.55
+    },
+    {
+      "name": "Ice Bank (−5 °C)",
+      "evapC": -5,
+      "condC": 40,
+      "carnotFrac": 0.55
+    },
+    {
+      "name": "Frozen Food (−18 °C)",
+      "evapC": -18,
+      "condC": 40,
+      "carnotFrac": 0.55
+    },
+    {
+      "name": "Deep Freeze (−25 °C)",
+      "evapC": -25,
+      "condC": 40,
+      "carnotFrac": 0.55
+    },
+    {
+      "name": "Heatwave Cond (50 °C)",
+      "evapC": -18,
+      "condC": 50,
+      "carnotFrac": 0.55
+    }
+  ]
+}

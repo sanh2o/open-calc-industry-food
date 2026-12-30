@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1464,
+    "slug": "concrete-nurse-saul-maturity-winter-curing",
+    "title": "Concrete Winter Curing (Nurse–Saul): Why 5 °C Halts Strength Gain 4× Longer",
+    "question": "If fresh concrete hits stripping strength in 3 days at 20 °C, how many agonizing days must contractors wait during a 5 °C cold snap before removing formwork?",
+    "parent": "FacilityAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Hot Summer (35 °C)",
+      "tempC": 35,
+      "targetMatCd": 100
+    },
+    {
+      "name": "Ideal Lab (20 °C)",
+      "tempC": 20,
+      "targetMatCd": 100
+    },
+    {
+      "name": "Cool Autumn (10 °C)",
+      "tempC": 10,
+      "targetMatCd": 100
+    },
+    {
+      "name": "Cold Snap (5 °C)",
+      "tempC": 5,
+      "targetMatCd": 100
+    },
+    {
+      "name": "Near Freeze (0 °C)",
+      "tempC": 0,
+      "targetMatCd": 100
+    },
+    {
+      "name": "Deep Freeze (−5 °C)",
+      "tempC": -5,
+      "targetMatCd": 100
+    }
+  ]
+}

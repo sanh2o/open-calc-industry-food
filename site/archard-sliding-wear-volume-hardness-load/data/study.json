@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1470,
+    "slug": "archard-sliding-wear-volume-hardness-load",
+    "title": "Archard Sliding Wear Law: Why Case-Hardening a Gear From 200 to 700 HV Triples Life",
+    "question": "If two steel gears slide under heavy load for 10,000 km of cumulative tooth contact, how much worn metal disappears — and why does surface hardness dominate?",
+    "parent": "ManufacturingAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Soft Steel (200 HV)",
+      "hardnessHv": 200,
+      "loadN": 500,
+      "slideKm": 10
+    },
+    {
+      "name": "Alloy Steel (350 HV)",
+      "hardnessHv": 350,
+      "loadN": 500,
+      "slideKm": 10
+    },
+    {
+      "name": "Quenched (500 HV)",
+      "hardnessHv": 500,
+      "loadN": 500,
+      "slideKm": 10
+    },
+    {
+      "name": "Case-Hard (700 HV)",
+      "hardnessHv": 700,
+      "loadN": 500,
+      "slideKm": 10
+    },
+    {
+      "name": "Nitrided (1000 HV)",
+      "hardnessHv": 1000,
+      "loadN": 500,
+      "slideKm": 10
+    },
+    {
+      "name": "2× Overload (350 HV)",
+      "hardnessHv": 350,
+      "loadN": 1000,
+      "slideKm": 10
+    }
+  ]
+}

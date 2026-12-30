@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1461,
+    "slug": "griffith-brittle-fracture-crack-stress-sqrt",
+    "title": "Griffith Brittle Fracture: Why a 0.1 mm Microscopic Scratch Shatters Glass 10× Earlier",
+    "question": "If flawless glass holds >3,000 MPa of tension in theory, why does a tiny 0.1 mm hairline surface crack drop real-world strength below 40 MPa?",
+    "parent": "ManufacturingAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Glass (10 μm flaw)",
+      "kic": 0.75,
+      "crackMm": 0.01,
+      "appliedMpa": 40
+    },
+    {
+      "name": "Glass (100 μm scratch)",
+      "kic": 0.75,
+      "crackMm": 0.1,
+      "appliedMpa": 40
+    },
+    {
+      "name": "Glass (1 mm chip)",
+      "kic": 0.75,
+      "crackMm": 1.0,
+      "appliedMpa": 40
+    },
+    {
+      "name": "Ceramic (K_Ic=3.5)",
+      "kic": 3.5,
+      "crackMm": 0.1,
+      "appliedMpa": 40
+    },
+    {
+      "name": "Aluminum (K_Ic=30)",
+      "kic": 30,
+      "crackMm": 1.0,
+      "appliedMpa": 200
+    },
+    {
+      "name": "Steel (K_Ic=60)",
+      "kic": 60,
+      "crackMm": 1.0,
+      "appliedMpa": 200
+    }
+  ]
+}

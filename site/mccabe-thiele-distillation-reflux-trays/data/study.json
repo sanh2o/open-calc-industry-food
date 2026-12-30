@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1463,
+    "slug": "mccabe-thiele-distillation-reflux-trays",
+    "title": "Fenske Distillation Minimum Trays: Why Water–Methanol Is Easy While Isotopes Take 500 Trays",
+    "question": "If you boil two liquids to separate them at 99% purity, why does relative volatility α = 1.05 explode column height 40× over α = 2.5?",
+    "parent": "ManufacturingAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Easy Split (α=3.0)",
+      "alpha": 3.0,
+      "purityPct": 99
+    },
+    {
+      "name": "Ethanol/Hex (α=2.5)",
+      "alpha": 2.5,
+      "purityPct": 99
+    },
+    {
+      "name": "Benzene/Tol (α=2.0)",
+      "alpha": 2.0,
+      "purityPct": 99
+    },
+    {
+      "name": "Close Boil (α=1.25)",
+      "alpha": 1.25,
+      "purityPct": 99
+    },
+    {
+      "name": "Isomers (α=1.05)",
+      "alpha": 1.05,
+      "purityPct": 99
+    },
+    {
+      "name": "Ultra-Pure (99.9%)",
+      "alpha": 2.0,
+      "purityPct": 99.9
+    }
+  ]
+}

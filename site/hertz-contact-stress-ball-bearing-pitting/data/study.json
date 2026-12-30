@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1469,
+    "slug": "hertz-contact-stress-ball-bearing-pitting",
+    "title": "Ball-Bearing L10 Fatigue Life: Why +25% Overload Slashes Bearing Lifespan in Half",
+    "question": "If a steel ball bearing lasts 20,000 hours at its rated load, how brutally does running it just 25% overloaded shorten its life until spalling fatigue?",
+    "parent": "ManufacturingAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Light Ball (50% Load)",
+      "loadRatio": 0.5,
+      "rpm": 1500,
+      "expP": 3.0
+    },
+    {
+      "name": "Rated Ball (100%)",
+      "loadRatio": 1.0,
+      "rpm": 1500,
+      "expP": 3.0
+    },
+    {
+      "name": "+25% Over Ball",
+      "loadRatio": 1.25,
+      "rpm": 1500,
+      "expP": 3.0
+    },
+    {
+      "name": "+50% Over Ball",
+      "loadRatio": 1.5,
+      "rpm": 1500,
+      "expP": 3.0
+    },
+    {
+      "name": "2× Overload Ball",
+      "loadRatio": 2.0,
+      "rpm": 1500,
+      "expP": 3.0
+    },
+    {
+      "name": "Roller +50% (10/3)",
+      "loadRatio": 1.5,
+      "rpm": 1500,
+      "expP": 3.3333
+    }
+  ]
+}

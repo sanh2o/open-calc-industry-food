@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1465,
+    "slug": "ostwald-ripening-emulsion-droplet-cube-law",
+    "title": "Ostwald Ripening in Ice Cream: Why Temperature Cycles Turn Creamy Crystals Crunchy",
+    "question": "If ice cream stays frozen inside a home freezer, why do tiny smooth ice crystals silently vanish while coarse gritty crystals grow bigger every month?",
+    "parent": "FarmToTableAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Blast Freeze (−30 °C)",
+      "omegaRate": 20,
+      "initRadiusUm": 20,
+      "days": 90
+    },
+    {
+      "name": "Deep Chest (−22 °C)",
+      "omegaRate": 100,
+      "initRadiusUm": 20,
+      "days": 90
+    },
+    {
+      "name": "Home Door (−14 °C)",
+      "omegaRate": 500,
+      "initRadiusUm": 20,
+      "days": 90
+    },
+    {
+      "name": "Frost-Free Spike (−10)",
+      "omegaRate": 1200,
+      "initRadiusUm": 20,
+      "days": 90
+    },
+    {
+      "name": "Fine Artisan (12 μm)",
+      "omegaRate": 100,
+      "initRadiusUm": 12,
+      "days": 90
+    },
+    {
+      "name": "Warm Emulsion (3000)",
+      "omegaRate": 3000,
+      "initRadiusUm": 20,
+      "days": 90
+    }
+  ]
+}

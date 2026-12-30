@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · 12D Retort Canning (F₀ = 3 min): Why 115 °C Takes 4× Longer Than 121.1 °C</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1466</div>
+  <h1>How 12D Retort Canning (F₀ = 3 min): Why 115 °C Takes 4× Longer Than 121.1 °C is computed</h1>
+  <p class="thesis">Exact Bigelow/Ball thermal-lethality rate L = 10^((T − 121.1)/z) for isothermal core exposure.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">L(T) = 10^((T − 121.1) / z)   |   t_req = F₀ / L(T)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>FDA 21 CFR 113 / Stumbo, C. R.:</strong> Thermobacteriology in Food Processing — 12D Botulinum F₀ = 3.0 min.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Isothermal calculation only; real canned foods integrate F₀ dynamically across heating ramp and cooling tail.</li><li>Acid foods (pH &lt; 4.6) inhibit C. botulinum germination and do not require 121.1 °C retorting.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Retort 12D F\u2080", "brandSub": "Botulinum Sterility", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

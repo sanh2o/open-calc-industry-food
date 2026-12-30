@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1462,
+    "slug": "biot-number-roast-meat-carryover-temp-rise",
+    "title": "Biot Number & Carryover Cooking: Why a Thick Roast Climbs +8 °C Sitting on the Counter",
+    "question": "When you pull a steak or turkey out of a hot oven, why does its center keep rising 3–8 °C while thin aluminum pans equilibrate instantly?",
+    "parent": "FarmToTableAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "FR",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Aluminum Pan (Bi≪0.1)",
+      "halfThickMm": 3,
+      "hCoeff": 25,
+      "kCond": 205
+    },
+    {
+      "name": "Steel Skillet",
+      "halfThickMm": 4,
+      "hCoeff": 25,
+      "kCond": 16
+    },
+    {
+      "name": "Thin Smashburger",
+      "halfThickMm": 5,
+      "hCoeff": 35,
+      "kCond": 0.45
+    },
+    {
+      "name": "Thick Steak (3 cm)",
+      "halfThickMm": 15,
+      "hCoeff": 35,
+      "kCond": 0.45
+    },
+    {
+      "name": "Prime Rib Roast",
+      "halfThickMm": 45,
+      "hCoeff": 35,
+      "kCond": 0.45
+    },
+    {
+      "name": "Sous-Vide Steak",
+      "halfThickMm": 15,
+      "hCoeff": 250,
+      "kCond": 0.45
+    }
+  ]
+}

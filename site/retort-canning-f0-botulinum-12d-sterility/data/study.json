@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1466,
+    "slug": "retort-canning-f0-botulinum-12d-sterility",
+    "title": "12D Retort Canning (F₀ = 3 min): Why 115 °C Takes 4× Longer Than 121.1 °C",
+    "question": "If commercial low-acid canning kills Clostridium botulinum spores in just 3.0 minutes at 121.1 °C (250 °F), why does dropping temperature just 6 °C stretch cook time 4×?",
+    "parent": "FarmToTableAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Boiling Water (100 °C)",
+      "tempC": 100.0,
+      "zValueC": 10,
+      "targetF0": 3.0
+    },
+    {
+      "name": "Low Retort (115 °C)",
+      "tempC": 115.0,
+      "zValueC": 10,
+      "targetF0": 3.0
+    },
+    {
+      "name": "Standard 121.1 °C",
+      "tempC": 121.1,
+      "zValueC": 10,
+      "targetF0": 3.0
+    },
+    {
+      "name": "High Retort (125 °C)",
+      "tempC": 125.0,
+      "zValueC": 10,
+      "targetF0": 3.0
+    },
+    {
+      "name": "UHT Sterile (131.1 °C)",
+      "tempC": 131.1,
+      "zValueC": 10,
+      "targetF0": 3.0
+    },
+    {
+      "name": "Strict Export (F₀=6)",
+      "tempC": 121.1,
+      "zValueC": 10,
+      "targetF0": 6.0
+    }
+  ]
+}

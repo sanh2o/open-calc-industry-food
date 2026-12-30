@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Griffith Brittle Fracture: Why a 0.1 mm Microscopic Scratch Shatters Glass 10× Earlier</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1461</div>
+  <h1>How Griffith Brittle Fracture: Why a 0.1 mm Microscopic Scratch Shatters Glass 10× Earlier is computed</h1>
+  <p class="thesis">Linear Elastic Fracture Mechanics (LEFM) Mode-I through-crack criterion σ_f = K_Ic / √(π·a) with geometry factor Y = 1.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">K_I = σ · √(π · a)   |   σ_f = K_Ic / √(π · a)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Griffith, A. A. (1921), Phil. Trans. R. Soc. Lond. A:</strong> The Phenomena of Rupture and Flow in Solids.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Ductile steel hits yield stress long before LEFM prediction; full analysis uses elastic-plastic J-integral or yield cutoff.</li><li>Edge cracks include a geometric factor Y ≈ 1.12, reducing failure stress ~11% further.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Griffith Crack", "brandSub": "K_Ic / \u221a(\u03c0a) Wall", "repo": "https://github.com/sanh2o/open-calc-industry-food", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

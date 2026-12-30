@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1467,
+    "slug": "taylor-tool-life-cnc-cutting-speed-wear-exp",
+    "title": "Taylor CNC Tool-Life Law: Why Running a Lathe +25% Faster Kills Carbide Inserts 4× Sooner",
+    "question": "When a machinist cranks CNC cutting speed from 200 to 250 m/min to hit a deadline, how brutally does tool-insert lifespan collapse?",
+    "parent": "ManufacturingAtlas",
+    "section": "DW",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VI",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle (150 m/min)",
+      "speedMpm": 150,
+      "taylorN": 0.25,
+      "constC": 468
+    },
+    {
+      "name": "Baseline (200 m/min)",
+      "speedMpm": 200,
+      "taylorN": 0.25,
+      "constC": 468
+    },
+    {
+      "name": "+25% Speed (250)",
+      "speedMpm": 250,
+      "taylorN": 0.25,
+      "constC": 468
+    },
+    {
+      "name": "+50% Rush (300)",
+      "speedMpm": 300,
+      "taylorN": 0.25,
+      "constC": 468
+    },
+    {
+      "name": "Ceramic (n=0.50)",
+      "speedMpm": 250,
+      "taylorN": 0.5,
+      "constC": 1200
+    },
+    {
+      "name": "HSS Steel (n=0.125)",
+      "speedMpm": 60,
+      "taylorN": 0.125,
+      "constC": 95
+    }
+  ]
+}
