@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1569,
+    "slug": "avrami-polymer-crystallization-sigmoid-rate",
+    "title": "Avrami Crystallization Kinetics: Why Plastic Parts Suddenly Harden in an S-Curve Snap",
+    "question": "When molten plastic or steel cools in a mold, why does almost nothing happen at first — then suddenly lock solid mid-cycle?",
+    "parent": "ManufacturingAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "CN",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Early Lag (8 s)",
+      "timeSec": 8,
+      "tHalfSec": 20,
+      "avramiN": 3
+    },
+    {
+      "name": "Onset (12 s)",
+      "timeSec": 12,
+      "tHalfSec": 20,
+      "avramiN": 3
+    },
+    {
+      "name": "Halfway (20 s)",
+      "timeSec": 20,
+      "tHalfSec": 20,
+      "avramiN": 3
+    },
+    {
+      "name": "Fast Lock (28 s)",
+      "timeSec": 28,
+      "tHalfSec": 20,
+      "avramiN": 3
+    },
+    {
+      "name": "Done (40 s)",
+      "timeSec": 40,
+      "tHalfSec": 20,
+      "avramiN": 3
+    },
+    {
+      "name": "1D Needle (n=1, 20s)",
+      "timeSec": 20,
+      "tHalfSec": 20,
+      "avramiN": 1
+    }
+  ]
+}

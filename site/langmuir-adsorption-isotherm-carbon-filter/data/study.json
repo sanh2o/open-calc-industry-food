@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1561,
+    "slug": "langmuir-adsorption-isotherm-carbon-filter",
+    "title": "Langmuir Adsorption Isotherm: Why Activated Carbon Filters Saturate Steeply Near Capacity",
+    "question": "If a water purifier doubles activated carbon exposure concentration, why doesn't it trap twice as much contaminant?",
+    "parent": "ManufacturingAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Trace (0.5 mg/L)",
+      "concMgL": 0.5,
+      "kAff": 0.2,
+      "qMax": 100
+    },
+    {
+      "name": "Low (2 mg/L)",
+      "concMgL": 2,
+      "kAff": 0.2,
+      "qMax": 100
+    },
+    {
+      "name": "Half-Sat (5 mg/L)",
+      "concMgL": 5,
+      "kAff": 0.2,
+      "qMax": 100
+    },
+    {
+      "name": "Heavy (20 mg/L)",
+      "concMgL": 20,
+      "kAff": 0.2,
+      "qMax": 100
+    },
+    {
+      "name": "Spill (50 mg/L)",
+      "concMgL": 50,
+      "kAff": 0.2,
+      "qMax": 100
+    },
+    {
+      "name": "Strong Affinity (0.8)",
+      "concMgL": 5,
+      "kAff": 0.8,
+      "qMax": 100
+    }
+  ]
+}

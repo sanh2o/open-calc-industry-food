@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1562,
+    "slug": "kelvin-nanopore-capillary-condensation-rh",
+    "title": "Kelvin Nanopore Condensation: Why Humidity Turns Into Liquid Water Inside 2 nm Pores at 58% RH",
+    "question": "How can ordinary dry-feeling indoor air condense liquid water inside silica gel or cracked concrete well BELOW 100% relative humidity?",
+    "parent": "ManufacturingAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Micropore (1 nm)",
+      "radiusNm": 1.0,
+      "tempC": 25
+    },
+    {
+      "name": "Silica Gel (2 nm)",
+      "radiusNm": 2.0,
+      "tempC": 25
+    },
+    {
+      "name": "Mesopore (5 nm)",
+      "radiusNm": 5.0,
+      "tempC": 25
+    },
+    {
+      "name": "Cement (10 nm)",
+      "radiusNm": 10.0,
+      "tempC": 25
+    },
+    {
+      "name": "Large Pore (50 nm)",
+      "radiusNm": 50.0,
+      "tempC": 25
+    },
+    {
+      "name": "Warm Air (45 °C, 2nm)",
+      "radiusNm": 2.0,
+      "tempC": 45
+    }
+  ]
+}

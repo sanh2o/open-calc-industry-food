@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1570,
+    "slug": "arrhenius-concrete-alkali-silica-expansion",
+    "title": "Concrete Cancer (ASR) Testing: How 80 °C Lab Baths Compress 30 Years Into 14 Days",
+    "question": "How do civil labs know if bridge gravel will crack apart from 'concrete cancer' in 2055 — inside a single two-week test?",
+    "parent": "ExecutableStandards",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cold Bridge (10 °C)",
+      "tempC": 10,
+      "eaKj": 50
+    },
+    {
+      "name": "Field Avg (20 °C)",
+      "tempC": 20,
+      "eaKj": 50
+    },
+    {
+      "name": "Tropical (30 °C)",
+      "tempC": 30,
+      "eaKj": 50
+    },
+    {
+      "name": "ASTM C1293 (38 °C)",
+      "tempC": 38,
+      "eaKj": 50
+    },
+    {
+      "name": "Warm Bath (60 °C)",
+      "tempC": 60,
+      "eaKj": 50
+    },
+    {
+      "name": "ASTM C1260 (80 °C)",
+      "tempC": 80,
+      "eaKj": 50
+    }
+  ]
+}

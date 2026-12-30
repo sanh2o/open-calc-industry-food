@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1563,
+    "slug": "freundlich-soil-pesticide-sorption-leach-kd",
+    "title": "Freundlich Soil Sorption: Why Sandy Farmland Leaches Pesticides 50× Deeper Than Clay",
+    "question": "When identical rain washes over farm chemicals, why do organic-rich clay soils lock toxins safely near the surface while sandy loam dumps them into wells?",
+    "parent": "FacilityAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "BR"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Non-Sticky Nitrate",
+      "kd": 0.0,
+      "poreVelMd": 0.5,
+      "depthM": 10
+    },
+    {
+      "name": "Coarse Sand (0.2)",
+      "kd": 0.2,
+      "poreVelMd": 0.5,
+      "depthM": 10
+    },
+    {
+      "name": "Sandy Loam (1.0)",
+      "kd": 1.0,
+      "poreVelMd": 0.5,
+      "depthM": 10
+    },
+    {
+      "name": "Silt Loam (3.0)",
+      "kd": 3.0,
+      "poreVelMd": 0.5,
+      "depthM": 10
+    },
+    {
+      "name": "Organic Clay (10)",
+      "kd": 10.0,
+      "poreVelMd": 0.5,
+      "depthM": 10
+    },
+    {
+      "name": "Deep Aquifer (30 m)",
+      "kd": 1.0,
+      "poreVelMd": 0.5,
+      "depthM": 30
+    }
+  ]
+}

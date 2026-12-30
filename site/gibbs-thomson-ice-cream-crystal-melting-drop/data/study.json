@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1565,
+    "slug": "gibbs-thomson-ice-cream-crystal-melting-drop",
+    "title": "Gibbs–Thomson Ice Cream Physics: Why Tiny Ice Crystals Melt Earlier Than Chunky Ones",
+    "question": "Why does fresh gelato feel velvety while refrozen freezer-burned ice cream tastes gritty — and why do tiny crystals melt first?",
+    "parent": "FacilityAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "FR",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Nucleus (5 nm)",
+      "radiusNm": 5
+    },
+    {
+      "name": "Nano Ice (10 nm)",
+      "radiusNm": 10
+    },
+    {
+      "name": "Fine (25 nm)",
+      "radiusNm": 25
+    },
+    {
+      "name": "Colloid (100 nm)",
+      "radiusNm": 100
+    },
+    {
+      "name": "Silky Gelato (1 μm)",
+      "radiusNm": 1000
+    },
+    {
+      "name": "Gritty Shard (50 μm)",
+      "radiusNm": 50000
+    }
+  ]
+}

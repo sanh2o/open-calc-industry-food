@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1568,
+    "slug": "deborah-number-viscoelastic-polymer-relax",
+    "title": "Deborah Number: Why Silly Putty Bounces Like Rubber Yet Puddles Like Honey",
+    "question": "What single dimensionless number turns the exact same material into a bouncy solid on a fast impact and a flowing liquid overnight?",
+    "parent": "ManufacturingAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "JP"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Putty Bounce (10ms)",
+      "logTau": 0,
+      "logObs": -2
+    },
+    {
+      "name": "Putty Knead (1 s)",
+      "logTau": 0,
+      "logObs": 0
+    },
+    {
+      "name": "Putty Puddle (1 hr)",
+      "logTau": 0,
+      "logObs": 3.56
+    },
+    {
+      "name": "Glacier (1 yr)",
+      "logTau": 6,
+      "logObs": 7.5
+    },
+    {
+      "name": "Mantle (10 Myr)",
+      "logTau": 12,
+      "logObs": 14.5
+    },
+    {
+      "name": "Glass (1 yr view)",
+      "logTau": 20,
+      "logObs": 7.5
+    }
+  ]
+}

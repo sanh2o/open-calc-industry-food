@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-industry-food",
   "theme": "Manufacturing & supply chains",
-  "title": "Manufacturing, Food & Supply Studies (134)",
-  "count": 134,
+  "title": "Manufacturing, Food & Supply Studies (144)",
+  "count": 144,
   "studies": [
     {
       "num": 141,
@@ -3499,6 +3499,276 @@
         "IN"
       ],
       "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1561,
+      "slug": "langmuir-adsorption-isotherm-carbon-filter",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Langmuir Adsorption Isotherm: Why Activated Carbon Filters Saturate Steeply Near Capacity",
+      "question": "If a water purifier doubles activated carbon exposure concentration, why doesn't it trap twice as much contaminant?",
+      "hook": "Fixed binding sites saturate as θ = (K·C) / (1 + K·C) —",
+      "key_stat": "Under exact Langmuir adsorption (q_max = 100 mg/g, K = 0.2 L/mg), jumping pollutant concentration from 1 → 5 mg/L lifts capture 16.7 → 50.0 mg/g (+200%) — yet leaping 5× again to 25 mg/L only adds +33 mg/g before saturation!",
+      "blurb": "Exact Langmuir (1918) monolayer adsorption isotherm calculator computing surface coverage θ and activated-carbon mass needed.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1562,
+      "slug": "kelvin-nanopore-capillary-condensation-rh",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Kelvin Nanopore Condensation: Why Humidity Turns Into Liquid Water Inside 2 nm Pores at 58% RH",
+      "question": "How can ordinary dry-feeling indoor air condense liquid water inside silica gel or cracked concrete well BELOW 100% relative humidity?",
+      "hook": "Curved menisci lower saturation vapor pressure exponentially —",
+      "key_stat": "Under the exact Kelvin equation (γ = 0.0728 N/m, 25 °C), a 1 nm radius pore condenses liquid water at just 34.6% RH — and a 2 nm pore fills completely at 58.8% RH!",
+      "blurb": "Exact Kelvin equation calculator showing relative humidity required for capillary condensation inside cylindrical nanopores.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1563,
+      "slug": "freundlich-soil-pesticide-sorption-leach-kd",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Freundlich Soil Sorption: Why Sandy Farmland Leaches Pesticides 50× Deeper Than Clay",
+      "question": "When identical rain washes over farm chemicals, why do organic-rich clay soils lock toxins safely near the surface while sandy loam dumps them into wells?",
+      "hook": "Retardation factor R = 1 + (ρ_b / θ)·K_d governs groundwater travel speed —",
+      "key_stat": "Holding bulk density ρ_b = 1.4 g/cm³ and porosity θ = 0.40, low-sorption sandy soil (K_d = 0.2) lets a pesticide move at 59% of water speed — while organic clay (K_d = 10) slows it 21× to just 2.8%!",
+      "blurb": "Soil pesticide retardation calculator linking Freundlich distribution coefficient K_d, bulk density, and porosity to aquifer arrival time.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "BR"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1564,
+      "slug": "michaelis-brewing-amylase-mash-temp-maltose",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Brewing Mash Temperature: The 4 °C Enzyme Tightrope Between Dry Beer and Sweet Beer",
+      "question": "Why does mashing malted barley at 63 °C vs. 69 °C completely transform beer sweetness and final ABV?",
+      "hook": "β-amylase (fermentable maltose) denatures above 65 °C while α-amylase peaks at 72 °C —",
+      "key_stat": "Over a 60-minute mash, stepping temperature just +6 °C from 63 °C to 69 °C shifts fermentability from ~80% (dry crisp 6.2% ABV) down to ~64% (full-bodied sweet 5.0% ABV)!",
+      "blurb": "Brewing mash-enzyme balance calculator showing how a narrow 63–70 °C window splits fermentable maltose vs. unfermentable dextrins.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "GB",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1565,
+      "slug": "gibbs-thomson-ice-cream-crystal-melting-drop",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Gibbs–Thomson Ice Cream Physics: Why Tiny Ice Crystals Melt Earlier Than Chunky Ones",
+      "question": "Why does fresh gelato feel velvety while refrozen freezer-burned ice cream tastes gritty — and why do tiny crystals melt first?",
+      "hook": "Exact Gibbs–Thomson shift ΔT_m = 2·γ·T_m / (ρ·L·r) —",
+      "key_stat": "Curved 10 nm ice crystals melt ~5.8 °C colder than flat bulk ice — feeding Ostwald ripening where micro-crystals dissolve slightly on warm cycles and re-freeze onto big gritty 100 μm shards!",
+      "blurb": "Exact Gibbs–Thomson melting-point depression calculator for water-ice crystals across nanometer to micrometer grain sizes.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "FR",
+        "JP"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1566,
+      "slug": "dittus-boelter-turbulent-pipe-nusselt-htc",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Dittus–Boelter Heat Transfer: Why Turbulent Water Cools Engines 100× Better Than Laminar",
+      "question": "If you double cooling-water velocity inside a radiator tube, how much faster does heat actually jump off the hot metal wall?",
+      "hook": "Exact turbulent pipe correlation Nu = 0.023 · Re^0.8 · Pr^0.4 —",
+      "key_stat": "For heating water (Pr = 5.0, k = 0.62 W/m·K) in a 25 mm tube, raising flow Re from 10,000 → 100,000 spikes the Nusselt number 6.3× (69 → 435) and drives heat-transfer coefficient straight past 10,800 W/m²·K!",
+      "blurb": "Classic Dittus–Boelter (1930) turbulent pipe convection calculator computing Nusselt number and heat-transfer coefficient h.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "CN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1567,
+      "slug": "prandtl-nusselt-heat-exchanger-fouling-u",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Heat-Exchanger Fouling Tax: Why 0.5 mm of Boiler Scale Kills Half Your Heat Transfer",
+      "question": "If clean stainless steel moves heat effortlessly, how badly does a paper-thin lime-scale crust choke an industrial heat exchanger?",
+      "hook": "Thermal resistances add in series: 1/U = 1/U_clean + R_f —",
+      "key_stat": "When a clean industrial condenser sits at U_clean = 2,500 W/m²·K (R = 0.0004 m²K/W), even 'modest' boiler fouling R_f = 0.0004 cuts overall U EXACTLY in HALF to 1,250 W/m²·K — doubling required steel area!",
+      "blurb": "Series thermal-resistance fouling calculator showing how thin mineral scale or biofilm crushes overall heat-exchanger U-value.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1568,
+      "slug": "deborah-number-viscoelastic-polymer-relax",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Deborah Number: Why Silly Putty Bounces Like Rubber Yet Puddles Like Honey",
+      "question": "What single dimensionless number turns the exact same material into a bouncy solid on a fast impact and a flowing liquid overnight?",
+      "hook": "De = relaxation time τ / observation time t —",
+      "key_stat": "Silly Putty (τ ≈ 1 s) behaves like an elastic solid (De = 100) during a 10 ms bounce — yet puddles like pure liquid (De = 0.0003) over a 1-hour nap! Even mountains flow like liquid across 100 million years!",
+      "blurb": "Rheology Deborah-number calculator classifying solid-like, viscoelastic, and fluid-like response across material relaxation times.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1569,
+      "slug": "avrami-polymer-crystallization-sigmoid-rate",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Avrami Crystallization Kinetics: Why Plastic Parts Suddenly Harden in an S-Curve Snap",
+      "question": "When molten plastic or steel cools in a mold, why does almost nothing happen at first — then suddenly lock solid mid-cycle?",
+      "hook": "Exact KJMA equation X(t) = 1 − exp(−K · t^n) —",
+      "key_stat": "For 3D spherical growth (Avrami n = 3, t_half = 20 s), just 8.7% of crystallization finishes by 10 s — then explodes from 15% to 85% inside a tight 17-second snap window!",
+      "blurb": "Exact Avrami (KJMA) S-curve phase-transformation calculator mapping crystal fraction X(t) and transformation rate across dimension n.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "CN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1570,
+      "slug": "arrhenius-concrete-alkali-silica-expansion",
+      "chunk": 147,
+      "section": "EG",
+      "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+      "title": "Concrete Cancer (ASR) Testing: How 80 °C Lab Baths Compress 30 Years Into 14 Days",
+      "question": "How do civil labs know if bridge gravel will crack apart from 'concrete cancer' in 2055 — inside a single two-week test?",
+      "hook": "Arrhenius activation E_a ≈ 50 kJ/mol speeds silica gel swelling dramatically —",
+      "key_stat": "At activation energy E_a = 50 kJ/mol, raising temperature from 20 °C field bridges to an 80 °C ASTM C1260 bath accelerates alkali-silica reaction 32.9× — compressing 14 months of swelling into just 13 days!",
+      "blurb": "Arrhenius accelerated-testing calculator converting high-temperature ASTM concrete alkali-silica reaction lab days to field years.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "IN"
+      ],
+      "tone": "slate",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

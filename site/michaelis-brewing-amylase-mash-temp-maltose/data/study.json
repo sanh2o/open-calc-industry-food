@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1564,
+    "slug": "michaelis-brewing-amylase-mash-temp-maltose",
+    "title": "Brewing Mash Temperature: The 4 °C Enzyme Tightrope Between Dry Beer and Sweet Beer",
+    "question": "Why does mashing malted barley at 63 °C vs. 69 °C completely transform beer sweetness and final ABV?",
+    "parent": "FacilityAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry Saison (62 °C)",
+      "tempC": 62,
+      "origGrav": 1.056
+    },
+    {
+      "name": "Crisp Lager (64 °C)",
+      "tempC": 64,
+      "origGrav": 1.056
+    },
+    {
+      "name": "Balanced Ale (66 °C)",
+      "tempC": 66,
+      "origGrav": 1.056
+    },
+    {
+      "name": "Full Stout (68 °C)",
+      "tempC": 68,
+      "origGrav": 1.056
+    },
+    {
+      "name": "Sweet Malt (70 °C)",
+      "tempC": 70,
+      "origGrav": 1.056
+    },
+    {
+      "name": "Imperial OG (1.080)",
+      "tempC": 66,
+      "origGrav": 1.08
+    }
+  ]
+}

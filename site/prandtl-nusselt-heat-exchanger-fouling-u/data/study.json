@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1567,
+    "slug": "prandtl-nusselt-heat-exchanger-fouling-u",
+    "title": "Heat-Exchanger Fouling Tax: Why 0.5 mm of Boiler Scale Kills Half Your Heat Transfer",
+    "question": "If clean stainless steel moves heat effortlessly, how badly does a paper-thin lime-scale crust choke an industrial heat exchanger?",
+    "parent": "ManufacturingAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Clean Tube (R_f=0)",
+      "uClean": 2500,
+      "rfE4": 0
+    },
+    {
+      "name": "Treated Water (1)",
+      "uClean": 2500,
+      "rfE4": 1
+    },
+    {
+      "name": "Cooling Tower (2)",
+      "uClean": 2500,
+      "rfE4": 2
+    },
+    {
+      "name": "River Water (4)",
+      "uClean": 2500,
+      "rfE4": 4
+    },
+    {
+      "name": "Hard Scale (8)",
+      "uClean": 2500,
+      "rfE4": 8
+    },
+    {
+      "name": "Heavy Crude (15)",
+      "uClean": 2500,
+      "rfE4": 15
+    }
+  ]
+}

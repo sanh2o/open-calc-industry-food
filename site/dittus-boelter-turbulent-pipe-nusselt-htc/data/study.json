@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1566,
+    "slug": "dittus-boelter-turbulent-pipe-nusselt-htc",
+    "title": "Dittus–Boelter Heat Transfer: Why Turbulent Water Cools Engines 100× Better Than Laminar",
+    "question": "If you double cooling-water velocity inside a radiator tube, how much faster does heat actually jump off the hot metal wall?",
+    "parent": "ManufacturingAtlas",
+    "section": "EG",
+    "section_name": "Industry, Materials, Chemistry & Food Physics VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-industry-food",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Turb (Re=10k)",
+      "reynolds": 10000,
+      "prandtl": 5.0,
+      "diamMm": 25
+    },
+    {
+      "name": "Moderate (Re=25k)",
+      "reynolds": 25000,
+      "prandtl": 5.0,
+      "diamMm": 25
+    },
+    {
+      "name": "Fast Water (Re=50k)",
+      "reynolds": 50000,
+      "prandtl": 5.0,
+      "diamMm": 25
+    },
+    {
+      "name": "High Pump (Re=100k)",
+      "reynolds": 100000,
+      "prandtl": 5.0,
+      "diamMm": 25
+    },
+    {
+      "name": "Air Tube (Pr=0.71)",
+      "reynolds": 50000,
+      "prandtl": 0.71,
+      "diamMm": 25
+    },
+    {
+      "name": "Wide Pipe (100 mm)",
+      "reynolds": 50000,
+      "prandtl": 5.0,
+      "diamMm": 100
+    }
+  ]
+}
